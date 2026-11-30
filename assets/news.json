@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "items": [
     {
       "topic": "conservacion",
       "source": "SBAP",
       "date": "nov 2026",
       "lang": "ES",
-      "url": "https://sbap.gob.cl/sala-de-prensa/noticias-y-comunicados/detalle/2026/11/20/servicio-y-fondo-naturaleza-chile-avanzan-en-estrategia-conjunta-para-financiar-la-conservaci%C3%B3n-de-%C3%A1reas-protegidas",
-      "title": "Servicio y Fondo Naturaleza Chile avanzan en estrategia conjunta para financiar la conservación de áreas protegidas",
-      "summary": "SBAP y Fondo Naturaleza Chile coordinan una estrategia para asegurar financiamiento de largo plazo a las áreas protegidas."
+      "url": "https://sbap.gob.cl/sala-de-prensa/noticias-y-comunicados/detalle/2026/11/19/servicio-apoya-actualizaci%C3%B3n-de-planes-de-manejo-de-cinco-%C3%A1reas-protegidas-privadas-de-la-regi%C3%B3n-metropolitana",
+      "title": "Servicio apoya actualización de planes de manejo de cinco áreas protegidas privadas de la Región Metropolitana",
+      "summary": "El SBAP acompaña la actualización de planes de manejo de cinco áreas protegidas privadas para adecuarlos a la Ley 21.600."
     },
     {
       "topic": "distritos",
@@ -30,30 +30,30 @@
     },
     {
       "topic": "salud",
-      "source": "OPS/OMS",
+      "source": "Minsal",
       "date": "nov 2026",
-      "lang": "EN",
-      "url": "https://www.paho.org/en/news/20-11-2026-paho-director-reaffirms-cooperation-peru-strengthen-health-system-and-address",
-      "title": "PAHO Director reaffirms cooperation with Peru to strengthen the health system and address health priorities",
-      "summary": "PAHO's Director visited Peru to strengthen technical cooperation on health-system priorities, dengue and measles."
+      "lang": "ES",
+      "url": "https://www.minsal.cl/minsal-reporta-602-trasplantes-en-lo-que-va-del-ano-el-mayor-registro-desde-el-2000/",
+      "title": "Minsal reporta 602 trasplantes en lo que va del año, el mayor registro desde el 2000",
+      "summary": "Chile suma 602 trasplantes en 2026, récord desde 2000, aunque 2.177 personas siguen en lista de espera."
     },
     {
       "topic": "energia",
-      "source": "Nature",
+      "source": "CNE",
       "date": "nov 2026",
-      "lang": "EN",
-      "url": "https://www.nature.com/articles/d41586-026-03708-6",
-      "title": "How to make AI data centres more sustainable",
-      "summary": "Nature argues data-centre expansion must not rely on fossil fuels, given its huge and growing power demand."
+      "lang": "ES",
+      "url": "https://www.cne.cl/prensa/prensa-2026/11-noviembre-2026/licitacion-de-obras-nuevas-de-transmision-adjudica-17-proyectos-por-us475-millones/",
+      "title": "Licitación de obras nuevas de transmisión adjudica 17 proyectos por US$475 millones",
+      "summary": "La CNE adjudicó 17 obras nuevas de transmisión de los planes de expansión 2023 y 2024, con nuevos oferentes."
     },
     {
       "topic": "lineas",
       "source": "Supply Chain Dive",
       "date": "nov 2026",
       "lang": "EN",
-      "url": "https://www.supplychaindive.com/news/walmarts-sub-30-minute-delivery-volume-surges-in-q3/875339/",
-      "title": "Walmart’s sub-30-minute delivery volume surges in Q3",
-      "summary": "Walmart's ultra-fast deliveries surged in Q3; faster in-store picking could shorten delivery times further."
+      "url": "https://www.supplychaindive.com/news/usps-to-upgrade-16-sites-just-before-peak-season-rush/875592/",
+      "title": "USPS to upgrade 16 sites just before peak season rush",
+      "summary": "USPS upgrades package-processing equipment at 16 facilities before the holiday peak, temporarily rerouting some volume."
     },
     {
       "topic": "educacion",

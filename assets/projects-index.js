@@ -5,6 +5,13 @@
    ========================================================================== */
 window.PROJECTS = [
   {
+    id:"simulador-rcd-curico",
+    icon:"recycle",
+    file:"projects/simulador-rcd-curico.enc.json",
+    title:{es:"Simulador de residuos de construcción y demolición en Curicó [prototipo]",en:"Construction and demolition waste simulator for Curicó [prototype]"},
+    cat:{es:"Economía circular · pronóstico de residuos pétreos y mapa de obras",en:"Circular economy · aggregate waste forecasting and construction-site map"}
+  },
+  {
     id:"redes-rp4",
     icon:"affiliate",
     public:true,

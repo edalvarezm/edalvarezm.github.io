@@ -8200,6 +8200,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: jeolib-miallib MSPA (mspa-2). Metadata checked 2026-12-03}
 }
 
+@inproceedings{anon2026x,
+  title = {},
+  author = {},
+  year = {2026},
+  booktitle = {Zenodo},
+  doi = {10.5281/zenodo.22698075},
+  note = {Not in the reference library. Tool: Josh (josh). Metadata checked 2026-12-03}
+}
+
 @incollection{miranda-esquivel2016support,
   title = {Support in Area Prioritization Using Phylogenetic Information},
   author = {Miranda-Esquivel, Daniel Rafael},
@@ -9284,6 +9293,15 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.23202487},
   note = {Not in the reference library. Tool: Marine SDM Benchmarking (marine-sdm-benchmarking). Metadata checked 2026-12-03}
+}
+
+@misc{anon2026xb,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Earth System Science Data Discussions},
+  doi = {10.5194/essd-2026-771},
+  note = {Not in the reference library. Tool: marinedb (marinedb). Metadata checked 2026-12-03}
 }
 
 @article{merrifield2013marinemap,

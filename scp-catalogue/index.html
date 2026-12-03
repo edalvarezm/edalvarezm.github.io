@@ -490,5 +490,21 @@ async function start(){
 start();
 }
 </script>
+<div class="band privwrap"><details class="priv"><summary>Privacy notice</summary><p>This site records each visit for statistical purposes: page viewed, referrer, duration, device type, sections viewed, tool records opened, searches, downloads and links clicked, approximate location and IP address. Location is resolved through an external geolocation service. No advertising cookies are used and no data is transferred to third parties for commercial purposes. Enquiries and erasure requests: <a href="mailto:eduardo.alvmir@gmail.com">eduardo.alvmir@gmail.com</a></p></details></div>
+<style>.privwrap{font-size:12.5px;color:var(--faint);padding-top:0}.privwrap summary{cursor:pointer;color:var(--muted)}.privwrap p{max-width:900px;line-height:1.55;margin:.6em 0 1.4em}.privwrap a{color:var(--fern)}</style>
+<script src="visitas.js?v=20261203a"></script>
+<!-- ===== Analítica de visitas (GoatCounter), igual que en el resto del sitio ===== -->
+<script>
+  (function(){
+    try{
+      var u=location.href;
+      if(/[?#]noconteo/i.test(u)) localStorage.setItem('skipgc','t');
+      if(/[?#]siconteo/i.test(u)) localStorage.removeItem('skipgc');
+      var g=JSON.parse(localStorage.getItem('eam-gauth')||'null');
+      if(g && String(g.email||'').toLowerCase()==='eduardo.alvmir@gmail.com') localStorage.setItem('skipgc','t');
+    }catch(e){}
+  })();
+</script>
+<script data-goatcounter="https://ealvarez.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

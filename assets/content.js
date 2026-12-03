@@ -46,6 +46,10 @@ window.SITE = {
     traj_edu:      { es:"Formación", en:"Education" },
 
     research_title: { es:"Investigación", en:"Research" },
+    res_title:      { es:"Recursos abiertos", en:"Open resources" },
+    scp_cat_desc:   { es:"Catálogo de 2.589 herramientas de software (paquetes de R, Python y Julia, complementos de QGIS, aplicaciones web y de escritorio) para la planificación sistemática de la conservación y sus campos vecinos: priorización, conectividad, restauración, modelos de distribución y nicho, dinámica de poblaciones y paisajes, amenazas y decisiones secuenciales. Cada dato está verificado en una fuente primaria.",
+                      en:"Catalogue of 2,589 software tools (R, Python and Julia packages, QGIS plugins, web and desktop applications) for systematic conservation planning and its neighbouring fields: prioritisation, connectivity, restoration, distribution and niche models, population and landscape dynamics, threats and sequential decisions. Every field is checked against a primary source." },
+    scp_cat_cta:    { es:"Catálogo de software para la planificación sistemática de la conservación", en:"Conservation Planning Software Catalogue" },
     research_lead:  { es:"Proyectos con financiamiento externo competitivo, redes internacionales y formación de capital humano avanzado.",
                       en:"Competitively funded projects, international networks, and advanced human-capital training." },
     research_ir:    { es:"Proyectos como Director / Investigador Responsable", en:"Projects as Director / Principal Investigator" },

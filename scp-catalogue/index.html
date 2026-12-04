@@ -319,7 +319,7 @@ function draw(){const q=$('#q').value.trim().toLowerCase();const R=filt().sort((
  $('#prev').disabled=page===0;$('#next').disabled=page>=np-1;
  const d=$('#f-domain').value,ti=$('#f-tier').value;$('#lt').textContent=d?(DOM[d]||d):(ti?ti[0].toUpperCase()+ti.slice(1)+' tools':'All tools');window._R=R;}
 /* ---------- specimen sheet ---------- */
-function loadLogos(){if(!logoP)logoP=getJSON('data/logos.json').then(x=>{LOGOS=x;return x}).catch(()=>{LOGOS={};return LOGOS});return logoP}
+function loadLogos(){if(!logoP)logoP=getJSON('data/logos.json?v=73cfa82b').then(x=>{LOGOS=x;return x}).catch(()=>{LOGOS={};return LOGOS});return logoP}
 function setLogo(t){const L=$('#sh-logo');const mono=()=>{L.className='logo mono';L.innerHTML=genicon(t,64);L.title='No logo published by the project: generic icon for its software type'};
  if(LOGOS&&LOGOS[t.id]){L.className='logo'+((LOGOS.__dark||[]).includes(t.id)?' dk':'');L.innerHTML='';const im=new Image();im.alt=t.name+' logo';im.src=LOGOS[t.id];L.title='Logo from '+(t.logo_src||'the project repository');L.appendChild(im)}else{mono();if(!LOGOS)loadLogos().then(()=>{if($('#sheet').open&&$('#sheet').dataset.id===t.id&&LOGOS[t.id])setLogo(t)})}}
 const vb=(t,k)=>{const v=(t.verification||{})[k];return v?`<span class="v1" title="${esc(v[1])} (checked ${esc(v[2])})">${esc(v[0])}</span>`:''};
@@ -469,14 +469,14 @@ function note(t){const c=$('#count');const o=c.textContent;c.textContent=t;setTi
 async function dl(name,mime,txt){const b=new Blob([txt],{type:mime});if(DLC){try{await DLC.save({filename:name,data:b})}catch(e){if(!e||e.code!=='declined')note('The download could not be completed here ('+((e&&e.code)||'error')+'). The same files are in the catalogue folder.')}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('#dl-json').onclick=()=>dl('catalogue.json','application/json',JSON.stringify({metadata:META,tools:T.map(({_q,year,cites,logo_src,...r})=>r)},null,1));
-$('#dl-bib').onclick=async()=>{try{const r=await fetch('data/bib.txt');dl('catalogue_descriptive_articles_bibtex.txt','text/plain',await r.text())}catch(e){note('The BibTeX file could not be loaded.')}};
+$('#dl-bib').onclick=async()=>{try{const r=await fetch('data/bib.txt?v=0a3eb68f');dl('catalogue_descriptive_articles_bibtex.txt','text/plain',await r.text())}catch(e){note('The BibTeX file could not be loaded.')}};
 $('#dl-csv').onclick=()=>{const C=['id','name','aliases','summary','tier','domains','realm','software_type','languages','license','access','maintenance_status','date_first_release','date_latest_release','date_last_commit','repository','homepage','registry','primary_publication_doi','citations_openalex','contributors','countries','institutions'];
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const L=v=>Array.isArray(v)?v.join('; '):v;
  const rows=filt().map(t=>[t.id,t.name,L(t.aliases),t.summary,t.tier,L(t.domains),L(t.realm),t.software_type,L(t.languages),t.license,t.access,t.maintenance_status,t.date_first_release,t.date_latest_release,t.date_last_commit,(t.urls||{}).repository,(t.urls||{}).homepage,(t.urls||{}).registry,(t.primary_publication||{}).doi,(t.citations_openalex||{}).count,(t.contributors||[]).map(c=>c.name).join('; '),(t.countries||[]).map(CN).join('; '),(t.institutions||[]).join('; ')].map(q).join(','));
  dl('catalogue.csv','text/csv',[C.join(',')].concat(rows).join('\n'))};
 /* ---------- start ---------- */
 async function start(){
- let D;try{D=await getJSON('data/tools.json',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
+ let D;try{D=await getJSON('data/tools.json?v=6af99143',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
  catch(e){$('#loading').textContent='The catalogue data could not be loaded ('+e.message+').';return}
  META=D.metadata;T=D.tools;T.forEach(t=>{BY[t.id]=t;t.year=+((t.date_first_release||'').slice(0,4))||null;t.yupd=+((t.date_last_update||'').slice(0,4))||null;t.cites=(t.citations_openalex||{}).count||0;
   t._q=[t.name,(t.aliases||[]).join(' '),t.summary,t.family||'',(t.methods||[]).join(' '),(t.problem_types||[]).join(' '),(t.languages||[]).join(' '),t.id,(t.contributors||[]).map(c=>c.name).join(' '),(t.institutions||[]).join(' ')].join(' ').toLowerCase()});
@@ -497,7 +497,7 @@ async function start(){
  $('#tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')show(tr.dataset.id)});
  $('#prev').onclick=()=>{page--;draw();$('#catalogue').scrollIntoView()};$('#next').onclick=()=>{page++;draw();$('#catalogue').scrollIntoView()};
  $('#loading').remove();glossary();draw();route();window.addEventListener('hashchange',route);
- try{NET=await getJSON('data/network.json');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
+ try{NET=await getJSON('data/network.json?v=47611eec');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
   $('#stripcap').textContent=`${NET.n_nodes.toLocaleString('en')} tools linked by ${NET.n_edges.toLocaleString('en')} documented relations - open the network`;nsetup();mini(0);miniStart();new ResizeObserver(()=>mini(performance.now())).observe($('#strip'));route()}catch(e){$('#stripcap').textContent='The network could not be loaded.'}
  $('#strip').onclick=()=>{location.hash='network'};$('#strip').onkeydown=e=>{if(e.key==='Enter')location.hash='network'};
  loadLogos().then(()=>draw());}

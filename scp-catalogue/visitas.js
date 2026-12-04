@@ -105,3 +105,27 @@
     setTimeout(function(){ enviar('2min'); },120000);              /* si sigue leyendo a los 2 min, avisa igual */
   }catch(e){}
 })();
+
+/* Contador público de visitas únicas del catálogo (GoatCounter: cada visitante cuenta una vez cada 8 horas, sin cookies;
+   la cifra puede tener hasta 4 horas de retraso). Se agrega al final de la línea de versión de la cabecera. */
+(function(){
+  try{
+    var url='https://ealvarez.goatcounter.com/counter/'+encodeURIComponent('/scp-catalogue/')+'.json';
+    var n=null, intentos=0;
+    function pon(){
+      var m=document.getElementById('meta');
+      if(!m||n===null) return false;
+      if(!/Version/.test(m.textContent)) return false;
+      if(document.getElementById('nvisitas')) return true;
+      var s=document.createElement('span'); s.id='nvisitas';
+      s.title='Unique visits counted by GoatCounter: each visitor counts once every 8 hours; no cookies are used.';
+      s.textContent=' | '+n+' unique visits';
+      m.appendChild(s); return true;
+    }
+    fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.count) return;
+      n=j.count;
+      if(!pon()){ var t=setInterval(function(){ if(pon()||++intentos>120) clearInterval(t); },500); }
+    }).catch(function(){});
+  }catch(e){}
+})();

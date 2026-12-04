@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px}
  dl.kv{grid-template-columns:1fr}dl.kv dt{border-bottom:0;padding-bottom:0}.fig1 b{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){dialog#sheet[open]{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}}
 .chk{display:block;font-size:.78em;color:var(--faint);margin-top:.2em;line-height:1.35}
-.credit{font-size:13px;color:var(--muted);margin:.6em 0 0;line-height:1.5}
+.credit{font-size:13px;color:var(--muted);margin:.6em 0 0;line-height:1.5}.credit b{color:#e9f3e2;font-weight:600}.credit.fund{margin:.7em 0 22px}
 .credit a,footer a,.fb a{color:var(--fern)}
 .fb{margin:1.6em 0 .4em;padding-top:1em;border-top:1px solid var(--line);font-size:.92em;color:var(--muted);line-height:1.5}
 footer p{margin:.3em 0}
@@ -171,7 +171,8 @@ footer p{margin:.3em 0}
    <p class="lede">Software for systematic conservation planning and its neighbouring fields - prioritisation, connectivity, restoration, distribution and niche models, population and landscape dynamics, threats and sequential decisions - with every field checked against a primary source.</p>
    <div class="figs" id="figs"><div class="fig1"><b>-</b><span>tools</span></div></div>
    <p class="meta" id="meta">Loading the catalogue</p>
-   <p class="credit">Developed by Eduardo Álvarez-Miranda, Department of Industrial Engineering, School of Engineering, Universidad de Talca - <a href="mailto:ealvarez@utalca.cl">ealvarez@utalca.cl</a> | <a href="mailto:eduardo.alvmir@gmail.com">eduardo.alvmir@gmail.com</a> | <a href="https://www.ealvarez.cl" target="_blank" rel="noopener noreferrer">www.ealvarez.cl</a></p>
+   <p class="credit">Developed by <b>Eduardo Álvarez-Miranda</b><br>Department of Industrial Engineering, School of Engineering, Universidad de Talca<br><a href="mailto:ealvarez@utalca.cl">ealvarez@utalca.cl</a> | <a href="mailto:eduardo.alvmir@gmail.com">eduardo.alvmir@gmail.com</a> | <a href="https://www.ealvarez.cl" target="_blank" rel="noopener noreferrer">www.ealvarez.cl</a></p>
+   <p class="credit fund">Funded by <b>FONDECYT 1260465</b> Resilient marine-terrestrial conservation: a MIP framework for supporting the Kunming-Montreal 30x30 conservation targets</p>
   </div>
   <div class="strip" id="strip" role="link" tabindex="0" aria-label="Open the network of relations between tools"><canvas id="mini" aria-hidden="true"></canvas><span class="cap" id="stripcap">Relations between tools</span></div>
  </div>
@@ -243,7 +244,7 @@ footer p{margin:.3em 0}
   <h3>Domains</h3>
   <table class="gl"><tbody id="domgl"></tbody></table>
   <h3>Relations in the network</h3>
-  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. Tools without a documented relation are not drawn, except core tools, which are always shown; those without relations sit on an outer ring.</p>
+  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. The network groups tools by tier, one circle per tier. Tools without a documented relation are not drawn, except core tools, which are always shown; those without relations sit inside the core circle.</p>
   <h3>Coverage</h3>
   <p>Coverage was measured against 144 seed tools and the 43 tools reviewed by Dutta et al. (2022, Landscape Ecology 37: 2195-2224), held out until measured.</p>
   <h3>Authorship</h3>
@@ -371,20 +372,20 @@ function nvisible(n){return !nv.hidden.has(n.tier)}
 function ndraw(){const cv=$('#net');if(!cv||!NET||$('#network').hidden)return;const dpr=devicePixelRatio||1;nv.W=cv.clientWidth;nv.H=cv.clientHeight;cv.width=nv.W*dpr;cv.height=nv.H*dpr;
  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,nv.W,nv.H);const C={};TIERS.forEach(t=>C[t]=COL(t));const sel=nv.sel,hv=nv.hov;
  const nb=sel?NADJ[sel]:null;const dm=nv.dom;
+ for(const g of (NET.clusters||[])){if(nv.hidden.has(g.tier))continue;const [ox,oy]=npos(g),[rx]=npos({x:g.x+g.r,y:g.y});const rr=Math.abs(rx-ox)+10;c.beginPath();c.arc(ox,oy,rr,0,2*Math.PI);c.strokeStyle=C[g.tier];c.globalAlpha=.35;c.lineWidth=1;c.setLineDash([2,5]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+  c.font='600 13px Duplet, system-ui';c.fillStyle='rgba(233,243,226,.75)';c.textAlign='center';c.fillText(`${g.tier} (${g.n.toLocaleString('en')})`,ox,oy-rr-10);c.textAlign='start'}
  for(const e of NET.edges){const a=NB[e.s],b=NB[e.t];if(!nvisible(a)||!nvisible(b))continue;if(nv.rel&&e.type!==nv.rel)continue;
   const on=sel&&(e.s===sel||e.t===sel);const dimd=dm&&!(a.doms.includes(dm)&&b.doms.includes(dm));
   const [x1,y1]=npos(a),[x2,y2]=npos(b);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
   c.strokeStyle=on?'#e9f3e2':(sel||dimd?'rgba(58,87,69,.25)':'rgba(92,128,104,.55)');c.lineWidth=on?1.6:0.8;c.setLineDash(e.type==='depends_on'||e.type==='uses_solver'?[]:[4,3]);c.stroke()}
  c.setLineDash([]);
- if(NET.n_isolated&&!nv.hidden.has('core')){const [ox,oy]=npos({x:0,y:0}),[rx]=npos({x:.99,y:0});c.beginPath();c.arc(ox,oy,Math.abs(rx-ox),0,2*Math.PI);c.strokeStyle='rgba(200,144,15,.22)';c.lineWidth=1;c.setLineDash([2,5]);c.stroke();c.setLineDash([]);
-  c.font='500 12px Duplet, system-ui';c.fillStyle='rgba(233,243,226,.55)';c.textAlign='center';c.fillText('Core tools without documented relations',ox,oy-Math.abs(rx-ox)-14);c.textAlign='start'}
  for(const n of NET.nodes){if(!nvisible(n))continue;const [x,y]=npos(n);const r=nrad(n);const dimd=(sel&&n.id!==sel&&!(nb&&nb.has(n.id)))||(dm&&!n.doms.includes(dm));
   c.globalAlpha=dimd?.22:1;shape(c,n.tier,x,y,r);if(n.tier==='infrastructure'){c.strokeStyle=C.infrastructure;c.lineWidth=2;c.stroke();c.fillStyle='#122a1d';c.fill();c.stroke()}else{c.fillStyle=C[n.tier];c.fill()}
   c.lineWidth=2;c.strokeStyle='#122a1d';if(n.tier!=='infrastructure')c.stroke();
   if(n.id===sel||n.id===hv){c.lineWidth=2;c.strokeStyle='#f0d77a';shape(c,n.tier,x,y,r+3);c.stroke()}}
  c.globalAlpha=1;c.font='500 13px Duplet, system-ui';c.textBaseline='middle';
  const lab=NET.nodes.filter(n=>nvisible(n)&&(n.id===sel||(nb&&nb.has(n.id))||n.deg>=(nv.s>2.5?3:nv.s>1.5?6:12)||(n.iso&&nv.s>1.8)));
- const placed=[];for(const n of lab.sort((a,b)=>b.deg-a.deg)){const [x,y]=npos(n);const r=nrad(n);const w=c.measureText(n.name).width;const bx=[x+r+4,y-8,x+r+8+w,y+8];
+ const placed=[];for(const n of lab.sort((a,b)=>((b.id===sel)-(a.id===sel))||b.deg-a.deg)){const [x,y]=npos(n);const r=nrad(n);const w=c.measureText(n.name).width;const bx=[x+r+4,y-8,x+r+8+w,y+8];
   if(bx[2]>nv.W||bx[0]<0||y<8||y>nv.H-8)continue;if(placed.some(p=>!(bx[2]<p[0]||bx[0]>p[2]||bx[3]<p[1]||bx[1]>p[3])))continue;placed.push(bx);
   c.fillStyle='rgba(18,42,29,.85)';c.fillRect(bx[0]-2,bx[1],w+6,16);c.fillStyle=(sel&&n.id!==sel&&!(nb&&nb.has(n.id)))?'#7f9585':'#eef3ee';c.fillText(n.name,x+r+5,y)}}
 function nhit(mx,my){let best=null,bd=1e9;for(const n of NET.nodes){if(!nvisible(n))continue;const [x,y]=npos(n);const d=Math.hypot(x-mx,y-my);const r=nrad(n)+6;if(d<r&&d<bd){bd=d;best=n}}return best}
@@ -412,7 +413,7 @@ function nsetup(){if(!NET)return;const cv=$('#net');let drag=null,moved=false;
  $('#nrel').onchange=e=>{nv.rel=e.target.value;ndraw()};
  $('#nlist').innerHTML=NET.nodes.map(n=>`<option value="${esc(n.name)}"></option>`).join('');
  $('#nq').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const n=NET.nodes.find(x=>x.name.toLowerCase()===v)||NET.nodes.find(x=>x.name.toLowerCase().includes(v));if(n)nsel(n.id,true)});
- $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools.${NET.n_isolated?` The outer ring shows the ${NET.n_isolated} core tools that have no documented relation with another tool in the catalogue, so that every core tool appears.`:''} Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Positions come from a force-directed layout (ForceAtlas2): nearby tools share many links, distance has no other meaning.`;
+ $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools. Tools are grouped by tier: each circle gathers one tier, laid out by the relations within it, and lines between circles are relations across tiers.${NET.n_isolated?` Every core tool is drawn; the ${NET.n_isolated} with no documented relation sit inside the core circle without links.`:''} Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Within each circle, positions come from a force-directed layout (ForceAtlas2): nearby tools share many links, distance has no other meaning.`;
  new ResizeObserver(ndraw).observe($('#ncv'));ninfo();}
 function zoomAt(mx,my,f){const ns=Math.min(14,Math.max(.6,nv.s*f));f=ns/nv.s;nv.x=(nv.x-(mx-nv.W/2))*f+(mx-nv.W/2);nv.y=(nv.y-(my-nv.H/2))*f+(my-nv.H/2);nv.s=ns;ndraw()}
 let MT=0,MRUN=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -484,7 +485,7 @@ async function start(){
   t._q=[t.name,(t.aliases||[]).join(' '),t.summary,t.family||'',(t.methods||[]).join(' '),(t.problem_types||[]).join(' '),(t.languages||[]).join(' '),t.id,(t.contributors||[]).map(c=>c.name).join(' '),(t.institutions||[]).join(' ')].join(' ').toLowerCase()});
  const c=k=>T.filter(t=>t.tier===k).length;const fg=[[T.length,'tools'],[c('core'),'core decision tools'],[T.filter(t=>t.access==='open_source').length,'open source'],[T.filter(t=>t.maintenance_status==='active').length,'active']];
  $('#figs').innerHTML=fg.map(([n,l])=>`<div class="fig1"><b>${n.toLocaleString('en')}</b><span>${l}</span></div>`).join('');
- const allv1=T.every(t=>t.confidence==='high');$('#meta').textContent=`Version ${META.version} | cut-off ${META.cutoff_date} | `+(allv1?'every mandatory field verified at a primary source (V1)':`${T.filter(t=>t.confidence==='high').length.toLocaleString('en')} records with every mandatory field verified at a primary source (V1)`);
+ const allv1=T.every(t=>t.confidence==='high');$('#meta').textContent=`Version ${META.version} | last update ${META.cutoff_date}`;
  $('#mver').textContent=`Version ${META.version}, cut-off date ${META.cutoff_date}. ${T.length.toLocaleString('en')} tools.`;
  $('#foot').innerHTML=`<p>Conservation Planning Software Catalogue, version ${esc(META.version)} (${esc(META.cutoff_date)}). Developed by Eduardo Álvarez-Miranda, Department of Industrial Engineering, School of Engineering, Universidad de Talca - <a href="mailto:ealvarez@utalca.cl">ealvarez@utalca.cl</a> | <a href="mailto:eduardo.alvmir@gmail.com">eduardo.alvmir@gmail.com</a> | <a href="https://www.ealvarez.cl" target="_blank" rel="noopener noreferrer">www.ealvarez.cl</a>.</p><p>Records generated ${esc(META.generated.replace('T',' '))}; links open the projects' own pages. Typeface: Duplet (Indian Type Foundry).</p>`;
  $('#tierkey').innerHTML=TIERS.map(t=>`<span>${mark(t)}${t}</span>`).join('');
@@ -499,7 +500,7 @@ async function start(){
  $('#tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')show(tr.dataset.id)});
  $('#prev').onclick=()=>{page--;draw();$('#catalogue').scrollIntoView()};$('#next').onclick=()=>{page++;draw();$('#catalogue').scrollIntoView()};
  $('#loading').remove();glossary();draw();route();window.addEventListener('hashchange',route);
- try{NET=await getJSON('data/network.json?v=944724e2');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
+ try{NET=await getJSON('data/network.json?v=f4a03cd2');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
   $('#stripcap').textContent=`${NET.n_nodes.toLocaleString('en')} tools linked by ${NET.n_edges.toLocaleString('en')} documented relations - open the network`;nsetup();mini(0);miniStart();new ResizeObserver(()=>mini(performance.now())).observe($('#strip'));route()}catch(e){$('#stripcap').textContent='The network could not be loaded.'}
  $('#strip').onclick=()=>{location.hash='network'};$('#strip').onkeydown=e=>{if(e.key==='Enter')location.hash='network'};
  loadLogos().then(()=>draw());}

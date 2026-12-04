@@ -244,7 +244,7 @@ footer p{margin:.3em 0}
   <h3>Domains</h3>
   <table class="gl"><tbody id="domgl"></tbody></table>
   <h3>Relations in the network</h3>
-  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. The network is drawn as one circle divided into slices, one per tier, with angles proportional to the number of tools; the layout is force-directed (repulsion between all tools, attraction along every relation, weaker across tiers) with each tool kept inside its slice. Tools without a documented relation are not drawn, except core tools, which are always shown; those without relations sit in the core slice.</p>
+  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. Tools without a documented relation are not drawn, except core tools, which are always shown; those without relations are placed at random inside the circle, without links.</p>
   <h3>Coverage</h3>
   <p>Coverage was measured against 144 seed tools and the 43 tools reviewed by Dutta et al. (2022, Landscape Ecology 37: 2195-2224), held out until measured.</p>
   <h3>Authorship</h3>
@@ -365,7 +365,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))$('#sheet').c
 /* ---------- network ---------- */
 const nv={s:1,x:0,y:0,sel:null,hov:null,hidden:new Set(),dom:'',rel:'',W:0,H:0};let NB={},NADJ={};
 function npos(n){const m=Math.min(nv.W,nv.H)*0.46;return [nv.W/2+(n.x*m)*nv.s+nv.x,nv.H/2+(n.y*m)*nv.s+nv.y]}
-function nrad(n){return (n.iso?4.4:2.2+Math.sqrt(n.deg)*1.9)*Math.max(.7,Math.min(nv.s,2.2))}
+function nrad(n){return (n.iso?3.8:2.2+Math.sqrt(n.deg)*1.9)*Math.max(.7,Math.min(nv.s,2.2))}
 function shape(c,t,x,y,r){c.beginPath();if(t==='core'){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.25,y);c.lineTo(x,y+r*1.25);c.lineTo(x-r*1.25,y);c.closePath()}
  else if(t==='support'){c.rect(x-r*.95,y-r*.95,r*1.9,r*1.9)}else if(t==='research'){c.moveTo(x,y-r*1.2);c.lineTo(x+r*1.1,y+r*.8);c.lineTo(x-r*1.1,y+r*.8);c.closePath()}else c.arc(x,y,r,0,7)}
 function nvisible(n){return !nv.hidden.has(n.tier)}
@@ -415,7 +415,7 @@ function nsetup(){if(!NET)return;const cv=$('#net');let drag=null,moved=false;
  $('#nrel').onchange=e=>{nv.rel=e.target.value;ndraw()};
  $('#nlist').innerHTML=NET.nodes.map(n=>`<option value="${esc(n.name)}"></option>`).join('');
  $('#nq').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const n=NET.nodes.find(x=>x.name.toLowerCase()===v)||NET.nodes.find(x=>x.name.toLowerCase().includes(v));if(n)nsel(n.id,true)});
- $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools. The circle is divided into slices, one per tier, sized by the number of tools; lines that cross a slice boundary are relations across tiers.${NET.n_isolated?` Every core tool is drawn; the ${NET.n_isolated} with no documented relation sit in the core slice without links.`:''} Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Positions come from a force-directed layout kept inside each slice: nearby tools share many links, distance has no other meaning.`;
+ $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools. ${NET.n_isolated?`Every core tool is drawn: the ${NET.n_isolated} with no documented relation are placed at random inside the circle, without links.`:''} Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Positions come from a force-directed layout (ForceAtlas2): nearby tools share many links, distance has no other meaning.`;
  new ResizeObserver(ndraw).observe($('#ncv'));ninfo();}
 function zoomAt(mx,my,f){const ns=Math.min(14,Math.max(.6,nv.s*f));f=ns/nv.s;nv.x=(nv.x-(mx-nv.W/2))*f+(mx-nv.W/2);nv.y=(nv.y-(my-nv.H/2))*f+(my-nv.H/2);nv.s=ns;ndraw()}
 let MT=0,MRUN=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -502,7 +502,7 @@ async function start(){
  $('#tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')show(tr.dataset.id)});
  $('#prev').onclick=()=>{page--;draw();$('#catalogue').scrollIntoView()};$('#next').onclick=()=>{page++;draw();$('#catalogue').scrollIntoView()};
  $('#loading').remove();glossary();draw();route();window.addEventListener('hashchange',route);
- try{NET=await getJSON('data/network.json?v=57cec830');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
+ try{NET=await getJSON('data/network.json?v=76a7a102');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
   $('#stripcap').textContent=`${NET.n_nodes.toLocaleString('en')} tools linked by ${NET.n_edges.toLocaleString('en')} documented relations - open the network`;nsetup();mini(0);miniStart();new ResizeObserver(()=>mini(performance.now())).observe($('#strip'));route()}catch(e){$('#stripcap').textContent='The network could not be loaded.'}
  $('#strip').onclick=()=>{location.hash='network'};$('#strip').onkeydown=e=>{if(e.key==='Enter')location.hash='network'};
  loadLogos().then(()=>draw());}

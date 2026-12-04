@@ -243,7 +243,7 @@ footer p{margin:.3em 0}
   <h3>Domains</h3>
   <table class="gl"><tbody id="domgl"></tbody></table>
   <h3>Relations in the network</h3>
-  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. Tools without a documented relation are not drawn.</p>
+  <p>Links come from the records (variant of, interface to, successor of, extends, wraps, depends on, data for), from declared package dependencies (CRAN Depends, Imports and LinkingTo; PyPI requirements; Julia Project.toml) and from tool families. Infrastructure tools (optimisation solvers and general-purpose libraries) are left out of the network, so links to them, including the optimisation engines a tool declares, are not drawn; the solvers of each tool remain in its record. Tools without a documented relation are not drawn, except core tools, which are always shown; those without relations sit on an outer ring.</p>
   <h3>Coverage</h3>
   <p>Coverage was measured against 144 seed tools and the 43 tools reviewed by Dutta et al. (2022, Landscape Ecology 37: 2195-2224), held out until measured.</p>
   <h3>Authorship</h3>
@@ -364,7 +364,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target===$('#sheet'))$('#sheet').c
 /* ---------- network ---------- */
 const nv={s:1,x:0,y:0,sel:null,hov:null,hidden:new Set(),dom:'',rel:'',W:0,H:0};let NB={},NADJ={};
 function npos(n){const m=Math.min(nv.W,nv.H)*0.46;return [nv.W/2+(n.x*m)*nv.s+nv.x,nv.H/2+(n.y*m)*nv.s+nv.y]}
-function nrad(n){return (2.2+Math.sqrt(n.deg)*1.9)*Math.max(.7,Math.min(nv.s,2.2))}
+function nrad(n){return (n.iso?4.4:2.2+Math.sqrt(n.deg)*1.9)*Math.max(.7,Math.min(nv.s,2.2))}
 function shape(c,t,x,y,r){c.beginPath();if(t==='core'){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.25,y);c.lineTo(x,y+r*1.25);c.lineTo(x-r*1.25,y);c.closePath()}
  else if(t==='support'){c.rect(x-r*.95,y-r*.95,r*1.9,r*1.9)}else if(t==='research'){c.moveTo(x,y-r*1.2);c.lineTo(x+r*1.1,y+r*.8);c.lineTo(x-r*1.1,y+r*.8);c.closePath()}else c.arc(x,y,r,0,7)}
 function nvisible(n){return !nv.hidden.has(n.tier)}
@@ -376,19 +376,21 @@ function ndraw(){const cv=$('#net');if(!cv||!NET||$('#network').hidden)return;co
   const [x1,y1]=npos(a),[x2,y2]=npos(b);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
   c.strokeStyle=on?'#e9f3e2':(sel||dimd?'rgba(58,87,69,.25)':'rgba(92,128,104,.55)');c.lineWidth=on?1.6:0.8;c.setLineDash(e.type==='depends_on'||e.type==='uses_solver'?[]:[4,3]);c.stroke()}
  c.setLineDash([]);
+ if(NET.n_isolated&&!nv.hidden.has('core')){const [ox,oy]=npos({x:0,y:0}),[rx]=npos({x:.99,y:0});c.beginPath();c.arc(ox,oy,Math.abs(rx-ox),0,2*Math.PI);c.strokeStyle='rgba(200,144,15,.22)';c.lineWidth=1;c.setLineDash([2,5]);c.stroke();c.setLineDash([]);
+  c.font='500 12px Duplet, system-ui';c.fillStyle='rgba(233,243,226,.55)';c.textAlign='center';c.fillText('Core tools without documented relations',ox,oy-Math.abs(rx-ox)-14);c.textAlign='start'}
  for(const n of NET.nodes){if(!nvisible(n))continue;const [x,y]=npos(n);const r=nrad(n);const dimd=(sel&&n.id!==sel&&!(nb&&nb.has(n.id)))||(dm&&!n.doms.includes(dm));
   c.globalAlpha=dimd?.22:1;shape(c,n.tier,x,y,r);if(n.tier==='infrastructure'){c.strokeStyle=C.infrastructure;c.lineWidth=2;c.stroke();c.fillStyle='#122a1d';c.fill();c.stroke()}else{c.fillStyle=C[n.tier];c.fill()}
   c.lineWidth=2;c.strokeStyle='#122a1d';if(n.tier!=='infrastructure')c.stroke();
   if(n.id===sel||n.id===hv){c.lineWidth=2;c.strokeStyle='#f0d77a';shape(c,n.tier,x,y,r+3);c.stroke()}}
  c.globalAlpha=1;c.font='500 13px Duplet, system-ui';c.textBaseline='middle';
- const lab=NET.nodes.filter(n=>nvisible(n)&&(n.id===sel||(nb&&nb.has(n.id))||n.deg>=(nv.s>2.5?3:nv.s>1.5?6:12)));
+ const lab=NET.nodes.filter(n=>nvisible(n)&&(n.id===sel||(nb&&nb.has(n.id))||n.deg>=(nv.s>2.5?3:nv.s>1.5?6:12)||(n.iso&&nv.s>1.8)));
  const placed=[];for(const n of lab.sort((a,b)=>b.deg-a.deg)){const [x,y]=npos(n);const r=nrad(n);const w=c.measureText(n.name).width;const bx=[x+r+4,y-8,x+r+8+w,y+8];
   if(bx[2]>nv.W||bx[0]<0||y<8||y>nv.H-8)continue;if(placed.some(p=>!(bx[2]<p[0]||bx[0]>p[2]||bx[3]<p[1]||bx[1]>p[3])))continue;placed.push(bx);
   c.fillStyle='rgba(18,42,29,.85)';c.fillRect(bx[0]-2,bx[1],w+6,16);c.fillStyle=(sel&&n.id!==sel&&!(nb&&nb.has(n.id)))?'#7f9585':'#eef3ee';c.fillText(n.name,x+r+5,y)}}
 function nhit(mx,my){let best=null,bd=1e9;for(const n of NET.nodes){if(!nvisible(n))continue;const [x,y]=npos(n);const d=Math.hypot(x-mx,y-my);const r=nrad(n)+6;if(d<r&&d<bd){bd=d;best=n}}return best}
 function ninfo(){const I=$('#ninfo');const id=nv.sel;if(!id){I.innerHTML=`<h3>Select a tool</h3><p class="s">Click a mark to see its documented relations. Drag to move, scroll or use the buttons to zoom. Solid lines are declared package dependencies; dashed lines are other relations (interface, variant, successor, extension, wrapper, data, family).</p>`;return}
  const n=NB[id],t=BY[id];const L=NET.edges.filter(e=>e.s===id||e.t===id).map(e=>{const o=e.s===id?e.t:e.s;const out=e.s===id;return {o,txt:out?`this tool ${REL[e.type]||e.type}`:`${REL[e.type]||e.type} this tool`}});
- I.innerHTML=`<h3>${esc(n.name)}</h3><p class="s"><span class="mk">${mark(n.tier,13)}${esc(n.tier)}</span> | ${esc(n.doms.join(', '))}</p><p><button class="link" type="button" id="nopen">Open the record</button></p><p class="s">${L.length} relation${L.length===1?'':'s'}</p><ul>${L.map(x=>`<li><button class="link" type="button" data-n="${esc(x.o)}">${esc(NB[x.o].name)}</button><span class="t">${esc(x.txt)}</span></li>`).join('')}</ul>`;
+ I.innerHTML=`<h3>${esc(n.name)}</h3><p class="s"><span class="mk">${mark(n.tier,13)}${esc(n.tier)}</span> | ${esc(n.doms.join(', '))}</p><p><button class="link" type="button" id="nopen">Open the record</button></p><p class="s">${L.length?`${L.length} relation${L.length===1?'':'s'}`:'No documented relation with another tool in the catalogue (shown because every core tool is drawn).'}</p>${(t&&(t.solvers||[]).filter(x=>x!=='built_in').length)?`<p class="s">Optimisation engines: ${esc((t.solvers||[]).filter(x=>x!=='built_in').join(', '))}</p>`:''}<ul>${L.map(x=>`<li><button class="link" type="button" data-n="${esc(x.o)}">${esc(NB[x.o].name)}</button><span class="t">${esc(x.txt)}</span></li>`).join('')}</ul>`;
  $('#nopen').onclick=()=>show(id);I.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>{nsel(b.dataset.n,true)});}
 function nsel(id,center){nv.sel=id;if(id&&center){const n=NB[id];const m=Math.min(nv.W,nv.H)*0.46;nv.s=Math.max(nv.s,2.2);nv.x=-(n.x*m)*nv.s;nv.y=-(n.y*m)*nv.s}ninfo();ndraw()}
 function nsetup(){if(!NET)return;const cv=$('#net');let drag=null,moved=false;
@@ -410,7 +412,7 @@ function nsetup(){if(!NET)return;const cv=$('#net');let drag=null,moved=false;
  $('#nrel').onchange=e=>{nv.rel=e.target.value;ndraw()};
  $('#nlist').innerHTML=NET.nodes.map(n=>`<option value="${esc(n.name)}"></option>`).join('');
  $('#nq').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const n=NET.nodes.find(x=>x.name.toLowerCase()===v)||NET.nodes.find(x=>x.name.toLowerCase().includes(v));if(n)nsel(n.id,true)});
- $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools. Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Positions come from a force-directed layout (ForceAtlas2): nearby tools share many links, distance has no other meaning.`;
+ $('#nnote').textContent=`${NET.n_nodes.toLocaleString('en')} tools with at least one documented relation and ${NET.n_edges.toLocaleString('en')} relations; the largest connected group holds ${NET.giant} tools.${NET.n_isolated?` The outer ring shows the ${NET.n_isolated} core tools that have no documented relation with another tool in the catalogue, so that every core tool appears.`:''} Infrastructure tools (solvers and general-purpose libraries) are not drawn. Mark shape and colour both show the tier. Positions come from a force-directed layout (ForceAtlas2): nearby tools share many links, distance has no other meaning.`;
  new ResizeObserver(ndraw).observe($('#ncv'));ninfo();}
 function zoomAt(mx,my,f){const ns=Math.min(14,Math.max(.6,nv.s*f));f=ns/nv.s;nv.x=(nv.x-(mx-nv.W/2))*f+(mx-nv.W/2);nv.y=(nv.y-(my-nv.H/2))*f+(my-nv.H/2);nv.s=ns;ndraw()}
 let MT=0,MRUN=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -497,7 +499,7 @@ async function start(){
  $('#tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')show(tr.dataset.id)});
  $('#prev').onclick=()=>{page--;draw();$('#catalogue').scrollIntoView()};$('#next').onclick=()=>{page++;draw();$('#catalogue').scrollIntoView()};
  $('#loading').remove();glossary();draw();route();window.addEventListener('hashchange',route);
- try{NET=await getJSON('data/network.json?v=47611eec');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
+ try{NET=await getJSON('data/network.json?v=944724e2');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
   $('#stripcap').textContent=`${NET.n_nodes.toLocaleString('en')} tools linked by ${NET.n_edges.toLocaleString('en')} documented relations - open the network`;nsetup();mini(0);miniStart();new ResizeObserver(()=>mini(performance.now())).observe($('#strip'));route()}catch(e){$('#stripcap').textContent='The network could not be loaded.'}
  $('#strip').onclick=()=>{location.hash='network'};$('#strip').onkeydown=e=>{if(e.key==='Enter')location.hash='network'};
  loadLogos().then(()=>draw());}

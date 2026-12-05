@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conservation Planning Software Catalogue</title>
-<meta name="description" content="Catalogue of 2,590 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
+<meta name="description" content="Catalogue of 2,374 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
 <meta name="author" content="Eduardo Álvarez-Miranda">
 <link rel="canonical" href="https://www.ealvarez.cl/scp-catalogue/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Conservation Planning Software Catalogue">
-<meta property="og:description" content="Catalogue of 2,590 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
+<meta property="og:description" content="Catalogue of 2,374 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
 <meta property="og:url" content="https://www.ealvarez.cl/scp-catalogue/">
 <meta property="og:image" content="https://www.ealvarez.cl/scp-catalogue/img/og_card.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Exploded stack of conservation planning layers beside the catalogue title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Conservation Planning Software Catalogue">
-<meta name="twitter:description" content="Catalogue of 2,590 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
+<meta name="twitter:description" content="Catalogue of 2,374 software tools for systematic conservation planning and related fields (prioritisation, connectivity, restoration, species distribution and niche models, population and landscape dynamics, threats and sequential decisions). Developed by Eduardo Álvarez-Miranda, Universidad de Talca.">
 <meta name="twitter:image" content="https://www.ealvarez.cl/scp-catalogue/img/og_card.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
@@ -334,6 +334,10 @@ footer p{margin:.3em 0;max-width:120ch}
   <p>Software registries (CRAN, R-universe, PyPI, conda-forge, the Julia General registry and the QGIS plugin repository), code repositories (GitHub, GitLab and Zenodo), the literature (the maintainer's reference library, OpenAlex and Consensus) and web catalogues (BON in a Box, CoMSES Net, the EMF catalogue and IPBES) were searched with a fixed list of terms per domain. Snowballing through citations, reverse dependencies and the authors' other repositories continued until two consecutive rounds added fewer than 3% new tools and no new core tool. The first periodic update added targeted searches for the six domains with the thinnest coverage: multi-action planning, scheduling, connectivity optimisation, mechanistic niche models, risk and uncertainty, and multi-objective planning.</p>
   <h3>Screening and characterisation</h3>
   <p>Candidates passed two screenings (title and abstract, then primary documentation), with a blind double screening of a 10% sample. Each included tool was characterised against a JSON schema: tier, domains, realm, software type, languages, licence, access, links, dates, maintenance status, descriptive article and documented relations.</p>
+  <h3>What counts as a tool</h3>
+  <p>Since version 1.4.0 a record must describe a digital tool: software that users run or configure with their own data or parameters to produce a new result. This covers packages and libraries; desktop, web and Shiny applications in which users load or define their data, parameters or scenarios; GIS plugins; data and API clients; reusable research code; and generic, configurable models. The tool must also be designed or documented for at least one of the catalogue's domains, and be documented well enough to be characterised. Three exceptions are kept: historical tools documented in an article or manual that can no longer be obtained; viewers that show the precomputed results of a specific plan or assessment; and data packages built as inputs for planning tools in the catalogue.</p>
+  <p>Not included: code, models or formulations from a single study that cannot be used with other data without rewriting them, even with a README and a licence (their article is listed under the catalogued tool they used); data products and information systems whose value is curated content (their data and API clients remain); methods, indices, protocols, tutorials and courses without software of their own; duplicates and regional deployments of a catalogued tool, recorded as its aliases; and entries without a verifiable artefact, which move to a list of tools to be confirmed. Generic software is listed only when catalogue tools use it as an engine (infrastructure tier).</p>
+  <p>Version 1.4.0 applied these criteria to the 2,590 records of version 1.3.1. A blind double screening of every record flagged 440 candidates. Those candidates and every other core and research record (612 in all) were then verified against their primary sources, with a blind re-verification of a random 10% (Cohen's kappa 0.82 for keeping versus removing). 216 records left the catalogue (208 removed and 8 moved to the list to be confirmed) and 16 changed tier. Every removal is recorded with its reason in the catalogue's exclusion list, available from the maintainer.</p>
   <h3>Verification</h3>
   <p>Every field records its source, the date it was checked and a verification level: V1 means a primary source (the registry entry, the repository, the official documentation or the descriptive article). Since version 1.1.0 every mandatory field of every record is at V1. A record whose mandatory fields could not be confirmed from a primary source leaves the catalogue for a list of tools to be confirmed. When closed software does not state its implementation language in its official pages, the field reads "not disclosed" and cites the pages checked.</p>
   <p>Version 1.2.0 reviewed every record again, field by field, with three successive waves of verifiers. The first filled the empty fields (first release, latest version and its date, licence, platforms, interfaces, data model, problem types, methods, solvers and the descriptive publication); the second checked the warnings left by the first, the remaining gaps and the date of the last update; the third resolved the open doubts left in the notes, including duplicate records, which were merged. Every DOI was checked against Crossref (or Zenodo and OpenAlex for DataCite DOIs) and every citation was rebuilt from that metadata. A field the projects do not document reads "Not documented by the project" and lists what was checked; a project without numbered releases reads "No numbered releases". For development versions without a published release, the date is that of the commit that set the version number.</p>
@@ -360,7 +364,7 @@ footer p{margin:.3em 0;max-width:120ch}
 </main>
 <footer class="band" id="foot"></footer>
 <dialog id="sheet" aria-labelledby="sh-name"><div class="sh-top"><div class="logo" id="sh-logo"></div><div><h2 id="sh-name"></h2><div class="sh-sub" id="sh-sub"></div></div><button type="button" class="sh-x" id="sh-x" aria-label="Close">×</button></div><div class="sh-body" id="sh-body"></div></dialog>
-<script>window.__SZ=17809229;</script>
+<script>window.__SZ=16241331;</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -428,7 +432,7 @@ function draw(){const q=$('#q').value.trim().toLowerCase();const R=filt().sort((
  $('#prev').disabled=page===0;$('#next').disabled=page>=np-1;
  const d=$('#f-domain').value,ti=$('#f-tier').value;$('#lt').textContent=d?(DOM[d]||d):(ti?ti[0].toUpperCase()+ti.slice(1)+' tools':'All tools');window._R=R;fcount();}
 /* ---------- specimen sheet ---------- */
-function loadLogos(){if(!logoP)logoP=getJSON('data/logos.json?v=73cfa82b').then(x=>{LOGOS=x;return x}).catch(()=>{LOGOS={};return LOGOS});return logoP}
+function loadLogos(){if(!logoP)logoP=getJSON('data/logos.json?v=c83e4ad0').then(x=>{LOGOS=x;return x}).catch(()=>{LOGOS={};return LOGOS});return logoP}
 function setLogo(t){const L=$('#sh-logo');const mono=()=>{L.className='logo mono';L.innerHTML=genicon(t,64);L.title='No logo published by the project: generic icon for its software type'};
  if(LOGOS&&LOGOS[t.id]){L.className='logo'+((LOGOS.__dark||[]).includes(t.id)?' dk':'');L.innerHTML='';const im=new Image();im.alt=t.name+' logo';im.src=LOGOS[t.id];L.title='Logo from '+(t.logo_src||'the project repository');L.appendChild(im)}else{mono();if(!LOGOS)loadLogos().then(()=>{if($('#sheet').open&&$('#sheet').dataset.id===t.id&&LOGOS[t.id])setLogo(t)})}}
 const vb=(t,k)=>{const v=(t.verification||{})[k];return v?`<span class="v1" title="${esc(v[1])} (checked ${esc(v[2])})">${esc(v[0])}</span>`:''};
@@ -583,14 +587,14 @@ function note(t){const c=$('#count');const o=c.textContent;c.textContent=t;setTi
 async function dl(name,mime,txt){const b=new Blob([txt],{type:mime});if(DLC){try{await DLC.save({filename:name,data:b})}catch(e){if(!e||e.code!=='declined')note('The download could not be completed here ('+((e&&e.code)||'error')+'). The same files are in the catalogue folder.')}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('#dl-json').onclick=()=>dl('catalogue.json','application/json',JSON.stringify({metadata:META,tools:T.map(({_q,year,cites,logo_src,...r})=>r)},null,1));
-$('#dl-bib').onclick=async()=>{try{const r=await fetch('data/bib.txt?v=dadc0027');dl('catalogue_descriptive_articles_bibtex.txt','text/plain',await r.text())}catch(e){note('The BibTeX file could not be loaded.')}};
+$('#dl-bib').onclick=async()=>{try{const r=await fetch('data/bib.txt?v=4242949a');dl('catalogue_descriptive_articles_bibtex.txt','text/plain',await r.text())}catch(e){note('The BibTeX file could not be loaded.')}};
 $('#dl-csv').onclick=()=>{const C=['id','name','aliases','summary','tier','domains','realm','software_type','languages','license','access','maintenance_status','date_first_release','date_latest_release','date_last_commit','repository','homepage','registry','primary_publication_doi','citations_openalex','contributors','countries','institutions'];
  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const L=v=>Array.isArray(v)?v.join('; '):v;
  const rows=filt().map(t=>[t.id,t.name,L(t.aliases),t.summary,t.tier,L(t.domains),L(t.realm),t.software_type,L(t.languages),t.license,t.access,t.maintenance_status,t.date_first_release,t.date_latest_release,t.date_last_commit,(t.urls||{}).repository,(t.urls||{}).homepage,(t.urls||{}).registry,(t.primary_publication||{}).doi,(t.citations_openalex||{}).count,(t.contributors||[]).map(c=>c.name).join('; '),(t.countries||[]).map(CN).join('; '),(t.institutions||[]).join('; ')].map(q).join(','));
  dl('catalogue.csv','text/csv',[C.join(',')].concat(rows).join('\n'))};
 /* ---------- start ---------- */
 async function start(){
- let D;try{D=await getJSON('data/tools.json?v=c5dbe3fd',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
+ let D;try{D=await getJSON('data/tools.json?v=6b8d1477',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
  catch(e){$('#loading').textContent='The catalogue data could not be loaded ('+e.message+').';return}
  META=D.metadata;T=D.tools;T.forEach(t=>{BY[t.id]=t;t.year=+((t.date_first_release||'').slice(0,4))||null;t.yupd=+((t.date_last_update||'').slice(0,4))||null;t.cites=(t.citations_openalex||{}).count||0;
   t._q=[t.name,(t.aliases||[]).join(' '),t.summary,t.family||'',(t.methods||[]).join(' '),(t.problem_types||[]).join(' '),(t.languages||[]).join(' '),t.id,(t.contributors||[]).map(c=>c.name).join(' '),(t.institutions||[]).join(' ')].join(' ').toLowerCase()});
@@ -611,7 +615,7 @@ async function start(){
  $('#tb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')show(tr.dataset.id)});
  $('#prev').onclick=()=>{page--;draw();$('#catalogue').scrollIntoView()};$('#next').onclick=()=>{page++;draw();$('#catalogue').scrollIntoView()};
  $('#loading').remove();glossary();draw();route();window.addEventListener('hashchange',route);
- try{NET=await getJSON('data/network.json?v=1abfbad7');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
+ try{NET=await getJSON('data/network.json?v=eb63f6b5');NET.nodes.forEach(n=>{NB[n.id]=n;NADJ[n.id]=new Set()});NET.edges.forEach(e=>{NADJ[e.s].add(e.t);NADJ[e.t].add(e.s)});
   if($('#stripcap'))$('#stripcap').textContent=`${NET.n_nodes.toLocaleString('en')} tools linked by ${NET.n_edges.toLocaleString('en')} documented relations: open the network`;nsetup();if($('#strip')){mini(0);miniStart();new ResizeObserver(()=>mini(performance.now())).observe($('#strip'))}route()}catch(e){console.warn('network',e)}
  if($('#strip')){$('#strip').onclick=()=>{location.hash='network'};$('#strip').onkeydown=e=>{if(e.key==='Enter')location.hash='network'};}
  loadLogos().then(()=>draw());}

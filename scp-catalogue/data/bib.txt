@@ -980,7 +980,7 @@ geospatial networks},
 
 @article{smith2023spatially,
   title = {Spatially explicit Bayesian hierarchical models improve estimates of avian population status and trends},
-  author = {Smith, Adam C and D. Binley, Allison and Daly, Lindsay and Edwards, Brandon P M and Ethier, Danielle and Frei, Barbara and Iles, David and Meehan, Timothy D and Michel, Nicole L and Smith, Paul A},
+  author = {Smith, Adam C and Binley, Allison D. and Daly, Lindsay and Edwards, Brandon P M and Ethier, Danielle and Frei, Barbara and Iles, David and Meehan, Timothy D and Michel, Nicole L and Smith, Paul A},
   year = {2023},
   journal = {Ornithological Applications},
   volume = {126},
@@ -2146,7 +2146,7 @@ geospatial networks},
 
 @misc{esser2025caretsdm,
   title = {caretSDM: Build Species Distribution Modeling using 'caret'},
-  author = {Esser, Luíz Fernando and Ré, Reginaldo and R. Lima, Marcos and Couto, Edivando and Hilário Delconte Ferreira, José and Batista, Valéria and Bailly, Dayani},
+  author = {Esser, Luíz Fernando and Ré, Reginaldo and Lima, Marcos R. and Couto, Edivando and Hilário Delconte Ferreira, José and Batista, Valéria and Bailly, Dayani},
   year = {2025},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.caretSDM},
@@ -2576,6 +2576,18 @@ geospatial networks},
   pages = {782--785},
   doi = {10.2193/0091-7648(2005)33[782:srapft]2.0.co;2},
   note = {Not in the reference library. Tool: CloseTest (closetest). Metadata checked 2026-12-05}
+}
+
+@article{verburg2002modeling,
+  title = {Modeling the Spatial Dynamics of Regional Land Use: The CLUE-S Model},
+  author = {VERBURG, PETER H. and SOEPBOER, WELMOED and VELDKAMP, A. and LIMPIADA, RAMIL and ESPALDON, VICTORIA and MASTURA, SHARIFAH S.A.},
+  year = {2002},
+  journal = {Environmental Management},
+  volume = {30},
+  number = {3},
+  pages = {391--405},
+  doi = {10.1007/s00267-002-2630-x},
+  note = {Not in the reference library. Tool: CLUE-S (clue-s). Metadata checked 2026-12-05}
 }
 
 @article{smith2019the,
@@ -3347,6 +3359,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: DEPONS2R (depons2r). Metadata checked 2026-12-05}
 }
 
+@article{stockwell1999the,
+  title = {The GARP modelling system: problems and solutions to automated spatial prediction},
+  author = {STOCKWELL, DAVID},
+  year = {1999},
+  journal = {International Journal of Geographical Information Science},
+  volume = {13},
+  number = {2},
+  pages = {143--158},
+  doi = {10.1080/136588199241391},
+  note = {Not in the reference library. Tool: DesktopGarp (desktop-garp). Metadata checked 2026-12-05}
+}
+
 @article{soetaert2010solving,
   title = {Solving Differential Equations in
                     R
@@ -3970,9 +3994,9 @@ geospatial networks},
   note = {Not in the reference library. Tool: Ecopath with Ecosim (ecopath-with-ecosim). Metadata checked 2026-12-05}
 }
 
-@article{a.kearney2017ecopathmatlab,
+@article{kearney2017ecopathmatlab,
   title = {ecopath_matlab: A Matlab-based implementation of the Ecopath food web algorithm},
-  author = {A. Kearney, Kelly},
+  author = {Kearney, Kelly A.},
   year = {2017},
   journal = {The Journal of Open Source Software},
   volume = {2},
@@ -7739,6 +7763,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: Land-use-informed Regional Impact Risk Classification (RIRC) Analysis Pipeline (land-use-informed-regional-impact-risk-classification-rirc-a). Metadata checked 2026-12-05}
 }
 
+@article{schumacher2004improving,
+  title = {Improving the formulation of tree growth and succession in a spatially explicit landscape model},
+  author = {Schumacher, Sabine and Bugmann, Harald and Mladenoff, David J.},
+  year = {2004},
+  journal = {Ecological Modelling},
+  volume = {180},
+  number = {1},
+  pages = {175--194},
+  doi = {10.1016/j.ecolmodel.2003.12.055},
+  note = {Not in the reference library. Tool: LandClim (landclim). Metadata checked 2026-12-05}
+}
+
 @article{blankenship2021vegetation,
   title = {Vegetation dynamics models: a comprehensive set for natural resource assessment and planning in the United States},
   author = {Blankenship, Kori and Swaty, Randy and Hall, Kimberly R. and Hagen, Sarah and Pohl, Kelly and Shlisky Hunt, Ayn and Patton, Jeannie and Frid, Leonardo and Smith, Jim},
@@ -8652,9 +8688,9 @@ quality assessment data},
   note = {Not in the reference library. Tool: MASE (mase). Metadata checked 2026-12-05}
 }
 
-@article{c.coelho2016mase,
+@article{coelho2016mase,
   title = {MASE-BDI: agent-based simulator for environmental land change with efficient and parallel auto-tuning},
-  author = {C. Coelho, Cássio G. and Abreu, Carolina G. and Ramos, Rafael M. and D. Mendes, Aldo H. and Teodoro, George and Ralha, Célia G.},
+  author = {Coelho, Cássio G. C. and Abreu, Carolina G. and Ramos, Rafael M. and Mendes, Aldo H. D. and Teodoro, George and Ralha, Célia G.},
   year = {2016},
   journal = {Applied Intelligence},
   volume = {45},
@@ -9806,6 +9842,15 @@ quality assessment data},
   number = {3},
   doi = {10.1002/env.2440},
   note = {Not in the reference library. Tool: multAbund (multabund). Metadata checked 2026-12-05}
+}
+
+@article{anon2005x,
+  title = {},
+  author = {},
+  year = {2005},
+  journal = {Environmental Modelling \& Software},
+  doi = {10.1016/j.envsoft.2004.10.001},
+  note = {Not in the reference library. Tool: MultCSync (multcsync). Metadata checked 2026-12-05}
 }
 
 @misc{anon2015multiland,
@@ -11557,7 +11602,7 @@ quality assessment data},
 
 @article{hahsler2025pomdp,
   title = {Pomdp: A Computational Infrastructure for Partially Observable Markov Decision Processes},
-  author = {Hahsler, Michael and R. Cassandra, Anthony},
+  author = {Hahsler, Michael and Cassandra, Anthony R.},
   year = {2025},
   journal = {The R Journal},
   volume = {16},
@@ -12282,6 +12327,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: Rage (rage). Metadata checked 2026-12-05}
 }
 
+@article{ferson1989extreme,
+  title = {Extreme event risk analysis for age-structured populations},
+  author = {Ferson, Scott and Ginzburg, Lev and Silvers, Abraham},
+  year = {1989},
+  journal = {Ecological Modelling},
+  volume = {47},
+  number = {1-2},
+  pages = {175--187},
+  doi = {10.1016/0304-3800(89)90116-6},
+  note = {Not in the reference library. Tool: RAMAS (ramas). Metadata checked 2026-12-05}
+}
+
 @article{davisrabosky2016coral,
   title = {Coral snakes predict the evolution of mimicry across New World snakes},
   author = {Davis Rabosky, Alison R. and Cox, Christian L. and Rabosky, Daniel L. and Title, Pascal O. and Holmes, Iris A. and Feldman, Anat and McGuire, Jimmy A.},
@@ -12741,6 +12798,18 @@ quality assessment data},
   pages = {105813},
   doi = {10.1016/j.envsoft.2023.105813},
   note = {Not in the reference library. Tool: ResNatSeed (resnatseed). Metadata checked 2026-12-05}
+}
+
+@article{kelley2002place,
+  title = {Place prioritization for biodiversity reserve network design: a comparison of the SITES and ResNet software packages for coverage and efficiency},
+  author = {Kelley, Chris and Garson, Justin and Aggarwal, Anshu and Sarkar, Sahotra},
+  year = {2002},
+  journal = {Diversity and Distributions},
+  volume = {8},
+  number = {5},
+  pages = {297--306},
+  doi = {10.1046/j.1472-4642.2002.00155.x},
+  note = {Not in the reference library. Tool: ResNet (resnet). Metadata checked 2026-12-05}
 }
 
 @article{lele2009a,
@@ -15009,6 +15078,15 @@ Exploratory Model},
   note = {Not in the reference library. Tool: Suitability Cube (suitability-cube). Metadata checked 2026-12-05}
 }
 
+@incollection{anon2009x,
+  title = {},
+  author = {},
+  year = {2009},
+  booktitle = {Spatial Conservation Prioritization},
+  doi = {10.1093/oso/9780199547760.003.0017},
+  note = {In the reference library (PDF without a Zotero entry). Tool: Surrogacy (surrogacy). Metadata checked 2026-12-05}
+}
+
 @article{ward2025surveyjoin,
   title = {surveyjoin: a standardized database of scientific trawl surveys in the Northeast Pacific Ocean},
   author = {Ward, Eric J. and English, Philina A. and Rooper, Christopher N. and Ferriss, Bridget E. and Whitmire, Curt E. and Wetzel, Chantel R. and Barnett, Lewis A. K. and Anderson, Sean C. and Thorson, James T. and Johnson, Kelli F. and Indivero, Julia and Markowitz, Emily H.},
@@ -15095,6 +15173,18 @@ Exploratory Model},
   howpublished = {California Digital Library (CDL)},
   doi = {10.32942/X2VQ10},
   note = {Not in the reference library. Tool: tabpfnsdm (tabpfnsdm). Metadata checked 2026-12-05}
+}
+
+@article{faith2001a,
+  title = {A biodiversity conservation plan for Papua New Guinea based on biodiversity trade-offs analysis},
+  author = {Faith, Daniel P. and Margules, C. R. and Walker, P. A.},
+  year = {2001},
+  journal = {Pacific Conservation Biology},
+  volume = {6},
+  number = {4},
+  pages = {304--324},
+  doi = {10.1071/PC010304},
+  note = {Not in the reference library. Tool: TARGET (target). Metadata checked 2026-12-05}
 }
 
 @article{ross2023estimating,
@@ -15225,7 +15315,7 @@ Exploratory Model},
 
 @misc{hughes2026temporalmodelr,
   title = {TemporalModelR: Temporally Explicit Species Distribution Modelling},
-  author = {Hughes, Connor and Castaneda-Guzman, Mariana and E. Escobar, Luis},
+  author = {Hughes, Connor and Castaneda-Guzman, Mariana and Escobar, Luis E.},
   year = {2026},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.TemporalModelR},

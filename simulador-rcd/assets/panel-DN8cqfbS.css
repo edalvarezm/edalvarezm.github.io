@@ -1,0 +1,92 @@
+/* Panel de datos (admin.html). Usa las variables de diseño del simulador. */
+.adm { min-height: 100vh; background: var(--sup-fondo); color: var(--tinta); font-family: Duplet, system-ui, sans-serif; font-size: var(--t-cuerpo); padding: var(--e-5) var(--e-6) var(--e-8); }
+.adm__aviso-inicial { padding: var(--e-6); font-size: var(--t-bloque); color: var(--texto-2); max-width: 720px; }
+.adm__aviso-inicial--error { color: var(--error-texto); }
+.adm__encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e-5); flex-wrap: wrap; margin-bottom: var(--e-4); }
+.adm__titulo { font-size: var(--t-modulo); font-weight: var(--p-extra); color: var(--texto-acento); line-height: 1.15; margin: 0 0 var(--e-2); }
+.adm__bajada { color: var(--texto-2); font-size: var(--t-lectura); max-width: 760px; margin: 0; }
+.adm__cuenta { display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+.adm__usuario { color: var(--texto-3); font-size: var(--t-nota); }
+.adm__pestanas { display: flex; gap: var(--e-1); border-bottom: 1px solid var(--borde-fuerte); margin-bottom: var(--e-4); flex-wrap: wrap; }
+.adm__pestana { background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--e-2) var(--e-3); font: inherit; color: var(--texto-2); cursor: pointer; }
+.adm__pestana:hover { color: var(--texto-acento); }
+.adm__pestana:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.adm__pestana--activa { color: var(--texto-acento); border-bottom-color: var(--azul); font-weight: var(--p-medio); }
+.adm__mensaje:not(:empty) { margin-bottom: var(--e-4); }
+.adm__barra { display: flex; gap: var(--e-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--e-3); }
+.adm__buscar { min-width: 280px; padding: var(--e-1) var(--e-2); border: 1px solid var(--borde-campo); border-radius: var(--r-1); font: inherit; background: var(--sup-campo); }
+.adm__tabla tbody tr { cursor: pointer; }
+.adm__tabla tbody tr:hover td { background: var(--sup-seleccion); }
+.adm__fila--abierta td { background: var(--sup-seleccion); }
+.adm__detalle-fila td, .adm__detalle-fila:hover td { background: var(--sup-tarjeta) !important; cursor: default; }
+.adm__codigo { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adm__nombre { font-weight: var(--p-medio); }
+.adm__organismo { color: var(--texto-3); font-size: var(--t-nota); }
+.adm__num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm__estado, .adm__marca { display: inline-block; padding: 1px var(--e-2); border-radius: var(--r-redondo); font-size: var(--t-nota); white-space: nowrap; }
+.adm__estado--pendiente { background: #FFF3CC; color: #6E4F00; }
+.adm__estado--incluida { background: #DDF5EA; color: #00663F; }
+.adm__estado--dudosa { background: #FFE6E0; color: #9A2E14; }
+.adm__estado--senal, .adm__estado--excluida { background: var(--rejilla); color: var(--texto-2); }
+.adm__marca { border: 1px solid var(--borde-fuerte); color: var(--texto-2); }
+.adm__marca--incluida { border-color: #00855A; color: #00663F; }
+.adm__detalle { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3) var(--e-2); }
+.adm__detalle-datos p { margin: 0 0 var(--e-1); }
+.adm__descripcion { max-width: 900px; color: var(--texto-2); white-space: pre-wrap; }
+.adm__fila-campos { display: flex; gap: var(--e-4); flex-wrap: wrap; align-items: flex-end; }
+.adm__fila-campos .campo { min-width: 180px; }
+.adm .campo input, .adm .campo select, .adm .campo textarea { font: inherit; padding: var(--e-1) var(--e-2); border: 1px solid var(--borde-campo); border-radius: var(--r-1); background: var(--sup-campo); }
+.adm .campo textarea { min-width: 260px; }
+.adm__residuo { padding: var(--e-2) var(--e-3); background: var(--azul-suave); border-radius: var(--r-1); }
+.adm__acciones { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+.adm__nota { color: var(--texto-3); font-size: var(--t-nota); }
+.adm__texto { max-width: 860px; font-size: var(--t-lectura); color: var(--texto-2); }
+.adm__texto ol { padding-left: var(--e-5); }
+.adm__progreso { margin: var(--e-3) 0; color: var(--texto-acento); font-weight: var(--p-medio); }
+.adm__tarjeta { background: var(--sup-tarjeta); border-radius: var(--r-2); padding: var(--e-4) var(--e-5); margin-bottom: var(--e-5); display: flex; flex-direction: column; gap: var(--e-3); }
+.adm__subtitulo { font-size: var(--t-seccion); font-weight: var(--p-fuerte); margin: 0; }
+.adm__json { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; white-space: pre; overflow: auto; max-height: 420px; }
+@media (max-width: 720px) { .adm { padding: var(--e-4); } .adm__buscar { min-width: 0; width: 100%; } }
+
+/* Parámetros del residuo (Comuna y parámetros) */
+.param { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3) var(--e-3) var(--e-3) var(--e-4); border-left: 3px solid transparent; border-top: 1px solid var(--rejilla); }
+.param--distinto { border-left-color: var(--azul); background: var(--azul-suave); }
+.param__cabecera { display: flex; gap: var(--e-3); align-items: baseline; flex-wrap: wrap; }
+.param__nombre { font-weight: var(--p-medio); }
+.param__unidad { color: var(--texto-3); font-size: var(--t-nota); }
+.param__curico { color: var(--texto-3); font-size: var(--t-nota); }
+.param__rango, .param__uf { display: flex; gap: var(--e-3); flex-wrap: wrap; align-items: flex-end; }
+.param__sub { display: flex; flex-direction: column; gap: 2px; font-size: var(--t-nota); color: var(--texto-2); }
+.param input[type="number"] { width: 9em; font: inherit; padding: var(--e-1) var(--e-2); border: 1px solid var(--borde-campo); border-radius: var(--r-1); background: var(--sup-campo); }
+.param__uf input[type="number"] { width: 8em; }
+.param__anio { width: 6em !important; }
+.param__check { display: flex; gap: var(--e-2); align-items: center; }
+.param__grupo { display: flex; gap: var(--e-4); align-items: flex-end; flex-wrap: wrap; }
+.param__grupo-nombre { min-width: 260px; font-size: var(--t-nota); padding-bottom: var(--e-2); }
+.param--apagado { opacity: 0.45; pointer-events: none; }
+details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
+
+/* Documentos de la DOM */
+.dom__sub { margin-top: var(--e-4); display: flex; flex-direction: column; gap: var(--e-3); }
+.dom__cola { display: flex; flex-direction: column; gap: var(--e-2); }
+.dom__tarjeta { border: 1px solid var(--borde-fuerte); border-radius: var(--r-2); background: var(--sup-tarjeta); }
+.dom__cab { display: flex; gap: var(--e-3); align-items: baseline; flex-wrap: wrap; padding: var(--e-2) var(--e-3); cursor: pointer; }
+.dom__cab:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.dom__nombre { font-weight: var(--p-medio); font-variant-numeric: tabular-nums; }
+.dom__detalle { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3) var(--e-4) var(--e-4); border-top: 1px solid var(--rejilla); }
+.dom__campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--e-3) var(--e-4); align-items: start; }
+.dom__campo input[type="text"], .dom__campo input[type="number"], .dom__campo input[type="date"], .dom__campo select { width: 100%; box-sizing: border-box; }
+.dom__enlace { min-width: 340px; flex: 1; }
+.dom__enlace input { width: 100%; box-sizing: border-box; }
+.dom__evidencia { font-size: 12px; color: var(--texto-3); line-height: 1.3; overflow-wrap: anywhere; }
+.dom__evidencia--nombre { color: #8a5a00; }
+.dom__avisos { margin: 0; padding-left: var(--e-5); color: #6E4F00; font-size: var(--t-nota); }
+.dom__chip { display: inline-block; padding: 1px var(--e-2); border-radius: var(--r-redondo); font-size: var(--t-nota); white-space: nowrap; background: var(--rejilla); color: var(--texto-2); }
+.dom__chip--pendiente { background: #FFF3CC; color: #6E4F00; }
+.dom__chip--ok, .dom__chip--aprobado, .dom__chip--corregido { background: #DDF5EA; color: #00663F; }
+.dom__chip--error, .dom__chip--rechazado { background: #FFE6E0; color: #9A2E14; }
+.dom__anio { width: 6em; font: inherit; padding: var(--e-1) var(--e-2); border: 1px solid var(--borde-campo); border-radius: var(--r-1); }
+.adm__tarjeta > .boton, .adm__tarjeta > .adm__acciones { align-self: flex-start; }
+.adm__texto ol { list-style: decimal; }
+.adm__texto ol li { margin-bottom: var(--e-1); }
+.dom__sub > .boton { align-self: flex-start; }

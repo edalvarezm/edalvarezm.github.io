@@ -11927,6 +11927,15 @@ quality assessment data},
   note = {In the reference library (Zotero key salgadorojas2023prioriactions). Tool: prioriactions (prioriactions). Metadata checked 2026-12-07}
 }
 
+@article{salgadorojas2025optimising,
+  title = {},
+  author = {},
+  year = {2025},
+  journal = {Methods in Ecology and Evolution},
+  doi = {10.1111/2041-210x.70092},
+  note = {In the reference library (Zotero key salgadorojas2025optimising). Tool: prioriactionsDynamics (prioriactionsdynamics). Metadata checked 2026-12-07}
+}
+
 @article{hanson2025systematic,
   title = {Systematic conservation prioritization with the prioritizr R package},
   author = {Hanson, Jeffrey O. and Schuster, Richard and Strimas‐Mackey, Matthew and Morrell, Nina and Edwards, Brandon P. M. and Arcese, Peter and Bennett, Joseph R. and Possingham, Hugh P.},

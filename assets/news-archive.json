@@ -1,6 +1,74 @@
 {
   "snapshots": [
     {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "topic": "conservacion",
+          "source": "SBAP",
+          "date": "nov 2026",
+          "lang": "ES",
+          "url": "https://sbap.gob.cl/sala-de-prensa/noticias-y-comunicados/detalle/2026/11/19/servicio-apoya-actualizaci%C3%B3n-de-planes-de-manejo-de-cinco-%C3%A1reas-protegidas-privadas-de-la-regi%C3%B3n-metropolitana",
+          "title": "Servicio apoya actualización de planes de manejo de cinco áreas protegidas privadas de la Región Metropolitana",
+          "summary": "El SBAP acompaña la actualización de planes de manejo de cinco áreas protegidas privadas para adecuarlos a la Ley 21.600."
+        },
+        {
+          "topic": "distritos",
+          "source": "The Conversation",
+          "date": "nov 2026",
+          "lang": "EN",
+          "url": "https://theconversation.com/republican-gerrymandering-worked-pretty-well-in-texas-and-florida-even-if-it-backfired-in-north-carolina-and-ohio-295944",
+          "title": "Republican gerrymandering worked pretty well in Texas and Florida, even if it backfired in North Carolina and Ohio",
+          "summary": "Post-midterm analysis of how mid-decade redistricting paid off in some states and backfired in others."
+        },
+        {
+          "topic": "redes",
+          "source": "Quanta Magazine",
+          "date": "nov 2026",
+          "lang": "EN",
+          "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
+          "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+          "summary": "Computer scientists show four simple network structures explain when routing can survive any link failures without loops."
+        },
+        {
+          "topic": "salud",
+          "source": "Minsal",
+          "date": "nov 2026",
+          "lang": "ES",
+          "url": "https://www.minsal.cl/minsal-reporta-602-trasplantes-en-lo-que-va-del-ano-el-mayor-registro-desde-el-2000/",
+          "title": "Minsal reporta 602 trasplantes en lo que va del año, el mayor registro desde el 2000",
+          "summary": "Chile suma 602 trasplantes en 2026, récord desde 2000, aunque 2.177 personas siguen en lista de espera."
+        },
+        {
+          "topic": "energia",
+          "source": "CNE",
+          "date": "nov 2026",
+          "lang": "ES",
+          "url": "https://www.cne.cl/prensa/prensa-2026/11-noviembre-2026/licitacion-de-obras-nuevas-de-transmision-adjudica-17-proyectos-por-us475-millones/",
+          "title": "Licitación de obras nuevas de transmisión adjudica 17 proyectos por US$475 millones",
+          "summary": "La CNE adjudicó 17 obras nuevas de transmisión de los planes de expansión 2023 y 2024, con nuevos oferentes."
+        },
+        {
+          "topic": "lineas",
+          "source": "Supply Chain Dive",
+          "date": "nov 2026",
+          "lang": "EN",
+          "url": "https://www.supplychaindive.com/news/usps-to-upgrade-16-sites-just-before-peak-season-rush/875592/",
+          "title": "USPS to upgrade 16 sites just before peak season rush",
+          "summary": "USPS upgrades package-processing equipment at 16 facilities before the holiday peak, temporarily rerouting some volume."
+        },
+        {
+          "topic": "educacion",
+          "source": "Times Higher Education",
+          "date": "nov 2026",
+          "lang": "EN",
+          "url": "https://www.timeshighereducation.com/news/beefed-regulatory-powers-undermine-institutional-autonomy",
+          "title": "Beefed-up regulatory powers ‘undermine institutional autonomy’",
+          "summary": "Australia's fast-tracked expansion of the quality regulator Teqsa's powers draws accusations of regulatory overreach."
+        }
+      ]
+    },
+    {
       "date": "2026-11-23",
       "items": [
         {

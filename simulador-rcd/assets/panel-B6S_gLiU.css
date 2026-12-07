@@ -90,3 +90,5 @@ details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
 .adm__texto ol { list-style: decimal; }
 .adm__texto ol li { margin-bottom: var(--e-1); }
 .dom__sub > .boton { align-self: flex-start; }
+.param--fijo { background: var(--sup-campo); }
+.param__valor { font-variant-numeric: tabular-nums; font-weight: var(--p-medio); padding: var(--e-1) 0; color: var(--texto); }

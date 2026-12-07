@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /projects/
+Disallow: /simulador-rcd/
 
 # Los buscadores de IA también pueden leer el sitio (aumenta la visibilidad
 # en respuestas de ChatGPT, Perplexity, Claude, etc.). Si algún día prefieres

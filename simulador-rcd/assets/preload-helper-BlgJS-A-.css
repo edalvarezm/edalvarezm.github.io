@@ -1063,5 +1063,6 @@ details > summary { cursor: pointer; font-weight: var(--p-medio); color: var(--t
 .sesion__fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); }
 .sesion__rol { padding: 1px var(--e-2); border-radius: 999px; background: var(--azul-suave); color: var(--texto-acento); }
 .sesion .boton--fantasma { padding: 0 var(--e-2); }
+.sesion__panel { color: var(--texto-acento); }
 .sesion--flotante { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: var(--sup-tarjeta); border-radius: var(--r-2); padding: var(--e-2) var(--e-3); border-top: 0; }
 @media print { .sesion { display: none; } }

@@ -92,3 +92,7 @@ details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
 .dom__sub > .boton { align-self: flex-start; }
 .param--fijo { background: var(--sup-campo); }
 .param__valor { font-variant-numeric: tabular-nums; font-weight: var(--p-medio); padding: var(--e-1) 0; color: var(--texto); }
+.video-ayuda { padding: 0; border: 1px solid var(--borde, #E1E0D9); border-radius: 10px; width: min(1100px, 94vw); background: #F9F9F7; }
+.video-ayuda::backdrop { background: rgba(11, 11, 11, .55); }
+.video-ayuda__cabecera { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; color: #3047C7; }
+.video-ayuda__video { display: block; width: 100%; height: auto; background: #000; }

@@ -134,12 +134,28 @@ ol.rank li:hover,ol.rank li.sel{background:var(--soft)}
 .pill.lock{border-color:var(--ink)} .pill.open{border-color:var(--opp);color:var(--opp-ink)} .pill.pend{color:var(--ink2)}
 footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
 .sr{position:absolute;left:-9999px}
+.chip.dotted{border-style:dotted;border-width:2px}
+.chip.pending{outline:3px solid var(--opp);outline-offset:1px}
+.chip.add{border:1.5px solid var(--ink2);color:var(--ink2);font-weight:700;padding:3px 10px}
+.chip.add:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+.chip:disabled{opacity:.5;cursor:default}
+.gtitle.small{min-width:170px;font-size:11px}
+.idbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--seq0);border:1px solid var(--yes);border-radius:10px;padding:8px 12px;margin:8px 0 0;max-width:1040px}
+.regform{background:var(--soft);border:1px solid var(--ring);border-radius:10px;padding:12px;margin:8px 0 0;max-width:1040px}
+.flabel{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;width:100%;max-width:420px}
+.radio{display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;margin-right:12px}
+.ferr{color:#7a1f18;margin:8px 0 0;font-weight:600}
+.dot.dotted{border-style:dotted}
+.act.danger{border-color:var(--bad);color:#7a1f18}
+td.acts{white-space:nowrap}
+td.acts .act{margin-right:4px}
 @media (max-width:600px){
   header{padding:14px 12px 6px} main{padding:8px 8px 24px} footer{padding:0 12px 20px}
   .ieblogo{height:52px} h1{font-size:21px} .sub2{font-size:14px}
   .tabbody{padding:10px;border-radius:0 10px 10px 10px} .pcard{padding:8px;flex-basis:100%}
   .daygrid td{padding:3px 3px} .daygrid td.day{white-space:normal;font-size:12.5px} .tag{display:block;width:max-content;margin:1px 0 0}
-  .cell{font-size:11.5px;padding:4px 2px} .gtitle{min-width:100%} .kpis{display:grid;grid-template-columns:1fr 1fr} .kpi{min-width:0;padding:8px 10px} .kpi:nth-child(3){grid-column:1 / -1} nav button{padding:8px 9px}
+  .cell{font-size:11.5px;padding:4px 2px} .gtitle,.gtitle.small{min-width:100%} .kpis{display:grid;grid-template-columns:1fr 1fr} .kpi{min-width:0;padding:8px 10px} .kpi:nth-child(3){grid-column:1 / -1} nav button{padding:8px 9px}
 }
 </style>
 </head>
@@ -153,7 +169,7 @@ footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
       <p class="sub2">RP4 Conservación y Bienestar Humano · Coordinación de fecha y sede</p>
     </div>
   </div>
-  <p class="sub">El taller dura un día y puede realizarse en Santiago o en Valdivia, entre el 18 y el 29 de enero o entre el 1 y el 5 de marzo de 2027. Elija su nombre, marque todos los días y sedes en que podría asistir y guarde. Su respuesta queda registrada y bloqueada; si necesita cambiarla, el administrador puede reabrir su fila.</p>
+  <p class="sub">El taller dura un día y puede realizarse en Santiago o en Valdivia, entre el 18 y el 29 de enero o entre el 1 y el 5 de marzo de 2027. Haga clic en su nombre y confirme que es usted; si es estudiante de posgrado o invitado(a), inscríbase con «+ Agregar estudiante o invitado». Luego marque todos los días y sedes en que podría asistir y guarde. Su respuesta queda registrada y bloqueada; si necesita cambiarla, el administrador puede reabrir su fila.</p>
   <div class="kpis" id="kpis"></div>
   <div class="statusbar"><span id="stamp">Cargando respuestas…</span><button class="act" id="reload" type="button">Actualizar</button></div>
   <div id="banner" role="status" aria-live="polite"></div>
@@ -170,6 +186,7 @@ footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
     <div class="step">
       <h3>1. ¿Quién es usted?</h3>
       <div id="who"></div>
+      <div id="idbox" aria-live="polite"></div>
     </div>
     <div class="step">
       <h3>2. Marque los días y sedes en que podría asistir</h3>
@@ -201,8 +218,9 @@ footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
       <label>Sede <select id="fSede"><option value="all">Ambas</option><option value="S">Santiago</option><option value="V">Valdivia</option></select></label>
       <label>Período <select id="fPer"><option value="all">Ambos</option><option value="0">Enero</option><option value="1">Marzo</option></select></label>
       <label><input type="checkbox" id="fWe"> Excluir fines de semana</label>
+      <label>Contar <select id="fWho"><option value="all">Todas las personas</option><option value="rp4">Solo integrantes del RP4 (sin estudiantes ni invitados)</option></select></label>
     </div>
-    <div class="grp" id="mustbar"></div>
+    <div id="mustbar"></div>
     <p class="muted" style="margin:0 0 12px;font-size:12px">Personas imprescindibles: si marca a alguien, solo se consideran las opciones en que esa persona respondió «Sí» o «Si es necesario».</p>
     <div class="two">
       <div class="card">
@@ -218,7 +236,7 @@ footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
       </div>
     </div>
     <div class="how">
-      <p><b>Cómo se ordenan las opciones.</b> Cada opción es un día en una sede. Primero va la que reúne más personas disponibles; si empatan, la que tiene más respuestas «Sí» y, luego, más integrantes de la categoría Investigadores.</p>
+      <p><b>Cómo se ordenan las opciones.</b> Cada opción es un día en una sede. Primero va la que reúne más personas disponibles; si empatan, la que tiene más respuestas «Sí» y, luego, más integrantes de la categoría Investigadores. Con «Contar» puede dejar fuera a estudiantes e invitados.</p>
       <p>Mientras falten respuestas el orden puede cambiar: revise también quiénes no han respondido.</p>
     </div>
   </section>
@@ -260,8 +278,11 @@ const MEMBERS = [
   {key:'lavin',         short:'Lavín',           display:'Urania Lavín',                   cat:'Postdoc + Colaboradores', color:'var(--s2)'},
   {key:'barcelo',       short:'Barceló',         display:'Dr. Matías Barceló',             cat:'Postdoc + Colaboradores', color:'var(--s4)'}
 ];
-const CATS = ['Investigadores', 'Postdoc + Colaboradores'];
-const BYKEY = Object.fromEntries(MEMBERS.map(m => [m.key, m]));
+const INV = 'Investigadores', PDC = 'Postdoc + Colaboradores', EXT = 'Estudiantes e invitados';
+const CATS = [INV, PDC, EXT];
+const MBYKEY = Object.fromEntries(MEMBERS.map(m => [m.key, m]));
+const TIPOS = {estudiante:'Estudiante de posgrado', invitado:'Invitado(a)'};
+const NEW = '__nuevo__';
 const SEDES = [{id:'S', label:'Santiago'}, {id:'V', label:'Valdivia'}];
 const DOW = ['dom','lun','mar','mié','jue','vie','sáb'], DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -279,29 +300,45 @@ const isWE = d => d.dow === 0 || d.dow === 6;
 const dShort = d => `${DOW[d.dow]} ${d.day} ${MON[d.mon]}`;
 const dLong = d => `${DOWL[d.dow]} ${d.day} de ${MONL[d.mon]}`;
 const optLabel = o => `${dLong(o.day)} · ${o.sede.label}`;
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const joinY = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+const isExt = k => typeof k === 'string' && k.startsWith('e_');
 
 /* ---------- Acceso a datos ---------- */
 function supabaseApi(){
   if (!window.supabase || !window.supabase.createClient) throw new Error('No se pudo cargar la biblioteca de Supabase.');
   const sb = window.supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}});
+  const T = 'taller_rp4_respuestas', C1 = 'persona,seleccion,comentario,bloqueada,actualizado,reabierta_en', C2 = C1 + ',nombre,tipo,vinculos';
   const rpc = async (fn, args) => { const {data, error} = await sb.rpc(fn, args); if (error) throw error; return data; };
   return {
     listar: async () => {
-      const {data, error} = await sb.from('taller_rp4_respuestas').select('persona,seleccion,comentario,bloqueada,actualizado,reabierta_en');
-      if (error) throw error; return data;
+      const r2 = await sb.from(T).select(C2);
+      if (!r2.error) return {rows:r2.data, v2:true};
+      if (!/nombre|tipo|vinculos|42703/i.test(`${r2.error.message} ${r2.error.code}`)) throw r2.error;
+      const r1 = await sb.from(T).select(C1);           // base aún sin la actualización 2
+      if (r1.error) throw r1.error; return {rows:r1.data, v2:false};
     },
-    guardar: (persona, seleccion, comentario) => rpc('taller_rp4_guardar', {p_persona:persona, p_seleccion:seleccion, p_comentario:comentario}),
+    guardar: (persona, seleccion, comentario, reg) => rpc('taller_rp4_guardar', reg
+      ? {p_persona:persona, p_seleccion:seleccion, p_comentario:comentario, p_nombre:reg.nombre, p_tipo:reg.tipo, p_vinculos:reg.vinculos}
+      : {p_persona:persona, p_seleccion:seleccion, p_comentario:comentario}),
+    inscribir: (reg, seleccion, comentario) => rpc('taller_rp4_inscribir', {p_nombre:reg.nombre, p_tipo:reg.tipo, p_vinculos:reg.vinculos, p_seleccion:seleccion, p_comentario:comentario}),
     reabrir: (persona, clave) => rpc('taller_rp4_reabrir', {p_persona:persona, p_clave:clave}),
+    borrar: (persona, clave) => rpc('taller_rp4_borrar', {p_persona:persona, p_clave:clave}),
     admin: clave => rpc('taller_rp4_admin', {p_clave:clave})
   };
 }
 let API = null;
 try { API = window.__RP4_API__ || supabaseApi(); } catch (e) { API = null; }
+try { localStorage.removeItem('taller-rp4-persona'); } catch (e) {}   // la versión anterior recordaba a la última persona elegida
 
 /* ---------- Estado ---------- */
-let ROWS = {}, loaded = false, lastLoad = null;
-let me = null, draft = {}, dirty = false, confirming = false, busy = false;
-let adminKey = null, historial = [];
+let ROWS = {}, V2 = true, loaded = false, lastLoad = null;
+let me = null;        // persona confirmada (su clave) o NEW mientras un estudiante o invitado se inscribe
+let pending = null;   // persona elegida que aún no confirma su identidad
+let prev = null;      // lo que había antes de elegir a otra persona (para «No, elegir otro nombre»)
+let adding = false, regEdit = false, form = null, reg = null;
+let draft = {}, dirty = false, confirming = false, busy = false;
+let adminKey = null, historial = [], delAsk = null;
 const must = new Set();
 let selOpt = null;
 const $ = s => document.querySelector(s);
@@ -310,7 +347,8 @@ function el(tag, attrs, ...kids){
   for (const [k, v] of Object.entries(attrs || {})){
     if (v === null || v === undefined || v === false) continue;
     if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v;
-    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'value') n.value = v; else n.setAttribute(k, v === true ? '' : v);
   }
   for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
   return n;
@@ -319,36 +357,62 @@ const fmtTime = ts => ts ? new Date(ts).toLocaleString('es-CL', {timeZone:'Ameri
 function banner(msg, kind){ const b = $('#banner'); b.replaceChildren(); if (msg) b.append(el('div', {class:'banner ' + (kind || '')}, msg)); }
 function errMsg(e){
   const m = String((e && (e.message || e.details || e.hint)) || e || '');
-  if (/taller_rp4|does not exist|schema cache|PGRST20/i.test(m)) return 'La base de datos del taller todavía no está configurada. El administrador debe ejecutar el script SQL en Supabase.';
+  if (/taller_rp4|does not exist|schema cache|PGRST20/i.test(m)) return 'La base de datos del taller todavía no está configurada o le falta una actualización. Avise al administrador.';
   if (/fetch|network|Failed|Load failed/i.test(m)) return 'No se pudo conectar con la base de datos. Revise su conexión e intente de nuevo.';
   return 'Ocurrió un error al comunicarse con la base de datos: ' + m;
 }
-const sel = p => (ROWS[p] && ROWS[p].seleccion) || {};
-const answered = () => MEMBERS.filter(m => ROWS[m.key]);
+
+/* ---------- Personas ---------- */
+const colorOf = k => (MBYKEY[k] || {}).color || 'var(--ink2)';
+function externos(){
+  return Object.values(ROWS).filter(r => isExt(r.persona) && r.nombre)
+    .map(r => ({key:r.persona, short:r.nombre, display:r.nombre, cat:EXT, tipo:r.tipo, vinculos:r.vinculos || [], color:colorOf((r.vinculos || [])[0])}))
+    .sort((a, b) => a.display.localeCompare(b.display, 'es'));
+}
+const people = () => MEMBERS.concat(externos());
+const person = k => MBYKEY[k] || externos().find(p => p.key === k) || null;
+const plain = p => p.display.replace(/^Dra?\.\s*/, '');
+const vincText = v => joinY((v || []).map(k => (MBYKEY[k] || {}).short || k));
+const roleText = p => p.cat !== EXT ? p.cat : p.tipo === 'invitado' ? `Invitado(a) por ${vincText(p.vinculos)}` : `Estudiante de posgrado; trabaja con ${vincText(p.vinculos)}`;
+const sel = k => (ROWS[k] && ROWS[k].seleccion) || {};
+const statusOf = k => !ROWS[k] ? 'pend' : ROWS[k].bloqueada ? 'lock' : 'open';
+const pop = () => ($('#fWho') ? $('#fWho').value : 'all');
+const answered = (who) => people().filter(p => ROWS[p.key] && (who !== 'rp4' || p.cat !== EXT));
+const meName = () => (me === NEW || (isExt(me) && reg)) ? reg.nombre : (person(me) || {}).display;
 
 /* ---------- Carga ---------- */
 async function load(){
   if (!API){ banner('No se pudo cargar la biblioteca de la base de datos. Recargue la página.', 'error'); return; }
   try {
-    const rows = await API.listar();
-    ROWS = Object.fromEntries((rows || []).filter(r => BYKEY[r.persona]).map(r => [r.persona, r]));
+    const res = await API.listar();
+    const rows = Array.isArray(res) ? res : res.rows;
+    V2 = Array.isArray(res) ? true : res.v2 !== false;
+    ROWS = Object.fromEntries((rows || []).filter(r => MBYKEY[r.persona] || (isExt(r.persona) && r.nombre)).map(r => [r.persona, r]));
     loaded = true; lastLoad = new Date();
     if ($('#banner .error')) banner('');
   } catch (e){ banner(errMsg(e), 'error'); }
-  if (me && !dirty) resetDraft();
+  if (me && me !== NEW && !person(me)){ me = null; reg = null; regEdit = false; }       // inscripción eliminada por el administrador
+  if (pending && !person(pending)) pending = null;
+  if (me && me !== NEW && !dirty && !regEdit) resetDraft();
   renderAll();
 }
-function resetDraft(){ draft = me && ROWS[me] ? {...sel(me)} : {}; $('#comment').value = me && ROWS[me] ? (ROWS[me].comentario || '') : ''; dirty = false; confirming = false; }
+function resetDraft(){
+  const r = me && me !== NEW ? ROWS[me] : null;
+  draft = r ? {...(r.seleccion || {})} : {};
+  $('#comment').value = r ? (r.comentario || '') : '';
+  reg = r && isExt(me) ? {nombre:r.nombre, tipo:r.tipo, vinculos:[...(r.vinculos || [])]} : null;
+  regEdit = false; dirty = false; confirming = false;
+}
 
-/* ---------- Cálculo de coincidencias ---------- */
-function stats(){
-  const resp = answered();
+/* ---------- Coincidencias ---------- */
+function stats(who){
+  const resp = answered(who);
   return OPTIONS.map(o => {
     const yes = [], maybe = [], no = [];
-    resp.forEach(m => { const v = sel(m.key)[o.key]; (v === 2 ? yes : v === 1 ? maybe : no).push(m); });
+    resp.forEach(p => { const v = sel(p.key)[o.key]; (v === 2 ? yes : v === 1 ? maybe : no).push(p); });
     const av = yes.concat(maybe);
-    return {...o, yes, maybe, no, avail: av.length, inv: av.filter(m => m.cat === 'Investigadores').length,
-            ok: [...must].every(k => av.some(m => m.key === k))};
+    return {...o, yes, maybe, no, avail:av.length, inv:av.filter(p => p.cat === INV).length, pdc:av.filter(p => p.cat === PDC).length,
+            ext:av.filter(p => p.cat === EXT).length, ok:[...must].every(k => av.some(p => p.key === k))};
   });
 }
 const order = (a, b) => b.avail - a.avail || b.yes.length - a.yes.length || b.inv - a.inv || a.key.localeCompare(b.key);
@@ -357,55 +421,153 @@ function filtered(st){
   return st.filter(o => (s === 'all' || o.sede.id === s) && (p === 'all' || String(o.day.per) === p) && !(we && isWE(o.day)));
 }
 
-/* ---------- Render ---------- */
-function renderAll(){ renderKpis(); renderStamp(); renderWho(); renderGrid(); renderSave(); renderMust(); renderRank(); renderMatrix(); renderAdmin(); }
+/* ---------- Render general ---------- */
+function renderAll(){ renderKpis(); renderStamp(); renderMine(); renderMust(); renderRank(); renderMatrix(); renderAdmin(); }
+function renderMine(){ renderWho(); renderGrid(); renderSave(); }
 function renderStamp(){ $('#stamp').textContent = lastLoad ? `Respuestas actualizadas a las ${lastLoad.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hourCycle:'h23'})}.` : (loaded ? '' : 'Cargando respuestas…'); }
 function renderKpis(){
-  const resp = answered(), n = resp.length, ni = resp.filter(m => m.cat === 'Investigadores').length;
-  const st = stats().sort(order), best = n ? st[0] : null, full = n ? st.filter(o => o.avail === n).length : 0;
+  const rp4 = MEMBERS.filter(m => ROWS[m.key]).length, inv = MEMBERS.filter(m => m.cat === INV && ROWS[m.key]).length;
+  const nExt = externos().length, n = answered('all').length;
+  const st = stats('all').sort(order), best = n ? st[0] : null;
   const k = (b, s, small) => el('div', {class:'kpi'}, el('b', {class: small ? 'small' : null}, b), el('span', {}, s));
   $('#kpis').replaceChildren(
-    k(`${n} de ${MEMBERS.length}`, 'integrantes han respondido'),
-    k(`${ni} de ${MEMBERS.filter(m => m.cat === 'Investigadores').length}`, 'Investigadores con respuesta'),
-    k(best && best.avail ? optLabel(best) : '—', best && best.avail ? `mejor opción por ahora: ${best.avail} de ${n} disponibles` : 'mejor opción por ahora', true),
-    k(String(full), 'opciones en que pueden todos los que respondieron'));
+    k(`${rp4} de ${MEMBERS.length}`, 'integrantes del RP4 han respondido'),
+    k(`${inv} de ${MEMBERS.filter(m => m.cat === INV).length}`, 'Investigadores con respuesta'),
+    k(String(nExt), 'estudiantes e invitados inscritos'),
+    k(best && best.avail ? optLabel(best) : '—', best && best.avail ? `mejor opción por ahora: ${best.avail} de ${n} personas disponibles` : 'mejor opción por ahora', true));
 }
-function statusOf(m){ const r = ROWS[m.key]; return !r ? 'pend' : r.bloqueada ? 'lock' : 'open'; }
+
+/* ---------- Paso 1: identidad ---------- */
+function chipClass(cat){ return 'chip' + (cat === INV ? '' : cat === PDC ? ' dashed' : ' dotted'); }
 function renderWho(){
   const w = $('#who'); w.replaceChildren();
   CATS.forEach(c => {
-    const g = el('div', {class:'grp', role:'radiogroup', 'aria-label':c}, el('span', {class:'gtitle'}, c));
-    MEMBERS.filter(m => m.cat === c).forEach(m => {
-      const s = statusOf(m);
-      g.append(el('button', {type:'button', class:'chip' + (c === 'Investigadores' ? '' : ' dashed'), role:'radio', 'aria-checked': String(me === m.key),
-        title: s === 'lock' ? 'Respuesta registrada' : s === 'open' ? 'Fila reabierta por el administrador' : 'Aún no responde',
-        onclick: () => pick(m.key)},
-        el('i', {style:`background:${m.color}`}), m.short, s === 'lock' ? el('small', {}, ' ✓') : s === 'open' ? el('small', {}, ' (reabierta)') : null));
+    const list = c === EXT ? externos() : MEMBERS.filter(m => m.cat === c);
+    const g = el('div', {class:'grp', role:'group', 'aria-label':c}, el('span', {class:'gtitle'}, c));
+    list.forEach(p => {
+      const s = statusOf(p.key);
+      g.append(el('button', {type:'button', class:chipClass(c) + (pending === p.key ? ' pending' : ''), 'aria-pressed':String(me === p.key),
+        title: (c === EXT ? roleText(p) + '. ' : '') + (s === 'lock' ? 'Respuesta registrada.' : s === 'open' ? 'Fila reabierta por el administrador.' : 'Aún no responde.'),
+        onclick: () => choose(p.key)},
+        el('i', {style:`background:${p.color}`}), p.short, s === 'lock' ? el('small', {}, ' ✓') : s === 'open' ? el('small', {}, ' (reabierta)') : null));
     });
+    if (c === EXT) g.append(el('button', {type:'button', class:'chip add', id:'addExt', disabled: !V2 || !loaded || busy,
+      title: V2 ? 'Inscribir a un estudiante de posgrado o a un invitado' : 'Disponible cuando el administrador actualice la base de datos', onclick:startAdd},
+      '+ Agregar estudiante o invitado'));
     w.append(g);
   });
-  if (!me) w.append(el('p', {class:'muted', style:'margin:4px 0 0;font-size:12px'}, 'Haga clic en su nombre. Los nombres con ✓ ya tienen una respuesta registrada.'));
+  if (loaded && !V2) w.append(el('p', {class:'muted', style:'margin:2px 0 0;font-size:12px'}, 'La inscripción de estudiantes e invitados se habilitará cuando el administrador actualice la base de datos.'));
+  renderId();
 }
-function pick(k){
-  me = k; try { localStorage.setItem('taller-rp4-persona', k); } catch (e) {}
-  resetDraft(); banner(''); renderWho(); renderGrid(); renderSave();
+function choose(k){
+  if (busy || me === k || pending === k) return;
+  if (me || adding) prev = {me, draft, dirty, reg, regEdit, comment:$('#comment').value, adding, form};
+  pending = k; me = null; adding = false; regEdit = false; confirming = false;
+  renderMine();
+  const y = $('#idYes'); if (y) y.focus({preventScroll:true});
 }
-const editable = () => !!me && loaded && !(ROWS[me] && ROWS[me].bloqueada);
+function confirmPick(){ me = pending; pending = null; prev = null; resetDraft(); banner(''); renderMine(); }
+function cancelPick(){
+  pending = null;
+  if (prev){ ({me, draft, dirty, reg, regEdit, adding, form} = prev); $('#comment').value = prev.comment; }
+  prev = null; renderMine();
+}
+function leave(){ me = null; reg = null; regEdit = false; adding = false; form = null; draft = {}; dirty = false; confirming = false; $('#comment').value = ''; banner(''); renderMine(); }
+function startAdd(){
+  if (busy) return;
+  pending = null; prev = null; me = null; reg = null; regEdit = false; draft = {}; dirty = false; confirming = false; $('#comment').value = '';
+  adding = true; form = {nombre:'', tipo:'estudiante', vinculos:new Set(), err:''};
+  renderMine(); const i = $('#regName'); if (i) i.focus();
+}
+function renderId(){
+  const box = $('#idbox'); box.replaceChildren();
+  if (adding && form){ box.append(regForm('new')); return; }
+  if (pending){
+    const p = person(pending), s = statusOf(pending);
+    const lost = prev && prev.dirty && prev.me ? (prev.me === NEW ? prev.reg.nombre : (person(prev.me) || {}).display) : null;
+    box.append(el('div', {class:'confirm', role:'group', 'aria-label':'Confirmar identidad'},
+      el('p', {style:'margin:0 0 4px;font-size:15px'}, 'Usted indicó ser ', el('b', {}, p.display), ` (${roleText(p)}). ¿Es correcto?`),
+      el('p', {class:'muted', style:'margin:0'}, s === 'lock' ? 'Esta persona ya tiene una respuesta registrada: al confirmar podrá verla.'
+        : 'Confirme solo si es usted: la respuesta quedará registrada a nombre de esta persona.'),
+      lost ? el('p', {style:'margin:4px 0 0;color:var(--opp-ink)'}, `Tiene marcas sin guardar como ${lost}: si confirma, se descartarán.`) : null,
+      el('div', {class:'row'},
+        el('button', {type:'button', class:'btn', id:'idYes', onclick:confirmPick}, `Sí, soy ${plain(p)}`),
+        el('button', {type:'button', class:'btn light', id:'idNo', onclick:cancelPick}, 'No, elegir otro nombre'))));
+    return;
+  }
+  if (me){
+    const base = me === NEW ? {cat:EXT} : person(me);
+    const p = reg && (me === NEW || isExt(me)) ? {...base, cat:EXT, display:reg.nombre, tipo:reg.tipo, vinculos:reg.vinculos} : base;
+    const canFix = me === NEW || (isExt(me) && editable());
+    box.append(el('div', {class:'idbar'},
+      el('span', {}, me === NEW ? 'Inscribiéndose como ' : 'Respondiendo como ', el('b', {}, p.display), ` · ${roleText(p)}`),
+      el('span', {class:'row', style:'margin:0'},
+        canFix && !regEdit ? el('button', {type:'button', class:'act', onclick:() => { regEdit = true; form = {nombre:reg.nombre, tipo:reg.tipo, vinculos:new Set(reg.vinculos), err:''}; renderId(); }},
+          me === NEW ? 'Modificar mis datos' : 'Corregir nombre o vínculos') : null,
+        el('button', {type:'button', class:'act', id:'leave', onclick:leave}, me === NEW ? 'Cancelar inscripción' : 'No soy yo / cambiar de persona'))));
+    if (me === NEW) box.append(el('p', {class:'muted', style:'margin:4px 0 0;font-size:12px'}, 'Su inscripción se registra cuando guarde su disponibilidad en el paso 2.'));
+    if (regEdit && form) box.append(regForm('edit'));
+    return;
+  }
+  box.append(el('p', {class:'muted', style:'margin:4px 0 0;font-size:12px'},
+    'Haga clic en su nombre y confirme que es usted. Si es estudiante de posgrado o invitado(a) y no aparece en la lista, use «+ Agregar estudiante o invitado».'));
+}
+function regForm(mode){
+  const f = form;
+  const w = el('div', {class:'regform'}, el('h4', {style:'margin:0 0 4px;color:var(--ink)'}, mode === 'new' ? 'Inscripción de estudiante o invitado(a)' : 'Corregir datos de inscripción'));
+  const inp = el('input', {type:'text', id:'regName', maxlength:'120', value:f.nombre, placeholder:'Por ejemplo: María Pérez Soto', autocomplete:'name'});
+  inp.addEventListener('input', () => { f.nombre = inp.value; });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') submitReg(mode); });
+  w.append(el('label', {for:'regName', class:'flabel'}, 'Nombre y apellido'), inp);
+  const tipos = el('div', {class:'row', style:'margin-top:2px', role:'radiogroup', 'aria-label':'Participa como'});
+  Object.entries(TIPOS).forEach(([k, lab]) => tipos.append(el('label', {class:'radio'},
+    el('input', {type:'radio', name:'regTipo', value:k, checked:f.tipo === k, onchange:() => { f.tipo = k; renderId(); }}), lab)));
+  w.append(el('div', {class:'flabel'}, 'Participa como'), tipos);
+  w.append(el('div', {class:'flabel'}, f.tipo === 'invitado' ? '¿Quién lo invitó? Elija una o más personas' : '¿Con quién trabaja? Elija una o más personas'));
+  [INV, PDC].forEach(c => {
+    const g = el('div', {class:'grp'}, el('span', {class:'gtitle small'}, c));
+    MEMBERS.filter(m => m.cat === c).forEach(m => g.append(el('button', {type:'button', class:chipClass(c), 'aria-pressed':String(f.vinculos.has(m.key)), 'data-vinc':m.key,
+      onclick:() => { f.vinculos.has(m.key) ? f.vinculos.delete(m.key) : f.vinculos.add(m.key); f.err = ''; renderId(); }}, el('i', {style:`background:${m.color}`}), m.short)));
+    w.append(g);
+  });
+  if (f.err) w.append(el('p', {class:'ferr', role:'alert'}, f.err));
+  w.append(el('div', {class:'row'},
+    el('button', {type:'button', class:'btn', id:'regOk', onclick:() => submitReg(mode)}, mode === 'new' ? 'Continuar' : 'Aplicar cambios'),
+    el('button', {type:'button', class:'btn light', onclick:() => { if (mode === 'new') adding = false; else regEdit = false; form = null; renderMine(); }}, 'Cancelar')));
+  return w;
+}
+function submitReg(mode){
+  const f = form, nom = f.nombre.trim().replace(/\s+/g, ' ');
+  f.err = nom.length < 3 || !/\S+\s+\S+/.test(nom) ? 'Escriba su nombre y al menos un apellido.'
+        : !f.vinculos.size ? (f.tipo === 'invitado' ? 'Indique quién lo invitó.' : 'Indique con quién trabaja.') : '';
+  if (!f.err){
+    const own = mode === 'edit' ? me : null;
+    const dupe = people().find(p => p.key !== own && norm(plain(p)) === norm(nom));
+    if (dupe) f.err = `Ya existe una persona con ese nombre (${dupe.display}). Búsquela en la lista y haga clic en su nombre.`;
+  }
+  if (f.err){ renderId(); return; }
+  reg = {nombre:nom, tipo:f.tipo, vinculos:MEMBERS.map(m => m.key).filter(k => f.vinculos.has(k))};
+  if (mode === 'new'){ adding = false; me = NEW; draft = {}; dirty = false; $('#comment').value = ''; }
+  else { regEdit = false; dirty = true; }
+  form = null; confirming = false; renderMine();
+}
+
+/* ---------- Paso 2: disponibilidad ---------- */
+const editable = () => loaded && !!me && (me === NEW || !(ROWS[me] && ROWS[me].bloqueada));
 function renderGrid(){
   const g = $('#grid'); g.replaceChildren();
-  const can = editable();
+  const can = editable() && !regEdit;
   PERIODS.forEach(p => {
-    const t = el('table', {class:'daygrid' + (me ? '' : ' off')});
+    const t = el('table', {class:'daygrid' + (can || (me && ROWS[me]) ? '' : ' off')});
     t.append(el('thead', {}, el('tr', {}, el('th', {}, 'Día'), ...SEDES.map(s => el('th', {style:'text-align:center'}, s.label)))));
     const tb = el('tbody');
     p.days.forEach(d => {
       const tr = el('tr', {class: isWE(d) ? 'we' : null}, el('td', {class:'day'}, dShort(d), isWE(d) ? el('span', {class:'tag'}, 'fin de semana') : null));
       SEDES.forEach(s => {
-        const key = `${d.iso}|${s.id}`, v = draft[key] || 0;
-        const txt = v === 2 ? '✓ Sí' : v === 1 ? 'Si es necesario' : '·';
-        tr.append(el('td', {}, el('button', {type:'button', class:'cell', 'data-v':String(v), 'data-key':key, disabled: !can,
-          'aria-label': `${dLong(d)}, ${s.label}: ${v === 2 ? 'sí' : v === 1 ? 'si es necesario' : 'no puedo'}`,
-          onclick: () => cycle(key)}, txt)));
+        const key = `${d.iso}|${s.id}`, v = me ? (draft[key] || 0) : 0;
+        tr.append(el('td', {}, el('button', {type:'button', class:'cell', 'data-v':String(v), 'data-key':key, disabled:!can,
+          'aria-label':`${dLong(d)}, ${s.label}: ${v === 2 ? 'sí' : v === 1 ? 'si es necesario' : 'no puedo'}`, onclick:() => cycle(key)},
+          v === 2 ? '✓ Sí' : v === 1 ? 'Si es necesario' : '·')));
       });
       tb.append(tr);
     });
@@ -415,90 +577,110 @@ function renderGrid(){
   document.querySelectorAll('#quick button').forEach(b => b.disabled = !can);
   $('#comment').disabled = !can;
   const note = $('#mynote'); note.replaceChildren();
-  if (me && ROWS[me] && ROWS[me].bloqueada) note.append(el('div', {class:'note lock'}, el('b', {}, `Respuesta de ${BYKEY[me].display} registrada el ${fmtTime(ROWS[me].actualizado)}. `),
+  if (me && me !== NEW && ROWS[me] && ROWS[me].bloqueada) note.append(el('div', {class:'note lock'}, el('b', {}, `Respuesta de ${meName()} registrada el ${fmtTime(ROWS[me].actualizado)}. `),
     'Está bloqueada y se muestra tal como se guardó. Si necesita modificarla, pida a Eduardo Álvarez-Miranda, administrador del taller, que reabra su fila.'));
-  else if (me && ROWS[me]) note.append(el('div', {class:'note open'}, el('b', {}, 'El administrador reabrió su fila. '), 'Modifique sus marcas y guarde de nuevo; al guardar, la respuesta vuelve a quedar bloqueada.'));
+  else if (me && me !== NEW && ROWS[me]) note.append(el('div', {class:'note open'}, el('b', {}, 'El administrador reabrió su fila. '), 'Modifique sus marcas y guarde de nuevo; al guardar, la respuesta vuelve a quedar bloqueada.'));
 }
 function cycle(key){
-  if (!editable()) return;
+  if (!editable() || regEdit) return;
   const v = draft[key] || 0, nv = v === 0 ? 2 : v === 2 ? 1 : 0;
   if (nv) draft[key] = nv; else delete draft[key];
   dirty = true; confirming = false; renderGrid(); renderSave();
   const b = document.querySelector(`.cell[data-key="${key}"]`); if (b) b.focus();
 }
 function quick(kind){
-  if (!editable()) return;
-  if (kind === 'clear') draft = {};
-  else DAYS.filter(d => !isWE(d)).forEach(d => { draft[`${d.iso}|${kind}`] = 2; });
+  if (!editable() || regEdit) return;
+  if (kind === 'clear') draft = {}; else DAYS.filter(d => !isWE(d)).forEach(d => { draft[`${d.iso}|${kind}`] = 2; });
   dirty = true; confirming = false; renderGrid(); renderSave();
 }
-function counts(s){ const v = Object.values(s); return {n: v.length, y: v.filter(x => x === 2).length, m: v.filter(x => x === 1).length}; }
+function counts(s){ const v = Object.values(s || {}); return {n:v.length, y:v.filter(x => x === 2).length, m:v.filter(x => x === 1).length}; }
 function renderSave(){
   const box = $('#savebox'); box.replaceChildren();
-  if (!me){ box.append(el('p', {class:'muted'}, 'Primero elija su nombre en el paso 1.')); return; }
+  if (!me){ box.append(el('p', {class:'muted'}, pending ? 'Confirme su identidad en el paso 1 para poder marcar.' : 'Primero elija su nombre y confirme que es usted (paso 1).')); return; }
   if (!editable()) return;
+  if (regEdit){ box.append(el('p', {class:'muted'}, 'Termine de corregir sus datos de inscripción (paso 1) para continuar.')); return; }
   const c = counts(draft);
   const summary = c.n ? `Ha marcado ${c.n} ${c.n === 1 ? 'opción' : 'opciones'}: ${c.y} con «Sí» y ${c.m} con «Si es necesario».`
                       : 'No ha marcado ninguna opción. Si guarda así, se registrará que no puede asistir en ninguna de estas fechas.';
   if (!confirming){
     box.append(el('p', {class:'muted', style:'margin:10px 0 0'}, summary),
-      el('div', {class:'row'}, el('button', {type:'button', class:'btn', onclick: () => { confirming = true; renderSave(); }}, 'Guardar mi respuesta')));
-  } else {
-    box.append(el('div', {class:'confirm'},
-      el('p', {style:'margin:0 0 6px'}, 'Va a guardar la respuesta de ', el('b', {}, BYKEY[me].display), '. ', summary),
-      el('p', {style:'margin:0'}, 'Una vez guardada quedará bloqueada y solo el administrador podrá reabrirla. ¿Confirma?'),
-      el('div', {class:'row'},
-        el('button', {type:'button', class:'btn', id:'confirmSave', disabled: busy, onclick: save}, busy ? 'Guardando…' : 'Confirmar y guardar'),
-        el('button', {type:'button', class:'btn light', disabled: busy, onclick: () => { confirming = false; renderSave(); }}, 'Volver'))));
+      el('div', {class:'row'}, el('button', {type:'button', class:'btn', id:'saveBtn', onclick:() => { confirming = true; renderSave(); }}, me === NEW ? 'Inscribirme y guardar' : 'Guardar mi respuesta')));
+    return;
   }
+  const who = me === NEW ? [el('b', {}, reg.nombre), ` (${roleText({cat:EXT, ...reg})})`] : [el('b', {}, meName())];
+  box.append(el('div', {class:'confirm'},
+    el('p', {style:'margin:0 0 6px'}, me === NEW ? 'Va a inscribir a ' : 'Va a guardar la respuesta de ', ...who, '. ', summary),
+    el('p', {style:'margin:0'}, 'Una vez guardada quedará bloqueada y solo el administrador podrá reabrirla. ¿Confirma?'),
+    el('div', {class:'row'},
+      el('button', {type:'button', class:'btn', id:'confirmSave', disabled:busy, onclick:save}, busy ? 'Guardando…' : 'Confirmar y guardar'),
+      el('button', {type:'button', class:'btn light', disabled:busy, onclick:() => { confirming = false; renderSave(); }}, 'Volver'))));
 }
 async function save(){
   if (busy) return; busy = true; renderSave();
-  const who = me, payload = {...draft}, com = $('#comment').value.trim().slice(0, 500);
+  const who = me, name = meName(), payload = {...draft}, com = $('#comment').value.trim().slice(0, 500);
   try {
-    const r = await API.guardar(who, payload, com);
-    busy = false;
-    if (r && r.ok){ dirty = false; confirming = false; await load(); banner(`Listo: la respuesta de ${BYKEY[who].display} quedó registrada. ¡Gracias!`, 'ok'); }
-    else if (r && r.motivo === 'bloqueada'){ dirty = false; confirming = false; await load(); banner('Esta fila ya tenía una respuesta registrada y está bloqueada, por lo que no se guardaron cambios. Si necesita modificarla, pida al administrador que la reabra.', 'error'); }
-    else { confirming = false; renderSave(); banner('La base de datos rechazó la respuesta (' + ((r && r.motivo) || 'motivo desconocido') + '). Recargue la página e intente de nuevo.', 'error'); }
+    const r = who === NEW ? await API.inscribir(reg, payload, com) : await API.guardar(who, payload, com, isExt(who) ? reg : null);
+    busy = false; confirming = false;
+    if (r && r.ok){
+      if (who === NEW){ me = r.persona; reg = null; }
+      dirty = false; await load();
+      banner(who === NEW ? `Listo: ${name} quedó inscrito(a) y su respuesta registrada. ¡Gracias!` : `Listo: la respuesta de ${name} quedó registrada. ¡Gracias!`, 'ok');
+    } else if (r && r.motivo === 'bloqueada'){
+      dirty = false; await load();
+      banner('Esta fila ya tenía una respuesta registrada y está bloqueada, por lo que no se guardaron cambios. Si necesita modificarla, pida al administrador que la reabra.', 'error');
+    } else if (r && r.motivo === 'duplicado'){
+      await load(); regEdit = true; form = {nombre:reg.nombre, tipo:reg.tipo, vinculos:new Set(reg.vinculos), err:'Ya existe una inscripción con ese nombre. Si es usted, cancele y búsquese en la lista de Estudiantes e invitados.'};
+      renderMine(); banner('Ya existe una inscripción con ese nombre; no se guardaron cambios.', 'error');
+    } else if (r && r.motivo === 'limite'){
+      renderSave(); banner('Se alcanzó el máximo de inscripciones de estudiantes e invitados. Avise al administrador.', 'error');
+    } else if (r && r.motivo === 'persona' && who !== NEW){
+      await load(); banner('Esta inscripción ya no existe (el administrador pudo eliminarla). Si corresponde, inscríbase de nuevo.', 'error');
+    } else { renderSave(); banner('La base de datos rechazó la respuesta (' + ((r && r.motivo) || 'motivo desconocido') + '). Recargue la página e intente de nuevo.', 'error'); }
   } catch (e){ busy = false; confirming = false; renderSave(); banner(errMsg(e), 'error'); }
 }
 
-/* --- Coincidencias --- */
+/* ---------- Pestaña 2: coincidencias ---------- */
 function renderMust(){
-  const bar = $('#mustbar'); bar.replaceChildren(el('span', {class:'gtitle', style:'min-width:auto;margin-right:6px'}, 'Imprescindibles:'));
-  MEMBERS.forEach(m => bar.append(el('button', {type:'button', class:'chip' + (m.cat === 'Investigadores' ? '' : ' dashed'), 'aria-pressed': String(must.has(m.key)),
-    onclick: () => { must.has(m.key) ? must.delete(m.key) : must.add(m.key); renderMust(); renderRank(); }}, el('i', {style:`background:${m.color}`}), m.short)));
-  if (must.size) bar.append(el('button', {type:'button', class:'act', onclick: () => { must.clear(); renderMust(); renderRank(); }}, 'Quitar todos'));
+  const bar = $('#mustbar'); bar.replaceChildren();
+  const ext = externos();
+  [[INV, MEMBERS.filter(m => m.cat === INV)], [PDC, MEMBERS.filter(m => m.cat === PDC)], [EXT, ext]].forEach(([c, list]) => {
+    if (!list.length) return;
+    const g = el('div', {class:'grp'}, el('span', {class:'gtitle small'}, c));
+    list.forEach(p => g.append(el('button', {type:'button', class:chipClass(c), 'aria-pressed':String(must.has(p.key)),
+      onclick:() => { must.has(p.key) ? must.delete(p.key) : must.add(p.key); renderMust(); renderRank(); }}, el('i', {style:`background:${p.color}`}), p.short)));
+    bar.append(g);
+  });
+  [...must].forEach(k => { if (!person(k)) must.delete(k); });
+  if (must.size) bar.append(el('button', {type:'button', class:'act', onclick:() => { must.clear(); renderMust(); renderRank(); }}, 'Quitar todos'));
 }
-const names = arr => arr.map(m => m.short).join(', ');
+const names = arr => arr.map(p => p.short).join(', ');
 function renderRank(){
-  const st = stats(), resp = answered(), n = resp.length, list = $('#rank'); list.replaceChildren();
+  const who = pop(), st = stats(who), n = answered(who).length, list = $('#rank'); list.replaceChildren();
   const pend = MEMBERS.filter(m => !ROWS[m.key]);
-  if (!n){ list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'muted'}, loaded ? 'Todavía no hay respuestas registradas.' : 'Cargando…'))); renderHeat(st); return; }
+  if (!n){ list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'muted'}, loaded ? 'Todavía no hay respuestas registradas.' : 'Cargando…'))); renderHeat(st, n); return; }
   const cand = filtered(st).filter(o => o.ok && o.avail > 0).sort(order).slice(0, 10);
   if (!cand.length) list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'muted'}, must.size ? 'Ninguna opción reúne a todas las personas imprescindibles marcadas.' : 'No hay opciones con personas disponibles para este filtro.')));
   cand.forEach((o, i) => {
-    list.append(el('li', {class: selOpt === o.key ? 'sel' : null, onclick: () => { selOpt = o.key; renderRank(); }},
+    list.append(el('li', {class: selOpt === o.key ? 'sel' : null, onclick:() => { selOpt = o.key; renderRank(); }},
       el('span', {class:'pos'}, String(i + 1)),
       el('div', {},
         el('b', {}, optLabel(o)), isWE(o.day) ? el('span', {class:'tag'}, 'fin de semana') : null,
-        el('div', {class:'bar', role:'img', 'aria-label': `${o.yes.length} sí, ${o.maybe.length} si es necesario, de ${n}`},
+        el('div', {class:'bar', role:'img', 'aria-label':`${o.yes.length} sí, ${o.maybe.length} si es necesario, de ${n}`},
           o.yes.length ? el('span', {class:'by', style:`width:${100 * o.yes.length / n}%`}) : null,
           o.maybe.length ? el('span', {class:'bm', style:`width:${100 * o.maybe.length / n}%`}) : null),
         el('div', {class:'names'},
           o.yes.length ? [el('b', {}, 'Sí: '), names(o.yes), '. '] : null,
           o.maybe.length ? [el('b', {}, 'Si es necesario: '), names(o.maybe), '. '] : null,
           o.no.length ? [el('b', {}, 'No pueden: '), names(o.no), '.'] : null)),
-      el('span', {class:'cnt'}, `${o.avail} de ${n}`, el('small', {}, `${o.inv} Investigadores`))));
+      el('span', {class:'cnt'}, `${o.avail} de ${n}`,
+        el('small', {}, `${o.inv} Investigadores`), el('small', {}, `${o.pdc} Postdoc + Colab.`), who === 'rp4' ? null : el('small', {}, `${o.ext} Estud. e invitados`))));
   });
-  if (pend.length) list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'names'}, el('b', {}, `Sin responder (${pend.length}): `), names(pend), '.')));
-  renderHeat(st);
+  if (pend.length) list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'names'}, el('b', {}, `Integrantes del RP4 sin responder (${pend.length}): `), names(pend), '.')));
+  renderHeat(st, n);
 }
-function renderHeat(st){
+function renderHeat(st, n){
   const h = $('#heat'); h.replaceChildren();
-  const n = answered().length, by = Object.fromEntries(st.map(o => [o.key, o]));
-  const keep = new Set(filtered(st).map(o => o.key));
+  const by = Object.fromEntries(st.map(o => [o.key, o])), keep = new Set(filtered(st).map(o => o.key));
   const mix = (a, b, t) => { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
   PERIODS.forEach(p => {
     const t = el('table', {class:'heat'}); t.append(el('thead', {}, el('tr', {}, el('th', {}, p.label), ...SEDES.map(s => el('th', {style:'text-align:center'}, s.label)))));
@@ -509,8 +691,8 @@ function renderHeat(st){
         const o = by[`${d.iso}|${s.id}`], t01 = n ? o.avail / n : 0, out = !keep.has(o.key) || !o.ok;
         tr.append(el('td', {class:'hc' + (selOpt === o.key ? ' sel' : '') + (out ? ' x' : ''),
           style:`background:${mix('#e4f4f5', '#0b5d63', t01)};color:${t01 > .5 ? '#fff' : 'var(--ink)'}`,
-          title: `${optLabel(o)}: ${o.avail} de ${n} disponibles` + (out ? ' (fuera del filtro)' : ''),
-          onclick: () => { selOpt = o.key; renderRank(); }}, n ? `${o.avail}/${n}` : '—'));
+          title:`${optLabel(o)}: ${o.avail} de ${n} disponibles` + (out ? ' (fuera del filtro)' : ''),
+          onclick:() => { selOpt = o.key; renderRank(); }}, n ? `${o.avail}/${n}` : '—'));
       });
       tb.append(tr);
     });
@@ -519,39 +701,44 @@ function renderHeat(st){
   const det = $('#detail'); det.replaceChildren();
   if (selOpt && by[selOpt]){
     const o = by[selOpt], pend = MEMBERS.filter(m => !ROWS[m.key]);
-    const li = (lab, arr) => el('li', {}, el('b', {}, `${lab} (${arr.length}): `), arr.length ? arr.map(m => m.display).join(', ') : '—');
-    det.append(el('h4', {style:'color:var(--ink)'}, optLabel(o)), el('ul', {}, li('Sí', o.yes), li('Si es necesario', o.maybe), li('No pueden', o.no), li('Sin responder', pend)));
+    const li = (lab, arr) => el('li', {}, el('b', {}, `${lab} (${arr.length}): `), arr.length ? arr.map(p => p.display).join(', ') : '—');
+    det.append(el('h4', {style:'color:var(--ink)'}, optLabel(o)), el('ul', {}, li('Sí', o.yes), li('Si es necesario', o.maybe), li('No pueden', o.no), li('Integrantes del RP4 sin responder', pend)));
   }
 }
 
-/* --- Matriz del grupo --- */
+/* ---------- Pestaña 3: matriz ---------- */
 function renderMatrix(){
   const t = $('#matrix'); t.replaceChildren();
-  const h1 = el('tr', {}, el('th', {class:'nm', rowspan:'2'}, 'Integrante'), el('th', {rowspan:'2', style:'text-align:left'}, 'Estado'));
+  const h1 = el('tr', {}, el('th', {class:'nm', rowspan:'2'}, 'Persona'), el('th', {rowspan:'2', style:'text-align:left'}, 'Estado'));
   const h2 = el('tr');
   DAYS.forEach(d => { h1.append(el('th', {class:'d' + (isWE(d) ? ' we' : ''), colspan:'2'}, dShort(d))); SEDES.forEach((s, i) => h2.append(el('th', {class: i ? null : 'd', title:s.label}, s.id))); });
   t.append(el('thead', {}, h1, h2));
   const tb = el('tbody'), ncol = 2 + OPTIONS.length;
   CATS.forEach(c => {
+    const list = c === EXT ? externos() : MEMBERS.filter(m => m.cat === c);
     tb.append(el('tr', {class:'gr'}, el('td', {class:'nm'}, c), el('td', {colspan:String(ncol - 1)})));
-    MEMBERS.filter(m => m.cat === c).forEach(m => {
-      const r = ROWS[m.key], s = sel(m.key);
-      const tr = el('tr', {}, el('td', {class:'nm'}, el('span', {class:'dot' + (c === 'Investigadores' ? '' : ' hollow'), style: c === 'Investigadores' ? `background:${m.color}` : `border-color:${m.color}`}), m.short),
+    if (!list.length) tb.append(el('tr', {}, el('td', {class:'nm muted', style:'font-style:italic'}, 'Aún no hay inscritos'), el('td', {colspan:String(ncol - 1)})));
+    list.forEach(p => {
+      const r = ROWS[p.key], s = sel(p.key);
+      const dot = el('span', {class:'dot' + (c === INV ? '' : c === PDC ? ' hollow' : ' hollow dotted'), style: c === INV ? `background:${p.color}` : `border-color:${p.color}`});
+      const tr = el('tr', {}, el('td', {class:'nm', title: c === EXT ? roleText(p) : c}, dot, p.short, c === EXT ? el('small', {class:'muted'}, p.tipo === 'invitado' ? ' · invitado(a)' : ' · estudiante') : null),
         el('td', {class:'st'}, !r ? 'sin responder' : r.bloqueada ? `registrada ${fmtTime(r.actualizado).slice(0, 5)}` : 'reabierta'));
-      OPTIONS.forEach((o, i) => { const v = s[o.key]; tr.append(el('td', {class:'c' + (i % 2 ? '' : ' first') + (!r ? ' p' : v === 2 ? ' y' : v === 1 ? ' m' : ''), title:`${m.short} · ${optLabel(o)}`}, !r ? '·' : v === 2 ? '✓' : v === 1 ? '(✓)' : '')); });
+      OPTIONS.forEach((o, i) => { const v = s[o.key]; tr.append(el('td', {class:'c' + (i % 2 ? '' : ' first') + (!r ? ' p' : v === 2 ? ' y' : v === 1 ? ' m' : ''), title:`${p.short} · ${optLabel(o)}`}, !r ? '·' : v === 2 ? '✓' : v === 1 ? '(✓)' : '')); });
       tb.append(tr);
     });
   });
-  const st = stats();
-  const tot = el('tr', {class:'tot'}, el('td', {class:'nm'}, 'Disponibles'), el('td', {class:'st'}, `de ${answered().length}`));
+  const st = stats('all');
+  const tot = el('tr', {class:'tot'}, el('td', {class:'nm'}, 'Disponibles'), el('td', {class:'st'}, `de ${answered('all').length}`));
   st.forEach((o, i) => tot.append(el('td', {class:'c' + (i % 2 ? '' : ' first')}, String(o.avail))));
   tb.append(tot); t.append(tb);
   const cm = $('#comments'); cm.replaceChildren();
-  const withC = MEMBERS.filter(m => ROWS[m.key] && ROWS[m.key].comentario);
-  if (withC.length) cm.append(el('h4', {}, 'Comentarios'), el('ul', {}, withC.map(m => el('li', {}, el('b', {}, m.display + ': '), ROWS[m.key].comentario))));
+  const withC = people().filter(p => ROWS[p.key] && ROWS[p.key].comentario);
+  if (withC.length) cm.append(el('h4', {}, 'Comentarios'), el('ul', {}, withC.map(p => el('li', {}, el('b', {}, p.display + ': '), ROWS[p.key].comentario))));
+  const ext = externos();
+  if (ext.length) cm.append(el('h4', {}, 'Estudiantes e invitados'), el('ul', {}, ext.map(p => el('li', {}, el('b', {}, p.display + ': '), roleText(p)))));
 }
 
-/* --- Administración --- */
+/* ---------- Administración ---------- */
 function renderAdmin(){
   const a = $('#admin'); a.replaceChildren();
   if (!adminKey){
@@ -562,50 +749,71 @@ function renderAdmin(){
       catch (e){ banner(errMsg(e), 'error'); }
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    a.append(el('h3', {}, 'Administración'), el('p', {class:'muted'}, 'Solo para el administrador del taller. Con la clave puede reabrir la fila de una persona para que modifique su respuesta, ver el historial de cambios y descargar las respuestas.'),
-      el('div', {class:'row'}, el('label', {for:'akey'}, 'Clave '), inp, el('button', {type:'button', class:'btn', onclick: go}, 'Ingresar')));
+    a.append(el('h3', {}, 'Administración'), el('p', {class:'muted'}, 'Solo para el administrador del taller. Con la clave puede reabrir la fila de una persona para que modifique su respuesta, borrar respuestas o inscripciones, ver el historial de cambios y descargar las respuestas.'),
+      el('div', {class:'row'}, el('label', {for:'akey'}, 'Clave '), inp, el('button', {type:'button', class:'btn', onclick:go}, 'Ingresar')));
     return;
   }
-  const t = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, ...['Integrante', 'Categoría', 'Estado', 'Última respuesta', 'Opciones marcadas', ''].map(x => el('th', {}, x)))));
+  const t = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, ...['Persona', 'Categoría', 'Estado', 'Última respuesta', 'Opciones marcadas', 'Acciones'].map(x => el('th', {}, x)))));
   const tb = el('tbody');
-  MEMBERS.forEach(m => {
-    const r = ROWS[m.key], s = statusOf(m), c = counts(sel(m.key));
-    tb.append(el('tr', {}, el('td', {}, el('span', {class:'dot', style:`background:${m.color}`}), m.display), el('td', {}, m.cat),
+  people().forEach(p => {
+    const r = ROWS[p.key], s = statusOf(p.key), c = counts(sel(p.key)), ext = p.cat === EXT;
+    let acts;
+    if (delAsk === p.key) acts = [el('span', {style:'font-size:12px;margin-right:6px'}, ext ? '¿Eliminar la inscripción y su respuesta?' : '¿Borrar la respuesta?'),
+      el('button', {type:'button', class:'act danger', onclick:() => del(p.key)}, ext ? 'Sí, eliminar' : 'Sí, borrar'),
+      el('button', {type:'button', class:'act', onclick:() => { delAsk = null; renderAdmin(); }}, 'Cancelar')];
+    else acts = [s === 'lock' ? el('button', {type:'button', class:'act', onclick:() => reopen(p.key)}, 'Reabrir fila') : null,
+      r && V2 ? el('button', {type:'button', class:'act', onclick:() => { delAsk = p.key; renderAdmin(); }}, ext ? 'Eliminar inscripción' : 'Borrar respuesta') : null];
+    tb.append(el('tr', {}, el('td', {}, el('span', {class:'dot', style:`background:${p.color}`}), p.display), el('td', {}, ext ? roleText(p) : p.cat),
       el('td', {}, el('span', {class:'pill ' + s}, s === 'lock' ? 'Bloqueada' : s === 'open' ? 'Reabierta' : 'Sin responder')),
       el('td', {}, r ? fmtTime(r.actualizado) : '—'), el('td', {}, r ? `${c.y} sí · ${c.m} si es necesario` : '—'),
-      el('td', {}, s === 'lock' ? el('button', {type:'button', class:'act', onclick: () => reopen(m.key)}, 'Reabrir fila') : '')));
+      el('td', {class:'acts'}, acts)));
   });
   t.append(tb);
-  const ht = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, el('th', {}, 'Fecha y hora'), el('th', {}, 'Integrante'), el('th', {}, 'Acción'), el('th', {}, 'Detalle'))),
+  const LAB = {guardar:'Guardó', inscribir:'Se inscribió y guardó', reabrir:'Reabierta por el administrador', borrar:'Borrada por el administrador'};
+  const ht = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, el('th', {}, 'Fecha y hora'), el('th', {}, 'Persona'), el('th', {}, 'Acción'), el('th', {}, 'Detalle'))),
     el('tbody', {}, historial.length ? historial.map(h => { const c = counts(h.seleccion || {});
-      return el('tr', {}, el('td', {}, fmtTime(h.momento)), el('td', {}, (BYKEY[h.persona] || {}).display || h.persona), el('td', {}, h.accion === 'guardar' ? 'Guardó' : 'Reabierta por el administrador'),
-        el('td', {}, h.accion === 'guardar' ? `${c.y} sí · ${c.m} si es necesario` + (h.comentario ? ` · «${h.comentario}»` : '') : '')); })
+      return el('tr', {}, el('td', {}, fmtTime(h.momento)), el('td', {}, (person(h.persona) || {}).display || h.nombre || h.persona), el('td', {}, LAB[h.accion] || h.accion),
+        el('td', {}, h.accion === 'guardar' || h.accion === 'inscribir' ? `${c.y} sí · ${c.m} si es necesario` + (h.comentario ? ` · «${h.comentario}»` : '') : '')); })
       : el('tr', {}, el('td', {colspan:'4', class:'muted'}, 'Sin movimientos todavía.'))));
   a.append(el('div', {class:'row', style:'justify-content:space-between;margin:0 0 10px'}, el('h3', {style:'margin:0'}, 'Administración'),
-      el('div', {class:'row', style:'margin:0'}, el('button', {type:'button', class:'act', onclick: csv}, 'Descargar respuestas (CSV)'),
-        el('button', {type:'button', class:'act', onclick: () => { adminKey = null; historial = []; renderAdmin(); }}, 'Salir'))),
-    el('p', {class:'muted', style:'margin:0 0 8px'}, '«Reabrir fila» permite que esa persona modifique su respuesta; al guardar de nuevo, la fila vuelve a bloquearse.'),
-    t, el('h4', {}, 'Historial de cambios'), ht);
+      el('div', {class:'row', style:'margin:0'}, el('button', {type:'button', class:'act', onclick:csv}, 'Descargar respuestas (CSV)'),
+        el('button', {type:'button', class:'act', onclick:() => { adminKey = null; historial = []; delAsk = null; renderAdmin(); }}, 'Salir'))),
+    !V2 ? el('div', {class:'banner error', style:'margin:0 0 10px'}, 'Falta ejecutar en Supabase la actualización 2 (taller_rp4_supabase_v2.sql): hasta entonces no se pueden inscribir estudiantes ni borrar respuestas.') : null,
+    el('p', {class:'muted', style:'margin:0 0 8px'}, '«Reabrir fila» permite que esa persona modifique su respuesta; al guardar de nuevo, la fila vuelve a bloquearse. «Borrar respuesta» deja a un integrante como «sin responder»; «Eliminar inscripción» quita a un estudiante o invitado de la lista.'),
+    el('div', {class:'tablewrap', style:'max-height:none'}, t), el('h4', {}, 'Historial de cambios'), ht);
 }
+async function refreshHist(){ try { const h = await API.admin(adminKey); if (h && h.ok) historial = h.historial || historial; } catch (e) {} }
 async function reopen(k){
+  const name = (person(k) || {}).display;
   try {
     const r = await API.reabrir(k, adminKey);
-    if (r && r.ok){ const h = await API.admin(adminKey); historial = (h && h.historial) || historial; await load(); banner(`Fila de ${BYKEY[k].display} reabierta. Esa persona ya puede modificar y guardar su respuesta.`, 'ok'); }
+    if (r && r.ok){ await refreshHist(); await load(); banner(`Fila de ${name} reabierta. Esa persona ya puede modificar y guardar su respuesta.`, 'ok'); }
     else if (r && r.motivo === 'clave'){ adminKey = null; renderAdmin(); banner('La clave ya no es válida. Ingrese de nuevo.', 'error'); }
     else banner('No se pudo reabrir (' + ((r && r.motivo) || 'motivo desconocido') + ').', 'error');
   } catch (e){ banner(errMsg(e), 'error'); }
 }
+async function del(k){
+  const p = person(k), name = p ? p.display : k, ext = isExt(k);
+  delAsk = null;
+  try {
+    const r = await API.borrar(k, adminKey);
+    if (r && r.ok){ must.delete(k); if (selOpt && ext) selOpt = null; await refreshHist(); await load(); banner(ext ? `Inscripción de ${name} eliminada.` : `Respuesta de ${name} borrada: queda como «sin responder».`, 'ok'); }
+    else if (r && r.motivo === 'clave'){ adminKey = null; renderAdmin(); banner('La clave ya no es válida. Ingrese de nuevo.', 'error'); }
+    else { renderAdmin(); banner('No se pudo borrar (' + ((r && r.motivo) || 'motivo desconocido') + ').', 'error'); }
+  } catch (e){ renderAdmin(); banner(errMsg(e), 'error'); }
+}
 function csv(){
   const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-  const lines = [['Integrante', 'Categoría', 'Estado', 'Fecha', 'Día', 'Sede', 'Respuesta', 'Comentario', 'Última actualización'].map(q).join(';')];
-  MEMBERS.forEach(m => {
-    const r = ROWS[m.key], s = sel(m.key), st = statusOf(m), est = st === 'lock' ? 'Bloqueada' : st === 'open' ? 'Reabierta' : 'Sin responder';
+  const lines = [['Persona', 'Categoría', 'Tipo', 'Trabaja con o invitado por', 'Estado', 'Fecha', 'Día', 'Sede', 'Respuesta', 'Comentario', 'Última actualización'].map(q).join(';')];
+  people().forEach(p => {
+    const r = ROWS[p.key], s = sel(p.key), st = statusOf(p.key), est = st === 'lock' ? 'Bloqueada' : st === 'open' ? 'Reabierta' : 'Sin responder';
+    const tipo = p.cat === EXT ? TIPOS[p.tipo] || '' : '', vin = p.cat === EXT ? vincText(p.vinculos) : '';
     const opts = OPTIONS.filter(o => s[o.key]);
-    if (!opts.length) lines.push([m.display, m.cat, est, '', '', '', r ? 'Ninguna opción' : '', r ? r.comentario : '', r ? fmtTime(r.actualizado) : ''].map(q).join(';'));
-    opts.forEach(o => lines.push([m.display, m.cat, est, o.day.iso, DOWL[o.day.dow], o.sede.label, s[o.key] === 2 ? 'Sí' : 'Si es necesario', r.comentario, fmtTime(r.actualizado)].map(q).join(';')));
+    if (!opts.length) lines.push([p.display, p.cat, tipo, vin, est, '', '', '', r ? 'Ninguna opción' : '', r ? r.comentario : '', r ? fmtTime(r.actualizado) : ''].map(q).join(';'));
+    opts.forEach(o => lines.push([p.display, p.cat, tipo, vin, est, o.day.iso, DOWL[o.day.dow], o.sede.label, s[o.key] === 2 ? 'Sí' : 'Si es necesario', r.comentario, fmtTime(r.actualizado)].map(q).join(';')));
   });
   const blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
-  const a = el('a', {href: URL.createObjectURL(blob), download:'taller_RP4_respuestas.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  const a = el('a', {href:URL.createObjectURL(blob), download:'taller_RP4_respuestas.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 /* ---------- Eventos ---------- */
@@ -615,11 +823,11 @@ document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click
 }));
 document.querySelectorAll('#quick button').forEach(b => b.addEventListener('click', () => quick(b.dataset.fill)));
 $('#comment').addEventListener('input', () => { dirty = true; });
-['#fSede', '#fPer', '#fWe'].forEach(s => $(s).addEventListener('change', renderRank));
+['#fSede', '#fPer', '#fWe', '#fWho'].forEach(s => $(s).addEventListener('change', renderRank));
 $('#reload').addEventListener('click', load);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !dirty && !busy) load(); });
-setInterval(() => { if (!document.hidden && !dirty && !busy) load(); }, 90000);
-try { const k = localStorage.getItem('taller-rp4-persona'); if (BYKEY[k]) me = k; } catch (e) {}
+const quiet = () => !document.hidden && !dirty && !busy && !adding && !regEdit && !pending && me !== NEW;
+document.addEventListener('visibilitychange', () => { if (quiet()) load(); });
+setInterval(() => { if (quiet()) load(); }, 90000);
 renderAll();
 load();
 </script>

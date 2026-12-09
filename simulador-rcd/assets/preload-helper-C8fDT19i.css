@@ -1066,6 +1066,21 @@ details > summary { cursor: pointer; font-weight: var(--p-medio); color: var(--t
 .sesion__panel { color: var(--texto-acento); }
 .sesion--flotante { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: var(--sup-tarjeta); border-radius: var(--r-2); padding: var(--e-2) var(--e-3); border-top: 0; }
 @media print { .sesion { display: none; } }
+
+/* ---- Barra de áreas (Datos, Simulación, Supuestos y fuentes) ---- */
+.areas { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 44px; display: flex; align-items: stretch; gap: var(--e-1);
+  padding: 0 var(--e-5); background: var(--sup-tarjeta); border-bottom: 1px solid var(--borde-fuerte); font-family: Duplet, system-ui, sans-serif; }
+.areas__marca { display: flex; align-items: center; margin-right: var(--e-5); font-weight: var(--p-extra); color: var(--texto-acento); font-size: var(--t-nota); white-space: nowrap; }
+.areas__boton { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0 var(--e-3); font: inherit; color: var(--texto-2); cursor: pointer; }
+.areas__boton:hover { color: var(--texto-acento); }
+.areas__boton--activo { color: var(--texto-acento); border-bottom-color: var(--azul); font-weight: var(--p-medio); }
+body.con-areas { padding-top: 44px; }
+body.con-areas .app { min-height: calc(100vh - 44px); }
+body.con-areas .riel__fijo { top: 44px; height: calc(100vh - 44px); }
+body.con-areas .encabezado { top: 44px; }
+body.con-areas .adm { min-height: calc(100vh - 44px); }
+@media (max-width: 720px) { .areas__marca { display: none; } }
+@media print { .areas { display: none; } body.con-areas { padding-top: 0; } }
 /* Ayudas emergentes (src/ayuda/ayuda.ts): recuadro breve al pasar el cursor por un rótulo, opción o variable. */
 .ayuda {
   position: fixed; z-index: 1000; pointer-events: none;

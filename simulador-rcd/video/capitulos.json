@@ -1,35 +1,35 @@
 {
- "duracion": 510.2,
+ "duracion": 517.2,
  "capitulos": [
   {
    "id": "intro",
    "titulo": "Introducción",
    "inicio": 0,
-   "fin": 33.4
+   "fin": 40.3
   },
   {
    "id": "config",
    "titulo": "Configuración",
-   "inicio": 33.4,
-   "fin": 143.1
+   "inicio": 40.3,
+   "fin": 150.0
   },
   {
    "id": "dom",
    "titulo": "Documentos de la Dirección de Obras",
-   "inicio": 143.1,
-   "fin": 342.7
+   "inicio": 150.0,
+   "fin": 349.6
   },
   {
    "id": "mp",
    "titulo": "Licitaciones de Mercado Público",
-   "inicio": 342.7,
-   "fin": 492.2
+   "inicio": 349.6,
+   "fin": 499.1
   },
   {
    "id": "resumen",
    "titulo": "Resumen",
-   "inicio": 492.2,
-   "fin": 510.2
+   "inicio": 499.1,
+   "fin": 517.2
   }
  ]
 }

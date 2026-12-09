@@ -12,6 +12,14 @@ window.PROJECTS = [
     cat:{es:"Economía circular · pronóstico de residuos pétreos y mapa de obras",en:"Circular economy · aggregate waste forecasting and construction-site map"}
   },
   {
+    id:"taller-rp4",
+    icon:"calendar-event",
+    public:true,
+    url:"taller-rp4/",
+    title:{es:"Taller de trabajo estratégico RP4 (IEB): coordinación de fecha y sede",en:"IEB RP4 strategic workshop: date and venue coordination"},
+    cat:{es:"Medioambiente · Instituto de Ecología y Biodiversidad",en:"Environment · Institute of Ecology and Biodiversity"}
+  },
+  {
     id:"redes-rp4",
     icon:"affiliate",
     public:true,

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taller de trabajo estratégico RP4 — Coordinación de fecha y sede</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#d7e8c8; --surface:#fbfdf8; --soft:#eef5e7; --ink:#141414; --ink2:#47523f; --grid:#e0e8d6; --axis:#b3c1a6;
+  --ring:rgba(20,20,20,.13); --opp:#ef8a17; --opp-ink:#9a5000;
+  --s1:#38b6c0; --s2:#b8352b; --s3:#8a9a1b; --s4:#f07b6e; --s5:#6a4fc4; --s6:#b33a9a; --s7:#1d7a4e;
+  --seq0:#e4f4f5; --seq1:#0b5d63; --yes:#0b5d63; --maybe:#9fd3d6; --maybe-ink:#0b4a4f; --bad:#b8352b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 28px 6px}
+.brandrow{display:flex;align-items:center;gap:18px}
+.ieblogo{height:74px;width:auto;display:block}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+h1{font-family:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;font-weight:900;font-size:30px;letter-spacing:.02em;text-transform:uppercase;margin:2px 0 2px;line-height:1.1}
+.sub2{font-size:16px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0;max-width:1150px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:9px 14px;min-width:150px}
+.kpi b{display:block;font-size:22px;font-weight:800}
+.kpi b.small{font-size:16px;line-height:1.25;padding:3px 0}
+.kpi span{color:var(--ink2);font-size:12px}
+.statusbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0 0}
+.banner{border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:13px;border:1px solid var(--ring);background:var(--surface)}
+.banner.error{border-color:var(--bad);color:#7a1f18;background:#fbeceb}
+.banner.ok{border-color:var(--yes);color:var(--yes);background:var(--seq0)}
+main{padding:10px 28px 30px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{border:0;background:none;color:var(--ink2);padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;border-radius:10px 10px 0 0}
+nav button[aria-selected="true"]{color:var(--ink);background:var(--surface)}
+nav button:hover{color:var(--ink)}
+.tabbody{background:var(--surface);border-radius:0 14px 14px 14px;padding:16px;border:1px solid var(--ring)}
+.tabbody[hidden]{display:none}
+h3{margin:0 0 8px;font-size:16px}
+h4{font-size:13px;margin:14px 0 6px;color:var(--ink2);font-weight:700}
+.step{margin:0 0 18px}
+.grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 6px}
+.gtitle{font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:12px;min-width:190px}
+.chip{font:inherit;font-size:12.5px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px 3px 7px;cursor:pointer;background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.chip.dashed{border-style:dashed}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--ink);color:#fff;border-style:solid}
+.chip small{font-size:11px;opacity:.8}
+.act{font:inherit;font-size:12.5px;border:1px solid var(--ink2);background:var(--surface);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.act:hover{background:var(--soft)}
+.act:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--ink);color:#fff}
+.btn:hover{background:#333}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.light{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
+.muted{color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px;font-size:12px;color:var(--ink2);align-items:center}
+.legend .sw{display:inline-block;width:26px;height:16px;border-radius:5px;vertical-align:middle;margin-right:5px}
+.sw.y{background:var(--yes)} .sw.m{background:var(--maybe);border:1.5px dashed var(--yes)} .sw.n{background:var(--surface);border:1.5px solid var(--axis)}
+.periods{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pcard{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:10px 12px;flex:1 1 340px;max-width:520px}
+.pcard h4{margin:0 0 6px;color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:3px 6px;text-align:left;vertical-align:middle}
+th{color:var(--ink2);font-weight:700;font-size:12px;white-space:nowrap}
+.daygrid td{border-top:1px solid var(--grid)}
+.daygrid td.day{white-space:nowrap;font-weight:600;width:1%}
+.daygrid th:not(:first-child),.daygrid td:not(.day){width:40%}
+.daygrid tr.we td.day{color:var(--ink2);font-weight:500}
+.tag{font-size:10.5px;color:var(--ink2);border:1px solid var(--axis);border-radius:999px;padding:0 6px;margin-left:5px;font-weight:500}
+.cell{font:inherit;font-size:12.5px;width:100%;min-height:34px;border-radius:8px;border:1.5px solid var(--axis);background:var(--surface);color:var(--ink2);cursor:pointer;padding:4px 6px}
+.cell:hover:not(:disabled){border-color:var(--ink)}
+.cell[data-v="2"]{background:var(--yes);border-color:var(--yes);color:#fff;font-weight:700}
+.cell[data-v="1"]{background:var(--maybe);border:1.5px dashed var(--yes);color:var(--maybe-ink);font-weight:700}
+.cell:disabled{cursor:default}
+.daygrid.off .cell{opacity:.5}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+textarea{font:inherit;width:100%;max-width:1040px;min-height:60px;border:1px solid var(--axis);border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--ink)}
+textarea:disabled{background:var(--soft)}
+.note{background:var(--soft);border:1px solid var(--ring);border-radius:10px;padding:10px 12px;margin:8px 0;max-width:1040px}
+.note.lock{border-left:4px solid var(--ink)}
+.note.open{border-left:4px solid var(--opp)}
+.confirm{background:#fff7ec;border:1px solid var(--opp);border-radius:10px;padding:10px 12px;margin:8px 0;max-width:1040px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--ink2);font-size:13px}
+select,input[type=password]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:4px 8px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:12px}
+ol.rank{list-style:none;margin:0;padding:0}
+ol.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;padding:8px 6px;border-top:1px solid var(--grid);cursor:pointer;border-radius:8px}
+ol.rank li:first-child{border-top:0}
+ol.rank li:hover,ol.rank li.sel{background:var(--soft)}
+.pos{font-weight:800;font-size:18px;color:var(--ink2);text-align:center}
+.cnt{font-weight:800;white-space:nowrap;text-align:right}
+.cnt small{display:block;font-weight:500;color:var(--ink2);font-size:11.5px}
+.bar{display:flex;gap:2px;height:12px;background:var(--grid);border-radius:4px;overflow:hidden;margin:4px 0}
+.bar span{display:block;height:100%}
+.bar .by{background:var(--yes)} .bar .bm{background:var(--maybe)}
+.names{font-size:12px;color:var(--ink2)}
+.names b{color:var(--ink);font-weight:600}
+.heat td.hc{width:44%;text-align:center;font-weight:700;border:2px solid var(--surface);border-radius:8px;cursor:pointer;height:32px;font-size:12.5px}
+.heat td.hc.sel{outline:2.5px solid var(--ink);outline-offset:-2px}
+.heat td.hc.x{background:repeating-linear-gradient(135deg,var(--surface) 0 5px,var(--grid) 5px 7px)!important;color:var(--ink2)!important;font-weight:500}
+.heat td.day{white-space:nowrap;font-size:12.5px;width:1%}
+.heat tr.we td.day{color:var(--ink2)}
+.detail{margin-top:10px}
+.detail ul{margin:4px 0 0;padding-left:18px}
+.tablewrap{overflow:auto;border:1px solid var(--ring);border-radius:10px;background:var(--surface);max-height:640px}
+.matrix{border-collapse:separate;border-spacing:0;width:auto;font-size:12px}
+.matrix th,.matrix td{border-bottom:1px solid var(--grid);padding:3px 4px;text-align:center}
+.matrix thead th{position:sticky;top:0;background:var(--surface);z-index:2}
+.matrix thead tr:nth-child(2) th{top:24px}
+.matrix .nm{position:sticky;left:0;background:var(--surface);text-align:left;white-space:nowrap;z-index:1;padding-right:10px}
+.matrix thead .nm{z-index:3}
+.matrix th.d{border-left:2px solid var(--grid);font-weight:600}
+.matrix th.d.we{color:#8b9583}
+.matrix td.c{width:24px;min-width:24px;height:24px;font-weight:700}
+.matrix td.c.first{border-left:2px solid var(--grid)}
+.matrix td.c.y{background:var(--yes);color:#fff}
+.matrix td.c.m{background:var(--maybe);color:var(--maybe-ink)}
+.matrix td.c.p{color:var(--axis)}
+.matrix tr.gr td{background:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:11px;text-align:left}
+.matrix tr.tot td{font-weight:800;border-top:2px solid var(--axis)}
+.matrix td.st{text-align:left;white-space:nowrap;color:var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.dot.hollow{background:transparent!important;border:2px solid}
+.how{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:10px 12px;margin-top:14px;color:var(--ink2);font-size:13px;max-width:1040px}
+.how p{margin:0 0 6px}
+.adm td,.adm th{border-top:1px solid var(--grid);padding:5px 8px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;border:1px solid var(--axis)}
+.pill.lock{border-color:var(--ink)} .pill.open{border-color:var(--opp);color:var(--opp-ink)} .pill.pend{color:var(--ink2)}
+footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:600px){
+  header{padding:14px 12px 6px} main{padding:8px 8px 24px} footer{padding:0 12px 20px}
+  .ieblogo{height:52px} h1{font-size:21px} .sub2{font-size:14px}
+  .tabbody{padding:10px;border-radius:0 10px 10px 10px} .pcard{padding:8px;flex-basis:100%}
+  .daygrid td{padding:3px 3px} .daygrid td.day{white-space:normal;font-size:12.5px} .tag{display:block;width:max-content;margin:1px 0 0}
+  .cell{font-size:11.5px;padding:4px 2px} .gtitle{min-width:100%} .kpis{display:grid;grid-template-columns:1fr 1fr} .kpi{min-width:0;padding:8px 10px} .kpi:nth-child(3){grid-column:1 / -1} nav button{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandrow">
+    <img class="ieblogo" src="https://ieb-chile.cl/wp-content/uploads/2021/12/ieb.png" alt="Instituto de Ecología y Biodiversidad (IEB)" onerror="this.remove();document.getElementById('kicker').hidden=false">
+    <div>
+      <div class="kicker" id="kicker" hidden>Instituto de Ecología y Biodiversidad</div>
+      <h1>Taller de trabajo estratégico RP4</h1>
+      <p class="sub2">RP4 Conservación y Bienestar Humano · Coordinación de fecha y sede</p>
+    </div>
+  </div>
+  <p class="sub">El taller dura un día y puede realizarse en Santiago o en Valdivia, entre el 18 y el 29 de enero o entre el 1 y el 5 de marzo de 2027. Elija su nombre, marque todos los días y sedes en que podría asistir y guarde. Su respuesta queda registrada y bloqueada; si necesita cambiarla, el administrador puede reabrir su fila.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="statusbar"><span id="stamp">Cargando respuestas…</span><button class="act" id="reload" type="button">Actualizar</button></div>
+  <div id="banner" role="status" aria-live="polite"></div>
+</header>
+<main>
+  <nav role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-tab="t1" type="button">1 · Mi disponibilidad</button>
+    <button role="tab" aria-selected="false" data-tab="t2" type="button">2 · Mejores coincidencias</button>
+    <button role="tab" aria-selected="false" data-tab="t3" type="button">3 · Respuestas del grupo</button>
+    <button role="tab" aria-selected="false" data-tab="t4" type="button">Administración</button>
+  </nav>
+
+  <section class="tabbody" id="t1" role="tabpanel">
+    <div class="step">
+      <h3>1. ¿Quién es usted?</h3>
+      <div id="who"></div>
+    </div>
+    <div class="step">
+      <h3>2. Marque los días y sedes en que podría asistir</h3>
+      <div class="legend">
+        <span>Cada clic cambia la casilla:</span>
+        <span><span class="sw y"></span>Sí</span>
+        <span><span class="sw m"></span>Si es necesario</span>
+        <span><span class="sw n"></span>No puedo (sin marcar)</span>
+      </div>
+      <div id="mynote"></div>
+      <div class="periods" id="grid"></div>
+      <div class="quick" id="quick">
+        <button class="act" type="button" data-fill="S">Sí en todos los días hábiles · Santiago</button>
+        <button class="act" type="button" data-fill="V">Sí en todos los días hábiles · Valdivia</button>
+        <button class="act" type="button" data-fill="clear">Borrar mis marcas</button>
+      </div>
+      <h4><label for="comment">Comentario (opcional)</label></h4>
+      <textarea id="comment" maxlength="500" placeholder="Por ejemplo: prefiero Valdivia; el 3 de marzo solo puedo en la tarde."></textarea>
+      <div id="savebox"></div>
+    </div>
+    <div class="how">
+      <p>Marque todas las opciones posibles, no solo su favorita: así es más fácil encontrar un día en que pueda venir la mayor cantidad de personas. Use «Si es necesario» para las fechas que le resultan incómodas pero posibles.</p>
+      <p>Al guardar, su respuesta queda bloqueada para que no se modifique por error. Si necesita cambiarla, pida al administrador que reabra su fila.</p>
+    </div>
+  </section>
+
+  <section class="tabbody" id="t2" role="tabpanel" hidden>
+    <div class="controls">
+      <label>Sede <select id="fSede"><option value="all">Ambas</option><option value="S">Santiago</option><option value="V">Valdivia</option></select></label>
+      <label>Período <select id="fPer"><option value="all">Ambos</option><option value="0">Enero</option><option value="1">Marzo</option></select></label>
+      <label><input type="checkbox" id="fWe"> Excluir fines de semana</label>
+    </div>
+    <div class="grp" id="mustbar"></div>
+    <p class="muted" style="margin:0 0 12px;font-size:12px">Personas imprescindibles: si marca a alguien, solo se consideran las opciones en que esa persona respondió «Sí» o «Si es necesario».</p>
+    <div class="two">
+      <div class="card">
+        <h3>Mejores opciones</h3>
+        <div class="legend"><span><span class="sw y"></span>Sí</span><span><span class="sw m"></span>Si es necesario</span><span>La barra se mide sobre quienes ya respondieron.</span></div>
+        <ol class="rank" id="rank"></ol>
+      </div>
+      <div class="card">
+        <h3>Calendario de disponibilidad</h3>
+        <p class="muted" style="margin:0 0 8px;font-size:12px">Número de personas disponibles («Sí» + «Si es necesario»). Más oscuro, más personas. Haga clic en una casilla para ver quiénes.</p>
+        <div id="heat"></div>
+        <div class="detail" id="detail"></div>
+      </div>
+    </div>
+    <div class="how">
+      <p><b>Cómo se ordenan las opciones.</b> Cada opción es un día en una sede. Primero va la que reúne más personas disponibles; si empatan, la que tiene más respuestas «Sí» y, luego, más integrantes de la categoría Investigadores.</p>
+      <p>Mientras falten respuestas el orden puede cambiar: revise también quiénes no han respondido.</p>
+    </div>
+  </section>
+
+  <section class="tabbody" id="t3" role="tabpanel" hidden>
+    <div class="legend"><span><span class="sw y"></span>✓ Sí</span><span><span class="sw m"></span>(✓) Si es necesario</span><span>Casilla vacía: no puede · «·»: sin responder</span></div>
+    <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
+    <div id="comments"></div>
+  </section>
+
+  <section class="tabbody" id="t4" role="tabpanel" hidden>
+    <div id="admin"></div>
+  </section>
+</main>
+<footer>Página de coordinación interna del RP4 (Instituto de Ecología y Biodiversidad). Administrador: Eduardo Álvarez-Miranda.</footer>
+
+<script src="vendor/supabase.js"></script>
+<script>
+'use strict';
+/* ---------- Configuración ---------- */
+const CFG = {
+  url: 'https://cctbsbfmyfajnizbgkts.supabase.co',          // proyecto Supabase "redactor-usach" (tablas propias taller_rp4_*)
+  key: 'sb_publishable_-zyZYK4ddLvQ-jXtdOZ4Ew_4JhTkoyc'      // clave pública por diseño; la seguridad la dan las reglas de la base
+};
+const MEMBERS = [
+  {key:'pauchard',      short:'Pauchard',        display:'Dr. Aníbal Pauchard',            cat:'Investigadores', color:'var(--s1)'},
+  {key:'barbosa',       short:'Barbosa',         display:'Dra. Olga Barbosa',              cat:'Investigadores', color:'var(--s5)'},
+  {key:'martinezharms', short:'Martínez-Harms',  display:'Dra. María José Martínez-Harms', cat:'Investigadores', color:'var(--s5)'},
+  {key:'smith',         short:'Smith-Ramírez',   display:'Dra. Cecilia Smith-Ramírez',     cat:'Investigadores', color:'var(--s2)'},
+  {key:'squeo',         short:'Squeo',           display:'Dr. Francisco A. Squeo',         cat:'Investigadores', color:'var(--s3)'},
+  {key:'ortiz',         short:'Ortiz',           display:'Dra. Mónica Ortiz',              cat:'Investigadores', color:'var(--s5)'},
+  {key:'napolitano',    short:'Napolitano',      display:'Dra. Constanza Napolitano',      cat:'Investigadores', color:'var(--s4)'},
+  {key:'alvarez',       short:'Álvarez-Miranda', display:'Dr. Eduardo Álvarez-Miranda',    cat:'Investigadores', color:'var(--s6)'},
+  {key:'loayza',        short:'Loayza',          display:'Dra. Andrea Loayza',             cat:'Investigadores', color:'var(--s3)'},
+  {key:'pizarro',       short:'Pizarro',         display:'Dr. Cristóbal Pizarro',          cat:'Investigadores', color:'var(--s5)'},
+  {key:'godoy',         short:'Godoy',           display:'Karina Godoy',                   cat:'Postdoc + Colaboradores', color:'var(--s3)'},
+  {key:'larrain',       short:'Larraín',         display:'Dra. Bárbara Larraín',           cat:'Postdoc + Colaboradores', color:'var(--s1)'},
+  {key:'castillo',      short:'Castillo',        display:'Dra. Jessica Castillo',          cat:'Postdoc + Colaboradores', color:'var(--s2)'},
+  {key:'lavin',         short:'Lavín',           display:'Urania Lavín',                   cat:'Postdoc + Colaboradores', color:'var(--s2)'},
+  {key:'barcelo',       short:'Barceló',         display:'Dr. Matías Barceló',             cat:'Postdoc + Colaboradores', color:'var(--s4)'}
+];
+const CATS = ['Investigadores', 'Postdoc + Colaboradores'];
+const BYKEY = Object.fromEntries(MEMBERS.map(m => [m.key, m]));
+const SEDES = [{id:'S', label:'Santiago'}, {id:'V', label:'Valdivia'}];
+const DOW = ['dom','lun','mar','mié','jue','vie','sáb'], DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MONL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function days(a, b){
+  const p = s => Date.UTC(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)), out = [];
+  for (let t = p(a); t <= p(b); t += 864e5){ const d = new Date(t); out.push({iso:d.toISOString().slice(0,10), dow:d.getUTCDay(), day:d.getUTCDate(), mon:d.getUTCMonth()}); }
+  return out;
+}
+const PERIODS = [{label:'Enero de 2027', days:days('2027-01-18','2027-01-29')}, {label:'Marzo de 2027', days:days('2027-03-01','2027-03-05')}];
+PERIODS.forEach((p, i) => p.days.forEach(d => d.per = i));
+const DAYS = PERIODS.flatMap(p => p.days);
+const OPTIONS = DAYS.flatMap(d => SEDES.map(s => ({key:`${d.iso}|${s.id}`, day:d, sede:s})));
+const isWE = d => d.dow === 0 || d.dow === 6;
+const dShort = d => `${DOW[d.dow]} ${d.day} ${MON[d.mon]}`;
+const dLong = d => `${DOWL[d.dow]} ${d.day} de ${MONL[d.mon]}`;
+const optLabel = o => `${dLong(o.day)} · ${o.sede.label}`;
+
+/* ---------- Acceso a datos ---------- */
+function supabaseApi(){
+  if (!window.supabase || !window.supabase.createClient) throw new Error('No se pudo cargar la biblioteca de Supabase.');
+  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}});
+  const rpc = async (fn, args) => { const {data, error} = await sb.rpc(fn, args); if (error) throw error; return data; };
+  return {
+    listar: async () => {
+      const {data, error} = await sb.from('taller_rp4_respuestas').select('persona,seleccion,comentario,bloqueada,actualizado,reabierta_en');
+      if (error) throw error; return data;
+    },
+    guardar: (persona, seleccion, comentario) => rpc('taller_rp4_guardar', {p_persona:persona, p_seleccion:seleccion, p_comentario:comentario}),
+    reabrir: (persona, clave) => rpc('taller_rp4_reabrir', {p_persona:persona, p_clave:clave}),
+    admin: clave => rpc('taller_rp4_admin', {p_clave:clave})
+  };
+}
+let API = null;
+try { API = window.__RP4_API__ || supabaseApi(); } catch (e) { API = null; }
+
+/* ---------- Estado ---------- */
+let ROWS = {}, loaded = false, lastLoad = null;
+let me = null, draft = {}, dirty = false, confirming = false, busy = false;
+let adminKey = null, historial = [];
+const must = new Set();
+let selOpt = null;
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})){
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'style') n.style.cssText = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const fmtTime = ts => ts ? new Date(ts).toLocaleString('es-CL', {timeZone:'America/Santiago', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) : '';
+function banner(msg, kind){ const b = $('#banner'); b.replaceChildren(); if (msg) b.append(el('div', {class:'banner ' + (kind || '')}, msg)); }
+function errMsg(e){
+  const m = String((e && (e.message || e.details || e.hint)) || e || '');
+  if (/taller_rp4|does not exist|schema cache|PGRST20/i.test(m)) return 'La base de datos del taller todavía no está configurada. El administrador debe ejecutar el script SQL en Supabase.';
+  if (/fetch|network|Failed|Load failed/i.test(m)) return 'No se pudo conectar con la base de datos. Revise su conexión e intente de nuevo.';
+  return 'Ocurrió un error al comunicarse con la base de datos: ' + m;
+}
+const sel = p => (ROWS[p] && ROWS[p].seleccion) || {};
+const answered = () => MEMBERS.filter(m => ROWS[m.key]);
+
+/* ---------- Carga ---------- */
+async function load(){
+  if (!API){ banner('No se pudo cargar la biblioteca de la base de datos. Recargue la página.', 'error'); return; }
+  try {
+    const rows = await API.listar();
+    ROWS = Object.fromEntries((rows || []).filter(r => BYKEY[r.persona]).map(r => [r.persona, r]));
+    loaded = true; lastLoad = new Date();
+    if ($('#banner .error')) banner('');
+  } catch (e){ banner(errMsg(e), 'error'); }
+  if (me && !dirty) resetDraft();
+  renderAll();
+}
+function resetDraft(){ draft = me && ROWS[me] ? {...sel(me)} : {}; $('#comment').value = me && ROWS[me] ? (ROWS[me].comentario || '') : ''; dirty = false; confirming = false; }
+
+/* ---------- Cálculo de coincidencias ---------- */
+function stats(){
+  const resp = answered();
+  return OPTIONS.map(o => {
+    const yes = [], maybe = [], no = [];
+    resp.forEach(m => { const v = sel(m.key)[o.key]; (v === 2 ? yes : v === 1 ? maybe : no).push(m); });
+    const av = yes.concat(maybe);
+    return {...o, yes, maybe, no, avail: av.length, inv: av.filter(m => m.cat === 'Investigadores').length,
+            ok: [...must].every(k => av.some(m => m.key === k))};
+  });
+}
+const order = (a, b) => b.avail - a.avail || b.yes.length - a.yes.length || b.inv - a.inv || a.key.localeCompare(b.key);
+function filtered(st){
+  const s = $('#fSede').value, p = $('#fPer').value, we = $('#fWe').checked;
+  return st.filter(o => (s === 'all' || o.sede.id === s) && (p === 'all' || String(o.day.per) === p) && !(we && isWE(o.day)));
+}
+
+/* ---------- Render ---------- */
+function renderAll(){ renderKpis(); renderStamp(); renderWho(); renderGrid(); renderSave(); renderMust(); renderRank(); renderMatrix(); renderAdmin(); }
+function renderStamp(){ $('#stamp').textContent = lastLoad ? `Respuestas actualizadas a las ${lastLoad.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hourCycle:'h23'})}.` : (loaded ? '' : 'Cargando respuestas…'); }
+function renderKpis(){
+  const resp = answered(), n = resp.length, ni = resp.filter(m => m.cat === 'Investigadores').length;
+  const st = stats().sort(order), best = n ? st[0] : null, full = n ? st.filter(o => o.avail === n).length : 0;
+  const k = (b, s, small) => el('div', {class:'kpi'}, el('b', {class: small ? 'small' : null}, b), el('span', {}, s));
+  $('#kpis').replaceChildren(
+    k(`${n} de ${MEMBERS.length}`, 'integrantes han respondido'),
+    k(`${ni} de ${MEMBERS.filter(m => m.cat === 'Investigadores').length}`, 'Investigadores con respuesta'),
+    k(best && best.avail ? optLabel(best) : '—', best && best.avail ? `mejor opción por ahora: ${best.avail} de ${n} disponibles` : 'mejor opción por ahora', true),
+    k(String(full), 'opciones en que pueden todos los que respondieron'));
+}
+function statusOf(m){ const r = ROWS[m.key]; return !r ? 'pend' : r.bloqueada ? 'lock' : 'open'; }
+function renderWho(){
+  const w = $('#who'); w.replaceChildren();
+  CATS.forEach(c => {
+    const g = el('div', {class:'grp', role:'radiogroup', 'aria-label':c}, el('span', {class:'gtitle'}, c));
+    MEMBERS.filter(m => m.cat === c).forEach(m => {
+      const s = statusOf(m);
+      g.append(el('button', {type:'button', class:'chip' + (c === 'Investigadores' ? '' : ' dashed'), role:'radio', 'aria-checked': String(me === m.key),
+        title: s === 'lock' ? 'Respuesta registrada' : s === 'open' ? 'Fila reabierta por el administrador' : 'Aún no responde',
+        onclick: () => pick(m.key)},
+        el('i', {style:`background:${m.color}`}), m.short, s === 'lock' ? el('small', {}, ' ✓') : s === 'open' ? el('small', {}, ' (reabierta)') : null));
+    });
+    w.append(g);
+  });
+  if (!me) w.append(el('p', {class:'muted', style:'margin:4px 0 0;font-size:12px'}, 'Haga clic en su nombre. Los nombres con ✓ ya tienen una respuesta registrada.'));
+}
+function pick(k){
+  me = k; try { localStorage.setItem('taller-rp4-persona', k); } catch (e) {}
+  resetDraft(); banner(''); renderWho(); renderGrid(); renderSave();
+}
+const editable = () => !!me && loaded && !(ROWS[me] && ROWS[me].bloqueada);
+function renderGrid(){
+  const g = $('#grid'); g.replaceChildren();
+  const can = editable();
+  PERIODS.forEach(p => {
+    const t = el('table', {class:'daygrid' + (me ? '' : ' off')});
+    t.append(el('thead', {}, el('tr', {}, el('th', {}, 'Día'), ...SEDES.map(s => el('th', {style:'text-align:center'}, s.label)))));
+    const tb = el('tbody');
+    p.days.forEach(d => {
+      const tr = el('tr', {class: isWE(d) ? 'we' : null}, el('td', {class:'day'}, dShort(d), isWE(d) ? el('span', {class:'tag'}, 'fin de semana') : null));
+      SEDES.forEach(s => {
+        const key = `${d.iso}|${s.id}`, v = draft[key] || 0;
+        const txt = v === 2 ? '✓ Sí' : v === 1 ? 'Si es necesario' : '·';
+        tr.append(el('td', {}, el('button', {type:'button', class:'cell', 'data-v':String(v), 'data-key':key, disabled: !can,
+          'aria-label': `${dLong(d)}, ${s.label}: ${v === 2 ? 'sí' : v === 1 ? 'si es necesario' : 'no puedo'}`,
+          onclick: () => cycle(key)}, txt)));
+      });
+      tb.append(tr);
+    });
+    t.append(tb);
+    g.append(el('div', {class:'pcard'}, el('h4', {}, p.label), t));
+  });
+  document.querySelectorAll('#quick button').forEach(b => b.disabled = !can);
+  $('#comment').disabled = !can;
+  const note = $('#mynote'); note.replaceChildren();
+  if (me && ROWS[me] && ROWS[me].bloqueada) note.append(el('div', {class:'note lock'}, el('b', {}, `Respuesta de ${BYKEY[me].display} registrada el ${fmtTime(ROWS[me].actualizado)}. `),
+    'Está bloqueada y se muestra tal como se guardó. Si necesita modificarla, pida a Eduardo Álvarez-Miranda, administrador del taller, que reabra su fila.'));
+  else if (me && ROWS[me]) note.append(el('div', {class:'note open'}, el('b', {}, 'El administrador reabrió su fila. '), 'Modifique sus marcas y guarde de nuevo; al guardar, la respuesta vuelve a quedar bloqueada.'));
+}
+function cycle(key){
+  if (!editable()) return;
+  const v = draft[key] || 0, nv = v === 0 ? 2 : v === 2 ? 1 : 0;
+  if (nv) draft[key] = nv; else delete draft[key];
+  dirty = true; confirming = false; renderGrid(); renderSave();
+  const b = document.querySelector(`.cell[data-key="${key}"]`); if (b) b.focus();
+}
+function quick(kind){
+  if (!editable()) return;
+  if (kind === 'clear') draft = {};
+  else DAYS.filter(d => !isWE(d)).forEach(d => { draft[`${d.iso}|${kind}`] = 2; });
+  dirty = true; confirming = false; renderGrid(); renderSave();
+}
+function counts(s){ const v = Object.values(s); return {n: v.length, y: v.filter(x => x === 2).length, m: v.filter(x => x === 1).length}; }
+function renderSave(){
+  const box = $('#savebox'); box.replaceChildren();
+  if (!me){ box.append(el('p', {class:'muted'}, 'Primero elija su nombre en el paso 1.')); return; }
+  if (!editable()) return;
+  const c = counts(draft);
+  const summary = c.n ? `Ha marcado ${c.n} ${c.n === 1 ? 'opción' : 'opciones'}: ${c.y} con «Sí» y ${c.m} con «Si es necesario».`
+                      : 'No ha marcado ninguna opción. Si guarda así, se registrará que no puede asistir en ninguna de estas fechas.';
+  if (!confirming){
+    box.append(el('p', {class:'muted', style:'margin:10px 0 0'}, summary),
+      el('div', {class:'row'}, el('button', {type:'button', class:'btn', onclick: () => { confirming = true; renderSave(); }}, 'Guardar mi respuesta')));
+  } else {
+    box.append(el('div', {class:'confirm'},
+      el('p', {style:'margin:0 0 6px'}, 'Va a guardar la respuesta de ', el('b', {}, BYKEY[me].display), '. ', summary),
+      el('p', {style:'margin:0'}, 'Una vez guardada quedará bloqueada y solo el administrador podrá reabrirla. ¿Confirma?'),
+      el('div', {class:'row'},
+        el('button', {type:'button', class:'btn', id:'confirmSave', disabled: busy, onclick: save}, busy ? 'Guardando…' : 'Confirmar y guardar'),
+        el('button', {type:'button', class:'btn light', disabled: busy, onclick: () => { confirming = false; renderSave(); }}, 'Volver'))));
+  }
+}
+async function save(){
+  if (busy) return; busy = true; renderSave();
+  const who = me, payload = {...draft}, com = $('#comment').value.trim().slice(0, 500);
+  try {
+    const r = await API.guardar(who, payload, com);
+    busy = false;
+    if (r && r.ok){ dirty = false; confirming = false; await load(); banner(`Listo: la respuesta de ${BYKEY[who].display} quedó registrada. ¡Gracias!`, 'ok'); }
+    else if (r && r.motivo === 'bloqueada'){ dirty = false; confirming = false; await load(); banner('Esta fila ya tenía una respuesta registrada y está bloqueada, por lo que no se guardaron cambios. Si necesita modificarla, pida al administrador que la reabra.', 'error'); }
+    else { confirming = false; renderSave(); banner('La base de datos rechazó la respuesta (' + ((r && r.motivo) || 'motivo desconocido') + '). Recargue la página e intente de nuevo.', 'error'); }
+  } catch (e){ busy = false; confirming = false; renderSave(); banner(errMsg(e), 'error'); }
+}
+
+/* --- Coincidencias --- */
+function renderMust(){
+  const bar = $('#mustbar'); bar.replaceChildren(el('span', {class:'gtitle', style:'min-width:auto;margin-right:6px'}, 'Imprescindibles:'));
+  MEMBERS.forEach(m => bar.append(el('button', {type:'button', class:'chip' + (m.cat === 'Investigadores' ? '' : ' dashed'), 'aria-pressed': String(must.has(m.key)),
+    onclick: () => { must.has(m.key) ? must.delete(m.key) : must.add(m.key); renderMust(); renderRank(); }}, el('i', {style:`background:${m.color}`}), m.short)));
+  if (must.size) bar.append(el('button', {type:'button', class:'act', onclick: () => { must.clear(); renderMust(); renderRank(); }}, 'Quitar todos'));
+}
+const names = arr => arr.map(m => m.short).join(', ');
+function renderRank(){
+  const st = stats(), resp = answered(), n = resp.length, list = $('#rank'); list.replaceChildren();
+  const pend = MEMBERS.filter(m => !ROWS[m.key]);
+  if (!n){ list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'muted'}, loaded ? 'Todavía no hay respuestas registradas.' : 'Cargando…'))); renderHeat(st); return; }
+  const cand = filtered(st).filter(o => o.ok && o.avail > 0).sort(order).slice(0, 10);
+  if (!cand.length) list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'muted'}, must.size ? 'Ninguna opción reúne a todas las personas imprescindibles marcadas.' : 'No hay opciones con personas disponibles para este filtro.')));
+  cand.forEach((o, i) => {
+    list.append(el('li', {class: selOpt === o.key ? 'sel' : null, onclick: () => { selOpt = o.key; renderRank(); }},
+      el('span', {class:'pos'}, String(i + 1)),
+      el('div', {},
+        el('b', {}, optLabel(o)), isWE(o.day) ? el('span', {class:'tag'}, 'fin de semana') : null,
+        el('div', {class:'bar', role:'img', 'aria-label': `${o.yes.length} sí, ${o.maybe.length} si es necesario, de ${n}`},
+          o.yes.length ? el('span', {class:'by', style:`width:${100 * o.yes.length / n}%`}) : null,
+          o.maybe.length ? el('span', {class:'bm', style:`width:${100 * o.maybe.length / n}%`}) : null),
+        el('div', {class:'names'},
+          o.yes.length ? [el('b', {}, 'Sí: '), names(o.yes), '. '] : null,
+          o.maybe.length ? [el('b', {}, 'Si es necesario: '), names(o.maybe), '. '] : null,
+          o.no.length ? [el('b', {}, 'No pueden: '), names(o.no), '.'] : null)),
+      el('span', {class:'cnt'}, `${o.avail} de ${n}`, el('small', {}, `${o.inv} Investigadores`))));
+  });
+  if (pend.length) list.append(el('li', {style:'cursor:default;display:block'}, el('span', {class:'names'}, el('b', {}, `Sin responder (${pend.length}): `), names(pend), '.')));
+  renderHeat(st);
+}
+function renderHeat(st){
+  const h = $('#heat'); h.replaceChildren();
+  const n = answered().length, by = Object.fromEntries(st.map(o => [o.key, o]));
+  const keep = new Set(filtered(st).map(o => o.key));
+  const mix = (a, b, t) => { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  PERIODS.forEach(p => {
+    const t = el('table', {class:'heat'}); t.append(el('thead', {}, el('tr', {}, el('th', {}, p.label), ...SEDES.map(s => el('th', {style:'text-align:center'}, s.label)))));
+    const tb = el('tbody');
+    p.days.forEach(d => {
+      const tr = el('tr', {class: isWE(d) ? 'we' : null}, el('td', {class:'day'}, dShort(d)));
+      SEDES.forEach(s => {
+        const o = by[`${d.iso}|${s.id}`], t01 = n ? o.avail / n : 0, out = !keep.has(o.key) || !o.ok;
+        tr.append(el('td', {class:'hc' + (selOpt === o.key ? ' sel' : '') + (out ? ' x' : ''),
+          style:`background:${mix('#e4f4f5', '#0b5d63', t01)};color:${t01 > .5 ? '#fff' : 'var(--ink)'}`,
+          title: `${optLabel(o)}: ${o.avail} de ${n} disponibles` + (out ? ' (fuera del filtro)' : ''),
+          onclick: () => { selOpt = o.key; renderRank(); }}, n ? `${o.avail}/${n}` : '—'));
+      });
+      tb.append(tr);
+    });
+    t.append(tb); h.append(t);
+  });
+  const det = $('#detail'); det.replaceChildren();
+  if (selOpt && by[selOpt]){
+    const o = by[selOpt], pend = MEMBERS.filter(m => !ROWS[m.key]);
+    const li = (lab, arr) => el('li', {}, el('b', {}, `${lab} (${arr.length}): `), arr.length ? arr.map(m => m.display).join(', ') : '—');
+    det.append(el('h4', {style:'color:var(--ink)'}, optLabel(o)), el('ul', {}, li('Sí', o.yes), li('Si es necesario', o.maybe), li('No pueden', o.no), li('Sin responder', pend)));
+  }
+}
+
+/* --- Matriz del grupo --- */
+function renderMatrix(){
+  const t = $('#matrix'); t.replaceChildren();
+  const h1 = el('tr', {}, el('th', {class:'nm', rowspan:'2'}, 'Integrante'), el('th', {rowspan:'2', style:'text-align:left'}, 'Estado'));
+  const h2 = el('tr');
+  DAYS.forEach(d => { h1.append(el('th', {class:'d' + (isWE(d) ? ' we' : ''), colspan:'2'}, dShort(d))); SEDES.forEach((s, i) => h2.append(el('th', {class: i ? null : 'd', title:s.label}, s.id))); });
+  t.append(el('thead', {}, h1, h2));
+  const tb = el('tbody'), ncol = 2 + OPTIONS.length;
+  CATS.forEach(c => {
+    tb.append(el('tr', {class:'gr'}, el('td', {class:'nm'}, c), el('td', {colspan:String(ncol - 1)})));
+    MEMBERS.filter(m => m.cat === c).forEach(m => {
+      const r = ROWS[m.key], s = sel(m.key);
+      const tr = el('tr', {}, el('td', {class:'nm'}, el('span', {class:'dot' + (c === 'Investigadores' ? '' : ' hollow'), style: c === 'Investigadores' ? `background:${m.color}` : `border-color:${m.color}`}), m.short),
+        el('td', {class:'st'}, !r ? 'sin responder' : r.bloqueada ? `registrada ${fmtTime(r.actualizado).slice(0, 5)}` : 'reabierta'));
+      OPTIONS.forEach((o, i) => { const v = s[o.key]; tr.append(el('td', {class:'c' + (i % 2 ? '' : ' first') + (!r ? ' p' : v === 2 ? ' y' : v === 1 ? ' m' : ''), title:`${m.short} · ${optLabel(o)}`}, !r ? '·' : v === 2 ? '✓' : v === 1 ? '(✓)' : '')); });
+      tb.append(tr);
+    });
+  });
+  const st = stats();
+  const tot = el('tr', {class:'tot'}, el('td', {class:'nm'}, 'Disponibles'), el('td', {class:'st'}, `de ${answered().length}`));
+  st.forEach((o, i) => tot.append(el('td', {class:'c' + (i % 2 ? '' : ' first')}, String(o.avail))));
+  tb.append(tot); t.append(tb);
+  const cm = $('#comments'); cm.replaceChildren();
+  const withC = MEMBERS.filter(m => ROWS[m.key] && ROWS[m.key].comentario);
+  if (withC.length) cm.append(el('h4', {}, 'Comentarios'), el('ul', {}, withC.map(m => el('li', {}, el('b', {}, m.display + ': '), ROWS[m.key].comentario))));
+}
+
+/* --- Administración --- */
+function renderAdmin(){
+  const a = $('#admin'); a.replaceChildren();
+  if (!adminKey){
+    const inp = el('input', {type:'password', id:'akey', autocomplete:'current-password', 'aria-label':'Clave de administrador'});
+    const go = async () => {
+      const k = inp.value; if (!k) return;
+      try { const r = await API.admin(k); if (r && r.ok){ adminKey = k; historial = r.historial || []; banner(''); renderAdmin(); } else banner('Clave incorrecta.', 'error'); }
+      catch (e){ banner(errMsg(e), 'error'); }
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    a.append(el('h3', {}, 'Administración'), el('p', {class:'muted'}, 'Solo para el administrador del taller. Con la clave puede reabrir la fila de una persona para que modifique su respuesta, ver el historial de cambios y descargar las respuestas.'),
+      el('div', {class:'row'}, el('label', {for:'akey'}, 'Clave '), inp, el('button', {type:'button', class:'btn', onclick: go}, 'Ingresar')));
+    return;
+  }
+  const t = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, ...['Integrante', 'Categoría', 'Estado', 'Última respuesta', 'Opciones marcadas', ''].map(x => el('th', {}, x)))));
+  const tb = el('tbody');
+  MEMBERS.forEach(m => {
+    const r = ROWS[m.key], s = statusOf(m), c = counts(sel(m.key));
+    tb.append(el('tr', {}, el('td', {}, el('span', {class:'dot', style:`background:${m.color}`}), m.display), el('td', {}, m.cat),
+      el('td', {}, el('span', {class:'pill ' + s}, s === 'lock' ? 'Bloqueada' : s === 'open' ? 'Reabierta' : 'Sin responder')),
+      el('td', {}, r ? fmtTime(r.actualizado) : '—'), el('td', {}, r ? `${c.y} sí · ${c.m} si es necesario` : '—'),
+      el('td', {}, s === 'lock' ? el('button', {type:'button', class:'act', onclick: () => reopen(m.key)}, 'Reabrir fila') : '')));
+  });
+  t.append(tb);
+  const ht = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, el('th', {}, 'Fecha y hora'), el('th', {}, 'Integrante'), el('th', {}, 'Acción'), el('th', {}, 'Detalle'))),
+    el('tbody', {}, historial.length ? historial.map(h => { const c = counts(h.seleccion || {});
+      return el('tr', {}, el('td', {}, fmtTime(h.momento)), el('td', {}, (BYKEY[h.persona] || {}).display || h.persona), el('td', {}, h.accion === 'guardar' ? 'Guardó' : 'Reabierta por el administrador'),
+        el('td', {}, h.accion === 'guardar' ? `${c.y} sí · ${c.m} si es necesario` + (h.comentario ? ` · «${h.comentario}»` : '') : '')); })
+      : el('tr', {}, el('td', {colspan:'4', class:'muted'}, 'Sin movimientos todavía.'))));
+  a.append(el('div', {class:'row', style:'justify-content:space-between;margin:0 0 10px'}, el('h3', {style:'margin:0'}, 'Administración'),
+      el('div', {class:'row', style:'margin:0'}, el('button', {type:'button', class:'act', onclick: csv}, 'Descargar respuestas (CSV)'),
+        el('button', {type:'button', class:'act', onclick: () => { adminKey = null; historial = []; renderAdmin(); }}, 'Salir'))),
+    el('p', {class:'muted', style:'margin:0 0 8px'}, '«Reabrir fila» permite que esa persona modifique su respuesta; al guardar de nuevo, la fila vuelve a bloquearse.'),
+    t, el('h4', {}, 'Historial de cambios'), ht);
+}
+async function reopen(k){
+  try {
+    const r = await API.reabrir(k, adminKey);
+    if (r && r.ok){ const h = await API.admin(adminKey); historial = (h && h.historial) || historial; await load(); banner(`Fila de ${BYKEY[k].display} reabierta. Esa persona ya puede modificar y guardar su respuesta.`, 'ok'); }
+    else if (r && r.motivo === 'clave'){ adminKey = null; renderAdmin(); banner('La clave ya no es válida. Ingrese de nuevo.', 'error'); }
+    else banner('No se pudo reabrir (' + ((r && r.motivo) || 'motivo desconocido') + ').', 'error');
+  } catch (e){ banner(errMsg(e), 'error'); }
+}
+function csv(){
+  const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const lines = [['Integrante', 'Categoría', 'Estado', 'Fecha', 'Día', 'Sede', 'Respuesta', 'Comentario', 'Última actualización'].map(q).join(';')];
+  MEMBERS.forEach(m => {
+    const r = ROWS[m.key], s = sel(m.key), st = statusOf(m), est = st === 'lock' ? 'Bloqueada' : st === 'open' ? 'Reabierta' : 'Sin responder';
+    const opts = OPTIONS.filter(o => s[o.key]);
+    if (!opts.length) lines.push([m.display, m.cat, est, '', '', '', r ? 'Ninguna opción' : '', r ? r.comentario : '', r ? fmtTime(r.actualizado) : ''].map(q).join(';'));
+    opts.forEach(o => lines.push([m.display, m.cat, est, o.day.iso, DOWL[o.day.dow], o.sede.label, s[o.key] === 2 ? 'Sí' : 'Si es necesario', r.comentario, fmtTime(r.actualizado)].map(q).join(';')));
+  });
+  const blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = el('a', {href: URL.createObjectURL(blob), download:'taller_RP4_respuestas.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ---------- Eventos ---------- */
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  document.querySelectorAll('.tabbody').forEach(s => s.hidden = s.id !== b.dataset.tab);
+}));
+document.querySelectorAll('#quick button').forEach(b => b.addEventListener('click', () => quick(b.dataset.fill)));
+$('#comment').addEventListener('input', () => { dirty = true; });
+['#fSede', '#fPer', '#fWe'].forEach(s => $(s).addEventListener('change', renderRank));
+$('#reload').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !dirty && !busy) load(); });
+setInterval(() => { if (!document.hidden && !dirty && !busy) load(); }, 90000);
+try { const k = localStorage.getItem('taller-rp4-persona'); if (BYKEY[k]) me = k; } catch (e) {}
+renderAll();
+load();
+</script>
+</body>
+</html>

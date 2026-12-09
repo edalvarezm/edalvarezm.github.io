@@ -110,3 +110,6 @@ details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
 .confirmar__columnas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4); margin: var(--e-3) 0; }
 .confirmar__version ul { margin: var(--e-1) 0 0; padding-left: 1.1em; }
 @media (max-width: 560px) { .confirmar__columnas { grid-template-columns: 1fr; } }
+.adm__pasos { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; margin-bottom: var(--e-3); }
+.explica__mas { margin-top: var(--e-2); }
+.explica__mas summary { cursor: pointer; color: var(--azul); font-weight: var(--p-fuerte, 600); }

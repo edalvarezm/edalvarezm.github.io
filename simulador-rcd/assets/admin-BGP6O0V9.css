@@ -96,3 +96,4 @@ details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
 .video-ayuda::backdrop { background: rgba(11, 11, 11, .55); }
 .video-ayuda__cabecera { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; color: #3047C7; }
 .video-ayuda__video { display: block; width: 100%; height: auto; background: #000; }
+.adm__subtitulo--separado { margin-top: var(--e-7); padding-top: var(--e-5); border-top: 1px solid var(--borde); }

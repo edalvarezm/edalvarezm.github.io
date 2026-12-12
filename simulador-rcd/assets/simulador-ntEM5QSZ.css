@@ -1,0 +1,43 @@
+/* Ajustes de jerarquía y piezas nuevas pedidas el 11-12-2026 (observaciones de C. Torres). */
+
+/* Cabecera de cada paso: rótulo del paso, nombre del paso como título, resultado principal y bajada */
+.modulo__titulo { max-width: none; font-size: 32px; }
+.modulo__resultado {
+  font-size: 21px; font-weight: var(--p-fuerte); line-height: 1.3; color: var(--texto, #1a1a1a);
+  border-left: 4px solid var(--azul); padding-left: 12px; max-width: 62ch; text-wrap: balance;
+}
+.modulo__resultado[hidden] { display: none; }
+
+/* Secciones: título más grande y con filete, para separarlas de los bloques (gráficos y tablas) */
+.seccion__titulo { font-size: 22px; padding-bottom: 6px; border-bottom: 2px solid var(--azul-suave, #dfe6f5); }
+.fila--extremos > .seccion__titulo { border-bottom: 0; padding-bottom: 0; }
+
+/* Gráficos: el título describe qué se muestra; debajo, en texto normal, la lectura principal */
+.bloque__mensaje { margin-top: 2px; font-size: var(--t-lectura, 15px); color: var(--texto-2); }
+
+/* Bloque plegable */
+.plegable > summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding-left: 22px; position: relative; }
+.plegable > summary::-webkit-details-marker { display: none; }
+.plegable > summary::before {
+  content: ''; position: absolute; left: 2px; top: 6px; width: 8px; height: 8px;
+  border-right: 2px solid var(--azul); border-bottom: 2px solid var(--azul); transform: rotate(-45deg); transition: transform .15s;
+}
+.plegable[open] > summary::before { transform: rotate(45deg); }
+.plegable > summary:hover .plegable__titulo { color: var(--texto-acento); }
+.plegable[open] > summary { margin-bottom: var(--e-3, 12px); }
+.plegable__nota { font-weight: normal; }
+
+/* Rótulos con ayuda emergente: además del subrayado punteado, el signo (i) */
+.campo__rotulo.con-ayuda::after, .bloque__titulo.con-ayuda::after {
+  content: 'i'; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 6px; vertical-align: 1px;
+  border-radius: 50%; border: 1px solid var(--azul); color: var(--azul); font-size: 11px; font-weight: 700; font-style: normal; line-height: 1;
+  text-decoration: none;
+}
+.campo__rotulo.con-ayuda { text-decoration: none; }
+
+/* Otras fuentes de residuos */
+.otras-fuente__resultado { flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; }
+.otras-fuente__resultado .nota { margin: 0; }
+
+/* Nota sobre el interruptor de licitaciones, al final de su paso */
+.nota-interruptor { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }

@@ -50,6 +50,7 @@ window.SITE = {
     scp_cat_desc:   { es:"Catálogo de 2.589 herramientas de software (paquetes de R, Python y Julia, complementos de QGIS, aplicaciones web y de escritorio) para la planificación sistemática de la conservación y sus campos vecinos: priorización, conectividad, restauración, modelos de distribución y nicho, dinámica de poblaciones y paisajes, amenazas y decisiones secuenciales. Cada dato está verificado en una fuente primaria.",
                       en:"Catalogue of 2,589 software tools (R, Python and Julia packages, QGIS plugins, web and desktop applications) for systematic conservation planning and its neighbouring fields: prioritisation, connectivity, restoration, distribution and niche models, population and landscape dynamics, threats and sequential decisions. Every field is checked against a primary source." },
     scp_cat_cta:    { es:"Catálogo de software para la planificación sistemática de la conservación", en:"Conservation Planning Software Catalogue" },
+    scp_cat_enter:  { es:"Ingresa aquí", en:"Enter here" },
     research_lead:  { es:"Proyectos con financiamiento externo competitivo, redes internacionales y formación de capital humano avanzado.",
                       en:"Competitively funded projects, international networks, and advanced human-capital training." },
     research_ir:    { es:"Proyectos como Director / Investigador Responsable", en:"Projects as Director / Principal Investigator" },
@@ -68,6 +69,7 @@ window.SITE = {
     news_lead:  { es:"Noticias relevantes de avances y resultados en las áreas de interés. Las noticias se actualizan semanalmente.",
                   en:"Relevant news on advances and results in the areas of interest. Updated weekly." },
     news_archive: { es:"Ver noticias anteriores", en:"View past news" },
+    news_read:    { es:"Leer noticia", en:"Read news" },
 
     pubs_title: { es:"Publicaciones", en:"Publications" },
     pubs_lead:  { es:"Artículos en revistas de investigación de operaciones, conservación, energía y ciencia de datos. Cada título enlaza a la publicación.",
@@ -93,6 +95,7 @@ window.SITE = {
     cluster_count:  { es:"publicaciones en esta área", en:"publications in this area" },
 
     contact_title:  { es:"Contacto", en:"Contact" },
+    contact_tag:    { es:"Académico", en:"Academic" },
     contact_email_p:{ es:"Correo personal", en:"Personal email" },
     contact_email_i:{ es:"Correo institucional", en:"Institutional email" },
     contact_inst:   { es:"Institución", en:"Institution" },
@@ -189,10 +192,43 @@ window.SITE = {
   ],
 
   intlProjects: [
-    { prog:"Marie Curie H2020 RISE", yrs:"2020–2026", t:{es:"DecisionES — Decision Support for the Supply of Ecosystem Services under Global Change",en:"DecisionES — Decision Support for the Supply of Ecosystem Services under Global Change"} },
-    { prog:"Marie Curie H2020 RISE", yrs:"2017–2020", t:{es:"SuFoRun — Models and decision Support tools for integrated Forest policy development",en:"SuFoRun — Models and decision Support tools for integrated Forest policy development"} },
-    { prog:"Marie Curie FP7 IRSES", yrs:"2014–2015", t:{es:"ForEAdapt — Forest growth models and optimisation for adaptive forestry",en:"ForEAdapt — Forest growth models and optimisation for adaptive forestry"} }
-  ],
+  {
+    prog:"Marie Curie H2020 RISE",
+    yrs:"2027–2031",
+    img:"assets/decisiones-2.0.jpg",
+    t:{
+      es:"DecisionES 2.0 — Decision Support for the Supply of Ecosystem Services under Global Change",
+      en:"DecisionES 2.0 — Decision Support for the Supply of Ecosystem Services under Global Change"
+    }
+  },
+  {
+    prog:"Marie Curie H2020 RISE",
+    yrs:"2020–2026",
+    img:"assets/decisiones.jpg",
+    t:{
+      es:"DecisionES — Decision Support for the Supply of Ecosystem Services under Global Change",
+      en:"DecisionES — Decision Support for the Supply of Ecosystem Services under Global Change"
+    }
+  },
+  {
+    prog:"Marie Curie H2020 RISE",
+    yrs:"2017–2020",
+    img:"assets/suforun.jpg",
+    t:{
+      es:"SuFoRun — Models and decision Support tools for integrated Forest policy development",
+      en:"SuFoRun — Models and decision Support tools for integrated Forest policy development"
+    }
+  },
+  {
+    prog:"Marie Curie FP7 IRSES",
+    yrs:"2014–2015",
+    img:"assets/foreadapt.jpg",
+    t:{
+      es:"ForEAdapt — Forest growth models and optimisation for adaptive forestry",
+      en:"ForEAdapt — Forest growth models and optimisation for adaptive forestry"
+    }
+  }
+],
 
   teaching: [
     { n:"4",   pop:"graduates", t:{es:"estudiantes de doctorado graduados",en:"graduated doctoral students"} },

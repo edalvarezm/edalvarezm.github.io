@@ -35,17 +35,33 @@
   function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 
   /* ---------- research lines (clickable clusters) ---------- */
-  function renderLines(){
-    var g=document.getElementById('lines-grid'); if(!g)return; g.innerHTML='';
+  
+function renderLines(){
+    var g=document.getElementById('lines-grid');
+    if(!g)return;
+    g.innerHTML='';
+    var IMG={conservacion:'conservacion',distritos:'distritos',redes:'network',salud:'gestion',
+             energia:'energetica',lineas:'logistica',educacion:'educacion',decision:'decision'};
     S.researchLines.forEach(function(x){
-      var count=(window.PUBLICATIONS||[]).filter(function(p){return (p[4]||[]).indexOf(x.topic)>=0;}).length;
+      var count=(window.PUBLICATIONS||[]).filter(function(p){
+        return (p[4]||[]).indexOf(x.topic)>=0;
+      }).length;
       var card=el('div','line-card',
         '<div class="ic"><i class="ti ti-'+x.icon+'" aria-hidden="true"></i></div>'+
         '<h3>'+L(x.t)+'</h3><p>'+L(x.d)+'</p>'+
-        '<span class="line-see">'+T('lines_see')+' ('+count+') <i class="ti ti-arrow-right" aria-hidden="true"></i></span>');
-      card.setAttribute('role','button'); card.setAttribute('tabindex','0');
+        '<span class="line-see">'+T('lines_see')+' ('+count+') <i class="ti ti-arrow-right" aria-hidden="true"></i></span>'
+      );
+      if(IMG[x.topic]){
+        card.style.backgroundImage="url('assets/"+IMG[x.topic]+".jpg')";
+        card.style.backgroundSize='cover';
+        card.style.backgroundPosition='center';
+      }
+      card.setAttribute('role','button');
+      card.setAttribute('tabindex','0');
       card.addEventListener('click',function(){ openCluster(x); });
-      card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();openCluster(x);} });
+      card.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCluster(x); }
+      });
       g.appendChild(card);
     });
   }
@@ -92,42 +108,56 @@
              (x.note?'<div class="callout" style="margin-top:12px"><p>'+L(x.note)+'</p></div>':'')+'</li>';
     }).join('');
   }
-  function renderTrajectory(){
-    var wrap=document.getElementById('traj-wrap'); if(!wrap)return;
-    wrap.innerHTML=
-      '<div>'+
-        '<h3 class="sub">'+T('traj_academic')+'</h3><ul class="tl">'+tl(S.academic)+'</ul>'+
-        '<h3 class="sub" style="margin-top:34px">'+T('traj_inst')+'</h3><ul class="tl">'+tl(S.institutes)+'</ul>'+
-      '</div>'+
-      '<div>'+
-        '<h3 class="sub">'+T('traj_mgmt')+'</h3><ul class="tl">'+tl(S.management)+'</ul>'+
-        '<h3 class="sub" style="margin-top:34px">'+T('traj_edu')+'</h3><ul class="tl">'+tl(S.education)+'</ul>'+
-      '</div>';
-  }
+ 
+
+function renderTrajectory(){
+  var wrap=document.getElementById('traj-wrap');
+  if(!wrap)return;
+
+  wrap.innerHTML=
+    '<div>'+
+      '<h3 class="sub">'+T('traj_academic')+'</h3>'+
+      '<ul class="tl">'+tl(S.academic)+'</ul>'+
+      '<h3 class="sub" style="margin-top:34px">'+T('traj_inst')+'</h3>'+
+      '<ul class="tl">'+tl(S.institutes)+'</ul>'+
+    '</div>'+
+    '<div>'+
+      '<h3 class="sub">'+T('traj_mgmt')+'</h3>'+
+      '<ul class="tl">'+tl(S.management)+'</ul>'+
+      '<h3 class="sub" style="margin-top:34px">'+T('traj_edu')+'</h3>'+
+      '<ul class="tl">'+tl(S.education)+'</ul>'+
+    '</div>';
+}
+
 
   /* ---------- research (projects) ---------- */
   function renderResearch(){
     var ir=document.getElementById('proj-ir'); if(ir){ ir.innerHTML='';
       S.projectsIR.forEach(function(p){
-        ir.appendChild(el('div','proj-item',
+        ir.appendChild(el('div','proj-item proj-item-ir',
           '<div class="tagrow"><span class="code">'+p.code+'</span><span class="yrs">'+p.yrs+'</span></div>'+
           '<h3>'+L(p.t)+'</h3>'));
       });
     }
     var coi=document.getElementById('proj-coi'); if(coi){ coi.innerHTML='';
       (S.projectsCoI||[]).forEach(function(p){
-        coi.appendChild(el('div','proj-item',
+        coi.appendChild(el('div','proj-item proj-item-coi',
           '<div class="tagrow"><span class="code">'+p.code+'</span><span class="yrs">'+p.yrs+'</span></div>'+
           '<h3>'+L(p.t)+'</h3>'+
           (p.lead?'<p class="lead-by">'+L(p.role||S.ui.research_leadby)+': '+p.lead+'</p>':'')));
       });
     }
-    var intl=document.getElementById('proj-intl'); if(intl){ intl.innerHTML='';
-      S.intlProjects.forEach(function(p){
-        intl.appendChild(el('div','intl-card',
-          '<div class="prog">'+p.prog+' · '+p.yrs+'</div><h3>'+L(p.t)+'</h3>'));
-      });
-    }
+  var intl=document.getElementById('proj-intl'); if(intl){ intl.innerHTML='';
+  S.intlProjects.forEach(function(p){
+    intl.appendChild(el('div','intl-card',
+      (p.img?'<img class="intl-img" src="'+p.img+'" alt="" loading="lazy">':'')+
+      '<div class="intl-content">'+
+        '<div class="prog">'+p.prog+' · '+p.yrs+'</div>'+
+        '<h3>'+L(p.t)+'</h3>'+
+      '</div>'
+    ));
+  });
+}
     var stats=document.getElementById('teach-stats'); if(stats){ stats.innerHTML='';
       S.teaching.forEach(function(s){
         if(s.pop==='graduates' && S.doctorGraduates){
@@ -166,27 +196,55 @@
   }
 
   /* ---------- publications ---------- */
-  var pubFilter='all';
-  function renderPubs(){
-    var host=document.getElementById('pub-list'); if(!host)return;
-    var shown=(window.PUBLICATIONS||[]).filter(function(p){return pubFilter==='all'||(p[4]||[]).indexOf(pubFilter)>=0;});
-    host.innerHTML='';
-    /* numeracion descendente: el primero (mas reciente) lleva el total */
-    var lastYear=null, tot=shown.length;
-    shown.forEach(function(p,i){
-      if(p[0]!==lastYear){ lastYear=p[0]; host.appendChild(el('div','pub-year','<span class="y">'+p[0]+'</span><span class="bar"></span>')); }
-      var badges=pubBadges(p[3]);
-      host.appendChild(el('div','pub',
-        '<div class="idx">'+(tot-i)+'</div>'+
-        '<div class="body"><div class="t"><a class="pub-t-link" href="'+window.pubLink(p[1])+'" target="_blank" rel="noopener">'+esc(p[1])+'</a></div>'+
+
+var pubFilter='all';
+
+function renderPubs(){
+  var host=document.getElementById('pub-list');
+  if(!host)return;
+
+  var shown=(window.PUBLICATIONS||[]).filter(function(p){
+    return pubFilter==='all'||(p[4]||[]).indexOf(pubFilter)>=0;
+  });
+
+  host.innerHTML='';
+
+  var lastYear=null;
+  var tot=shown.length;
+  var items=null;
+
+  shown.forEach(function(p,i){
+
+    if(p[0]!==lastYear){
+      lastYear=p[0];
+
+      var group=el('div','pub-group',
+        '<div class="pub-year"><span class="y">'+p[0]+'</span></div>'+
+        '<div class="pub-items"></div>'
+      );
+
+      host.appendChild(group);
+      items=group.querySelector('.pub-items');
+    }
+
+    var badges=pubBadges(p[3]);
+
+    items.appendChild(el('div','pub',
+      '<div class="idx">'+(tot-i)+'</div>'+
+      '<div class="body">'+
+        '<div class="t"><a class="pub-t-link" href="'+window.pubLink(p[1])+'" target="_blank" rel="noopener">'+esc(p[1])+'</a></div>'+
         '<div class="m">'+(p[2]?esc(p[2])+' · ':'')+'<span class="venue">'+esc(p[3])+'</span></div>'+
         (badges?'<div class="idx-badges">'+badges+'</div>':'')+
-        '</div>'));
-    });
-    renderPubChart(shown);
-    var c=document.getElementById('pub-count');
-    if(c) c.textContent=shown.length+' '+T('pubs_count');
-  }
+      '</div>'
+    ));
+  });
+
+  renderPubChart(shown);
+
+  var c=document.getElementById('pub-count');
+  if(c)c.textContent=shown.length+' '+T('pubs_count');
+}
+
   /* ---------- grafico: publicaciones por año ---------- */
   function renderPubChart(shown){
     var box=document.getElementById('pub-chart'); if(!box)return;
@@ -212,26 +270,86 @@
     var c=el('span','pub-count'); c.id='pub-count'; bar.appendChild(c);
   }
 
-  /* ---------- contact ---------- */
-  function renderContact(){
-    var c=S.contact;
-    var html=
+
+/* ---------- contact ---------- */
+
+function renderContact(){
+  var c=S.contact;
+
+  // Bloque azul inferior
+  var html=
+    '<div class="contact-left">'+
+      '<span class="contact-tag">'+T('contact_tag')+'</span>'+
+      '<h2 class="contact-name">Eduardo<br>Álvarez-Miranda</h2>'+
+      '<div class="links-row">'+
+        c.links.map(function(k){
+          return '<a class="link-btn" href="'+k.url+'" target="_blank" rel="noopener" title="'+k.label+'" aria-label="'+k.label+'">'+
+            (k.svg||'')+
+            '<span>'+k.label+'</span>'+
+          '</a>';
+        }).join('')+
+      '</div>'+
+    '</div>'+
+
+    '<div class="contact-right">'+
+      '<h2 class="contact-heading">'+T('contact_title')+'</h2>'+
       '<ul class="contact-list">'+
-      '<li><span class="ic"><i class="ti ti-mail"></i></span><span class="k">'+T('contact_email_p')+'</span><a href="mailto:'+c.emailPersonal+'">'+c.emailPersonal+'</a></li>'+
-      '<li><span class="ic"><i class="ti ti-building-bank"></i></span><span class="k">'+T('contact_email_i')+'</span><a href="mailto:'+c.emailInst+'">'+c.emailInst+'</a></li>'+
-      '<li><span class="ic"><i class="ti ti-school"></i></span><span class="k">'+T('contact_inst')+'</span><span>'+L(c.institution)+'</span></li>'+
-      '<li><span class="ic"><i class="ti ti-map-pin"></i></span><span class="k">'+T('contact_loc')+'</span><span>'+L(c.location)+'</span></li>'+
+
+        '<li>'+
+          '<span class="k">'+T('contact_email_p')+'</span>'+
+          '<span class="contact-value"><a href="mailto:'+c.emailPersonal+'">'+c.emailPersonal+'</a></span>'+
+        '</li>'+
+
+        '<li>'+
+          '<span class="k">'+T('contact_email_i')+'</span>'+
+          '<span class="contact-value"><a href="mailto:'+c.emailInst+'">'+c.emailInst+'</a></span>'+
+        '</li>'+
+
+        '<li>'+
+          '<span class="k">'+T('contact_inst')+'</span>'+
+          '<span class="contact-value">'+L(c.institution)+'</span>'+
+        '</li>'+
+
+        '<li>'+
+          '<span class="k">'+T('contact_loc')+'</span>'+
+          '<span class="contact-value">'+L(c.location)+'</span>'+
+        '</li>'+
+
       '</ul>'+
-      '<div class="links-row" style="margin-top:20px">'+
-      c.links.map(function(k){return '<a class="link-btn" href="'+k.url+'" target="_blank" rel="noopener">'+(k.svg||'')+'<span>'+k.label+'</span></a>';}).join('')+
-      '</div>';
-    var box=document.getElementById('contact-info'); if(box) box.innerHTML=html;
-    var top=document.getElementById('contact-top'); if(top) top.innerHTML=html;
-    var foot=document.getElementById('footer-links');
-    if(foot){ foot.innerHTML=c.links.map(function(k){
-      return '<a href="'+k.url+'" target="_blank" rel="noopener" title="'+k.label+'" aria-label="'+k.label+'">'+(k.svg||'')+'</a>';
-    }).join(''); }
+    '</div>';
+
+  // Insertar bloque azul inferior
+  var box=document.getElementById('contact-info');
+  if(box) box.innerHTML=html;
+
+  // Contacto horizontal superior
+  var top=document.getElementById('contact-top');
+  if(top) top.innerHTML=
+    '<div class="contact-top-data">'+
+      '<div><span><i class="ti ti-mail"></i> '+T('contact_email_p')+'</span><strong><a href="mailto:'+c.emailPersonal+'">'+c.emailPersonal+'</a></strong></div>'+
+      '<div><span><i class="ti ti-building-bank"></i> '+T('contact_email_i')+'</span><strong><a href="mailto:'+c.emailInst+'">'+c.emailInst+'</a></strong></div>'+
+      '<div><span><i class="ti ti-school"></i> '+T('contact_inst')+'</span><strong>'+L(c.institution)+'</strong></div>'+
+      '<div><span><i class="ti ti-map-pin"></i> '+T('contact_loc')+'</span><strong>'+L(c.location)+'</strong></div>'+
+    '</div>'+
+    '<div class="contact-top-social">'+
+      c.links.map(function(k){
+        return '<a href="'+k.url+'" target="_blank" rel="noopener" title="'+k.label+'" aria-label="'+k.label+'">'+
+          (k.svg||'')+
+        '</a>';
+      }).join('')+
+    '</div>';
+
+  // Iconos del footer
+  var foot=document.getElementById('footer-links');
+  if(foot){
+    foot.innerHTML=c.links.map(function(k){
+      return '<a href="'+k.url+'" target="_blank" rel="noopener" title="'+k.label+'" aria-label="'+k.label+'">'+
+        (k.svg||'')+
+      '</a>';
+    }).join('');
   }
+}
+
 
   /* ---------- render all ---------- */
   function renderAll(){

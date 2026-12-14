@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261104a">
+<link rel="stylesheet" href="assets/styles.css?v=20261214a">
 
 <!-- ===== Datos estructurados (Schema.org) — le dicen a Google quién eres ===== -->
 <script type="application/ld+json">
@@ -168,22 +168,44 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Eduardo Álvarez-Miranda</h1>
-      <p class="role" data-i18n="hero_role">Académico · Facultad de Ingeniería · Universidad de Talca</p>
-      <p class="tagline" data-i18n="hero_tagline">Modelos de analítica avanzada aplicados a problemas complejos de ingeniería.</p>
-      <div class="hero-cta">
-        <a href="#investigacion" class="btn btn-primary"><span data-i18n="hero_cta1">Ver investigación</span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
-        <a href="cv.pdf" download class="btn btn-ghost"><i class="ti ti-download" aria-hidden="true"></i><span data-i18n="hero_cta2">Descargar CV</span></a>
+
+  <div class="portada-fondo">
+
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <p class="role" data-i18n="hero_role">Académico · Facultad de Ingeniería · Universidad de Talca</p>
+
+        <h1>Eduardo Álvarez-Miranda</h1>
+
+        <p class="tagline" data-i18n="hero_tagline">Modelos de analítica avanzada aplicados a problemas complejos de ingeniería.</p>
+
+        <div class="hero-cta">
+          <a href="#investigacion" class="btn btn-primary">
+            <span data-i18n="hero_cta1">Ver investigación</span>
+            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </a>
+
+          <a href="cv.pdf" download class="btn btn-ghost">
+            <i class="ti ti-download" aria-hidden="true"></i>
+            <span data-i18n="hero_cta2">Descargar CV</span>
+          </a>
+        </div>
       </div>
+
+      <div class="hero-visual">
+        <svg id="hero-cake" viewBox="0 0 370 380" aria-hidden="true"></svg>
+        <p class="hero-cap" data-i18n="hero_cap">Priorización espacial sistemática: capas de datos y capa-solución de áreas prioritarias.</p>
+      </div>
+
     </div>
-    <div class="hero-visual">
-      <svg id="hero-cake" viewBox="0 0 370 380" aria-hidden="true"></svg>
-      <p class="hero-cap" data-i18n="hero_cap">Priorización espacial sistemática: capas de datos y capa-solución de áreas prioritarias.</p>
+
+    <div class="wrap">
+      <div id="contact-top" class="contact-top"></div>
     </div>
+
   </div>
-  <div class="wrap"><div id="contact-top" class="contact-top"></div></div>
+
   <div class="wrap"><div class="stats" id="perfil-stats">
     <div class="stat"><div class="num">80+</div><div class="lbl" data-i18n="stat_pubs">publicaciones científicas</div></div>
     <div class="stat"><div class="num">6</div><div class="lbl" data-i18n="stat_ir">proyectos FONDECYT y FONDEF como Director / Investigador Responsable</div></div>
@@ -200,7 +222,11 @@
     <p class="eyebrow" data-i18n="lines_title">Líneas de investigación</p>
     <h2 class="section-title" data-i18n="lines_title">Líneas de investigación</h2>
     <p class="section-lead" data-i18n="lines_lead"></p>
-    <div class="lines-grid" id="lines-grid"></div>
+    <div class="lines-carousel">
+      <div class="lines-viewport">
+        <div class="lines-grid" id="lines-grid"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -220,9 +246,16 @@
     <p class="eyebrow" data-i18n="research_title">Investigación</p>
     <h2 class="section-title" data-i18n="research_title">Investigación</h2>
     <p class="section-lead" data-i18n="research_lead"></p>
-    <h3 class="subhead" data-i18n="res_title">Recursos abiertos</h3>
-    <p data-i18n="scp_cat_desc"></p>
-    <p><a class="btn btn-primary" href="scp-catalogue/"><i class="ti ti-database" aria-hidden="true"></i> <span data-i18n="scp_cat_cta">Catálogo de software para la planificación sistemática de la conservación</span></a></p>
+    
+
+<a class="resources-banner" href="scp-catalogue/">
+      <div class="resources-banner-content">
+        <span class="resources-tag" data-i18n="res_title">Recursos abiertos</span>
+        <h3 data-i18n="scp_cat_cta">Catálogo de software para la planificación sistemática de la conservación</h3>
+        <p data-i18n="scp_cat_desc"></p>
+        <span class="resources-button"><i class="ti ti-database" aria-hidden="true"></i> <span data-i18n="scp_cat_enter">Ingresa aquí</span></span>
+      </div>
+    </a>
     <h3 class="subhead" data-i18n="research_ir">Proyectos como Director / Investigador Responsable</h3>
     <div class="proj-grid" id="proj-ir"></div>
     <h3 class="subhead" data-i18n="research_coi">Proyectos como Director Alterno / Co-Investigador</h3>
@@ -283,8 +316,6 @@
 <section class="block alt" id="contacto">
   <div class="wrap">
     <div class="contact-block">
-      <p class="eyebrow" data-i18n="contact_title">Contacto</p>
-      <h2 class="section-title" data-i18n="contact_title">Contacto</h2>
       <div id="contact-info"></div>
     </div>
   </div>
@@ -349,20 +380,20 @@
   <iframe id="viewer-frame" title="Proyecto" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
 </div>
 
-<script src="assets/content.js?v=20261203a"></script>
+<script src="assets/content.js?v=20261214a"></script>
 <script src="assets/publications.js?v=20261104a"></script>
 <script src="assets/constellation.js?v=20261025a"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="assets/citas-mapa.js?v=20260824g"></script>
-<script src="assets/news.js?v=20260727"></script>
+<script src="assets/news.js?v=20261214a"></script>
 <script src="assets/projects-index.js?v=20261201a"></script>
 <script src="assets/hero.js?v=20260810"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script src="assets/projects.js?v=20261123a"></script>
 <script src="assets/scholar.js?v=20260726"></script>
 <script src="assets/auth.js?v=20260729"></script>
-<script src="assets/app.js?v=20261104a"></script>
+<script src="assets/app.js?v=20261214a"></script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 
 <!-- ===== Analítica de visitas (GoatCounter) — privada, sin cookies ===== -->

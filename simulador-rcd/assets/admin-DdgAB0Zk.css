@@ -49,8 +49,8 @@
 @media (max-width: 720px) { .adm { padding: var(--e-4); } .adm__buscar { min-width: 0; width: 100%; } }
 
 /* Parámetros del residuo (Comuna y parámetros) */
-.param { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3) var(--e-3) var(--e-3) var(--e-4); border-left: 3px solid transparent; border-top: 1px solid var(--rejilla); }
-.param--distinto { border-left-color: var(--azul); background: var(--azul-suave); }
+.param { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-3) var(--e-3) var(--e-3) var(--e-4); border-top: 1px solid var(--rejilla); }
+.param--distinto { background: var(--azul-suave); }
 .param__cabecera { display: flex; gap: var(--e-3); align-items: baseline; flex-wrap: wrap; }
 .param__nombre { font-weight: var(--p-medio); }
 .param__unidad { color: var(--texto-3); font-size: var(--t-nota); }
@@ -103,7 +103,7 @@ details.adm__tarjeta > summary { cursor: pointer; font-weight: var(--p-medio); }
 .adm__estado-tarjeta { text-align: left; border: 1px solid var(--borde); border-radius: var(--r-2, 6px); background: var(--blanco); padding: var(--e-3) var(--e-4); cursor: pointer; font: inherit; color: inherit; }
 .adm__estado-tarjeta:hover { border-color: var(--azul); }
 .adm__estado-tarjeta strong { display: block; margin-bottom: var(--e-1); }
-.adm__estado-tarjeta--alerta { border-left: 4px solid #b26a00; }
+.adm__estado-tarjeta--alerta { border-color: #b26a00; }
 .adm__estado-tarjeta span { display: block; font-size: 0.9em; }
 .confirmar { max-width: 640px; width: calc(100% - 2rem); border: 1px solid var(--borde); border-radius: 8px; padding: var(--e-5); }
 .confirmar::backdrop { background: rgba(0, 0, 0, 0.4); }

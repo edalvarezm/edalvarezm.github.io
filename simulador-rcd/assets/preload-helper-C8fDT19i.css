@@ -713,7 +713,7 @@ fieldset.campo > legend { padding: 0; margin-bottom: 6px; }
 .tabla--elegible th:first-child, .tabla--elegible td:first-child { padding-left: var(--e-3); }
 .tabla--elegible th:last-child, .tabla--elegible td:last-child { padding-right: var(--e-3); }
 .tabla tbody tr.es-elegida > * { background: var(--sup-seleccion); }
-.tabla tbody tr.es-elegida > :first-child { box-shadow: inset 3px 0 0 var(--azul); font-weight: var(--p-fuerte); }
+.tabla tbody tr.es-elegida > :first-child { font-weight: var(--p-fuerte); }
 .tabla .es-mejor { font-weight: var(--p-fuerte); }
 
 /* Matriz editable de conversión: m³ de residuo por m² construido */
@@ -753,7 +753,7 @@ fieldset.campo > legend { padding: 0; margin-bottom: 6px; }
 .aviso {
   display: flex; align-items: flex-start; gap: var(--e-3);
   padding: var(--e-3) var(--e-4);
-  border-radius: var(--r-1); border-left: 3px solid var(--azul);
+  border-radius: var(--r-1);
   background: var(--info-suave);
   line-height: 1.45;
 }
@@ -761,11 +761,11 @@ fieldset.campo > legend { padding: 0; margin-bottom: 6px; }
 .aviso__cuerpo { min-width: 0; flex: 1; }
 .aviso__titulo { font-weight: var(--p-fuerte); }
 .aviso__accion { margin-left: auto; align-self: center; flex: none; }
-.aviso--advertencia { background: var(--aviso-suave); border-left-color: var(--dato-ambar); }
+.aviso--advertencia { background: var(--aviso-suave); }
 .aviso--advertencia .aviso__icono { color: var(--aviso-texto); }
-.aviso--error { background: var(--error-suave); border-left-color: var(--error-texto); }
+.aviso--error { background: var(--error-suave); }
 .aviso--error .aviso__icono { color: var(--error-texto); }
-.aviso--ok { background: var(--ok-suave); border-left-color: var(--ok-texto); }
+.aviso--ok { background: var(--ok-suave); }
 .aviso--ok .aviso__icono { color: var(--ok-texto); }
 /* Supuesto: borde de trazos, como todo lo incierto en este sistema */
 .aviso--supuesto { background: var(--sup-tarjeta); border: 1px dashed var(--borde-campo); border-radius: var(--r-2); }

@@ -285,29 +285,8 @@ function render(){
   [['si','Sí, asistiré'],['no','No podré asistir']].forEach(([v,t]) => b1.appendChild(el('button', {type:'button', class:v, 'aria-pressed':String(S.asiste === v), onclick:() => { S.asiste = v; render(); }}, t)));
   q1.appendChild(b1); app.appendChild(q1);
   if (S.asiste === 'si') {
-    // 2. estudiantes
-    const q2 = el('section', {class:'q'}, el('h3', {}, '2. ¿Irá con estudiantes?'), el('p', {class:'help'}, 'Indique a cada estudiante que lo acompañará. Si aún no sabe el nombre, déjelo en blanco y agregue la fila igual.'));
-    const b2 = el('div', {class:'big small', role:'group', 'aria-label':'Estudiantes'});
-    [[false,'No'],[true,'Sí']].forEach(([v,t]) => b2.appendChild(el('button', {type:'button', class:v ? 'si' : 'no', 'aria-pressed':String(S.conEst === v), onclick:() => { S.conEst = v; if (v && !S.estudiantes.length) S.estudiantes.push({nombre:'', dieta:''}); render(); }}, t)));
-    q2.appendChild(b2);
-    if (S.conEst) {
-      const pend = S.sugeridos.filter(n => !S.estudiantes.some(e => e.nombre.trim().toLowerCase() === n.toLowerCase()));
-      if (pend.length) { const sg = el('div', {class:'sug'}, 'Inscritos en la encuesta como sus estudiantes (clic para agregar): ');
-        pend.forEach(n => sg.appendChild(el('button', {type:'button', class:'chip', onclick:() => { const blank = S.estudiantes.find(e => !e.nombre.trim()); if (blank) blank.nombre = n; else S.estudiantes.push({nombre:n, dieta:''}); render(); }}, '+ ' + n)));
-        q2.appendChild(sg); }
-      const list = el('div', {style:'margin-top:10px'});
-      list.appendChild(el('div', {class:'st hdr muted', style:'font-size:12px'}, el('span', {}, 'Nombre del estudiante'), el('span', {}, 'Restricción alimentaria (opcional)'), el('span', {})));
-      S.estudiantes.forEach((e, i) => list.appendChild(el('div', {class:'st'},
-        el('input', {type:'text', class:'n', value:e.nombre, maxlength:120, placeholder:'Nombre y apellido', 'aria-label':`Nombre del estudiante ${i+1}`, oninput:ev => { e.nombre = ev.target.value; }}),
-        el('input', {type:'text', class:'d', value:e.dieta, maxlength:120, placeholder:'p. ej., vegetariano', 'aria-label':`Restricción alimentaria del estudiante ${i+1}`, oninput:ev => { e.dieta = ev.target.value; }}),
-        el('button', {type:'button', class:'rm', title:'Quitar', 'aria-label':`Quitar estudiante ${i+1}`, onclick:() => { S.estudiantes.splice(i, 1); if (!S.estudiantes.length) S.conEst = false; render(); }}, '×'))));
-      q2.appendChild(list);
-      q2.appendChild(el('div', {class:'row'}, el('button', {type:'button', class:'act', disabled:S.estudiantes.length >= 12, onclick:() => { S.estudiantes.push({nombre:'', dieta:''}); render(); }}, '+ Agregar otro estudiante'),
-        el('span', {class:'muted'}, `${S.estudiantes.length} ${S.estudiantes.length === 1 ? 'estudiante' : 'estudiantes'}`)));
-    }
-    app.appendChild(q2);
     // 3. alimentación
-    const q3 = el('section', {class:'q'}, el('h3', {}, '3. Su alimentación'), el('p', {class:'help'}, 'Habrá café y almuerzo. Marque todo lo que corresponda.'));
+    const q3 = el('section', {class:'q'}, el('h3', {}, '2. Su alimentación'), el('p', {class:'help'}, 'Habrá café y almuerzo. Marque todo lo que corresponda.'));
     const op = el('div', {class:'opts', role:'group', 'aria-label':'Alimentación'});
     DIETAS.forEach(([v,t]) => op.appendChild(el('button', {type:'button', class:'chip', 'aria-pressed':String(S.dieta.includes(v)), onclick:() => {
       if (S.dieta.includes(v)) S.dieta = S.dieta.filter(x => x !== v);
@@ -320,7 +299,7 @@ function render(){
     app.appendChild(q3);
   }
   if (S.asiste) {
-    const q4 = el('section', {class:'q'}, el('h3', {}, (S.asiste === 'si' ? '4. ' : '2. ') + 'Comentario (opcional)'),
+    const q4 = el('section', {class:'q'}, el('h3', {}, (S.asiste === 'si' ? '3. ' : '2. ') + 'Comentario (opcional)'),
       el('textarea', {maxlength:500, placeholder:S.asiste === 'si' ? 'p. ej., llegaré a las 10:00' : 'Si quiere, deje un mensaje para los organizadores', oninput:ev => { S.comentario = ev.target.value; }}));
     q4.querySelector('textarea').value = S.comentario;
     app.appendChild(q4);
@@ -332,7 +311,7 @@ function render(){
 async function enviar(){
   const b = $('#send');
   if (S.asiste === 'si' && !S.dieta.length) { banner('Indique su alimentación (si no tiene restricciones, marque «Sin restricciones»).', 'error'); return document.querySelector('.opts').scrollIntoView({behavior:'smooth', block:'center'}); }
-  const est = S.conEst ? S.estudiantes.map(e => ({nombre:e.nombre.trim(), dieta:e.dieta.trim()})) : [];
+  const est = S.estudiantes.map(e => ({nombre:e.nombre.trim(), dieta:e.dieta.trim()}));   // ya no se pregunta; se conserva lo que hubiera
   b.disabled = true; b.textContent = 'Enviando…';
   try {
     const r = await API.guardar(TOKEN, {asiste:S.asiste, estudiantes:est, dieta:S.asiste === 'si' ? S.dieta : [], dieta_detalle:S.asiste === 'si' ? S.dieta_detalle.trim() : '', comentario:S.comentario.trim()});

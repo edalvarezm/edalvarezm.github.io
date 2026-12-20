@@ -71,7 +71,7 @@ button:disabled{opacity:.6;cursor:wait}
       var raw=await unlock(data,user,pass);
       try{sessionStorage.setItem(KEY,u2b(raw));}catch(x){}
       m.textContent='Abriendo...';
-      await openWith(data,raw);
+      window.avisoAcceso&&window.avisoAcceso(typeof user!=="undefined"?user:"");await openWith(data,raw);
     }catch(err){
       b.disabled=false;m.className='msg err';
       m.textContent=err.message==='auth'?'Usuario o contraseña incorrectos.':'No fue posible cargar el contenido. Intente de nuevo.';
@@ -80,5 +80,6 @@ button:disabled{opacity:.6;cursor:wait}
   });
 })();
 </script>
+<script src="/assets/aviso.js" defer></script>
 </body>
 </html>

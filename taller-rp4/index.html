@@ -179,6 +179,7 @@ td.acts .act{margin-right:4px}
     <button role="tab" aria-selected="true" data-tab="t1" type="button">1 · Mi disponibilidad</button>
     <button role="tab" aria-selected="false" data-tab="t2" type="button">2 · Mejores coincidencias</button>
     <button role="tab" aria-selected="false" data-tab="t3" type="button">3 · Respuestas del grupo</button>
+    <button role="tab" aria-selected="false" data-tab="t5" type="button">4 · Confirmaciones (18 de enero)</button>
     <button role="tab" aria-selected="false" data-tab="t4" type="button">Administración</button>
   </nav>
 
@@ -245,6 +246,10 @@ td.acts .act{margin-right:4px}
     <div class="legend"><span><span class="sw y"></span>✓ Sí</span><span><span class="sw m"></span>(✓) Si es necesario</span><span>Casilla vacía: no puede · «·»: sin responder</span></div>
     <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
     <div id="comments"></div>
+  </section>
+
+  <section class="tabbody" id="t5" role="tabpanel" hidden>
+    <div id="conf"></div>
   </section>
 
   <section class="tabbody" id="t4" role="tabpanel" hidden>
@@ -324,7 +329,8 @@ function supabaseApi(){
     inscribir: (reg, seleccion, comentario) => rpc('taller_rp4_inscribir', {p_nombre:reg.nombre, p_tipo:reg.tipo, p_vinculos:reg.vinculos, p_seleccion:seleccion, p_comentario:comentario}),
     reabrir: (persona, clave) => rpc('taller_rp4_reabrir', {p_persona:persona, p_clave:clave}),
     borrar: (persona, clave) => rpc('taller_rp4_borrar', {p_persona:persona, p_clave:clave}),
-    admin: clave => rpc('taller_rp4_admin', {p_clave:clave})
+    admin: clave => rpc('taller_rp4_admin', {p_clave:clave}),
+    asistencia: clave => rpc('taller_rp4_asis_admin', {p_clave:clave})
   };
 }
 let API = null;
@@ -816,10 +822,72 @@ function csv(){
   const a = el('a', {href:URL.createObjectURL(blob), download:'taller_RP4_respuestas.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
+/* ---------- Confirmaciones del encuentro (respuestas al correo) ---------- */
+const DIETAS = [['ninguna','Sin restricciones'],['vegetariana','Vegetariana'],['vegana','Vegana'],['sin_gluten','Sin gluten'],['sin_lactosa','Sin lactosa'],['alergia','Alergia alimentaria'],['otra','Otra']];
+const DLABEL = Object.fromEntries(DIETAS);
+let confRows = null, confStamp = null;
+async function renderConf(refresh){
+  const box = $('#conf'); box.replaceChildren();
+  const head = el('div', {}, el('h3', {}, 'Confirmaciones · Encuentro RP4, lunes 18 de enero de 2027 (Santiago, 09:00–16:00 aprox.)'),
+    el('p', {class:'muted'}, 'Respuestas que cada integrante envía desde el enlace personal de su correo: asistencia, restricciones alimentarias y comentarios. Plazo para confirmar: miércoles 30 de diciembre. Como incluye información alimentaria personal, solo se muestra con la clave de administrador.'));
+  box.append(head);
+  if (!adminKey){
+    const inp = el('input', {type:'password', id:'ckey', autocomplete:'current-password', 'aria-label':'Clave de administrador'});
+    const go = async () => { const k = inp.value; if (!k) return;
+      try { const r = await API.asistencia(k); if (r && r.ok){ adminKey = k; confRows = r.filas; confStamp = new Date(); banner(''); renderConf(); renderAdmin(); } else banner('Clave incorrecta.', 'error'); }
+      catch (e){ banner(errMsg(e), 'error'); } };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    box.append(el('div', {class:'row'}, el('label', {for:'ckey'}, 'Clave '), inp, el('button', {type:'button', class:'btn', onclick:go}, 'Ver confirmaciones')));
+    return;
+  }
+  if (!confRows || refresh){
+    box.append(el('p', {class:'muted'}, 'Cargando confirmaciones…'));
+    try { const r = await API.asistencia(adminKey); if (!r || !r.ok) throw new Error('clave'); confRows = r.filas; confStamp = new Date(); }
+    catch (e){ box.replaceChildren(head); return banner(errMsg(e), 'error'); }
+    box.replaceChildren(head);
+  }
+  const F = confRows, nm = k => (MBYKEY[k] || {display:k}).display;
+  const si = F.filter(f => f.asiste === 'si'), no = F.filter(f => f.asiste === 'no'), pend = F.filter(f => !f.asiste);
+  box.append(el('div', {class:'kpis'}, ...[[si.length,'confirman asistencia'],[no.length,'no asistirán'],[pend.length,'sin respuesta']].map(([v,t]) => el('div', {class:'kpi'}, el('b', {}, String(v)), el('span', {}, t)))));
+  // alimentación
+  const cnt = {}; si.forEach(f => (f.dieta || []).forEach(d => cnt[d] = (cnt[d] || 0) + 1));
+  const det = si.filter(f => f.dieta_detalle).map(f => `${nm(f.persona)}: ${f.dieta_detalle}`);
+  const al = el('div', {class:'card', style:'margin:10px 0'}, el('h4', {style:'margin-top:0'}, 'Alimentación de quienes confirman (para el catering)'),
+    el('p', {}, DIETAS.filter(([v]) => cnt[v]).map(([v,t]) => `${t}: ${cnt[v]}`).join(' · ') || 'Aún no hay datos.'));
+  if (det.length){ const ul = el('ul'); det.forEach(x => ul.append(el('li', {}, x))); al.append(el('h4', {}, 'Alergias y otros detalles'), ul); }
+  box.append(al);
+  // tabla
+  const orden = f => f.asiste === 'si' ? 0 : f.asiste === 'no' ? 1 : 2;
+  const fmt = s => { try { const d = new Date(s); return d.toLocaleDateString('es-CL', {day:'numeric', month:'short'}) + ' ' + d.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false}); } catch (e){ return s; } };
+  const t = el('table', {class:'adm'}, el('thead', {}, el('tr', {}, ...['Integrante','Asistirá','Alimentación','Comentario','Respondió'].map(x => el('th', {}, x)))));
+  const tb = el('tbody');
+  [...F].sort((a,b) => orden(a) - orden(b) || nm(a.persona).localeCompare(nm(b.persona), 'es')).forEach(f => tb.append(el('tr', {},
+    el('td', {}, nm(f.persona)),
+    el('td', {}, f.asiste === 'si' ? '✓ Sí' : f.asiste === 'no' ? 'No' : '— sin respuesta'),
+    el('td', {}, [(f.dieta || []).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle].filter(Boolean).join(' — ')),
+    el('td', {}, f.comentario || ''),
+    el('td', {}, f.actualizado ? fmt(f.actualizado) : ''))));
+  t.append(tb);
+  box.append(el('div', {class:'tablewrap'}, t));
+  box.append(el('div', {class:'row'},
+    el('button', {type:'button', class:'act', onclick:() => renderConf(true)}, 'Actualizar'),
+    el('button', {type:'button', class:'act', onclick:() => confCsv(F)}, 'Descargar planilla (.csv)'),
+    el('span', {class:'muted'}, confStamp ? 'Actualizado a las ' + confStamp.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false}) : '')));
+}
+function confCsv(F){
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['Integrante','Asistirá','Alimentación','Detalle','Comentario','Respondió'].map(q).join(';')];
+  F.forEach(f => lines.push([(MBYKEY[f.persona] || {display:f.persona}).display, f.asiste === 'si' ? 'Sí' : f.asiste === 'no' ? 'No' : 'Sin respuesta',
+    (f.dieta || []).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle, f.comentario, f.actualizado || ''].map(q).join(';')));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = el('a', {href:URL.createObjectURL(blob), download:'encuentro_RP4_confirmaciones.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
 /* ---------- Eventos ---------- */
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   document.querySelectorAll('.tabbody').forEach(s => s.hidden = s.id !== b.dataset.tab);
+  if (b.dataset.tab === 't5') renderConf();
 }));
 document.querySelectorAll('#quick button').forEach(b => b.addEventListener('click', () => quick(b.dataset.fill)));
 $('#comment').addEventListener('input', () => { dirty = true; });
@@ -831,6 +899,5 @@ setInterval(() => { if (quiet()) load(); }, 90000);
 renderAll();
 load();
 </script>
-<script src="/assets/aviso.js" defer></script>
 </body>
 </html>

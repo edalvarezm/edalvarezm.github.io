@@ -272,7 +272,7 @@ async function initPersona(){
   const m = MBYKEY[d.persona];
   S = {persona:d.persona, asiste: d.asiste || (PRE === 'si' || PRE === 'no' ? PRE : null), conEst: (d.estudiantes||[]).length ? true : (d.asiste ? false : null),
        estudiantes: (d.estudiantes||[]).map(x => ({nombre:x.nombre||'', dieta:x.dieta||''})), dieta: d.dieta || [], dieta_detalle: d.dieta_detalle || '',
-       comentario: d.comentario || '', sugeridos: d.sugeridos || [], previo: d.actualizado, nombre: m ? m.display : d.persona};
+       comentario: d.comentario || '', sugeridos: d.sugeridos || [], previo: d.actualizado, nombre: m ? m.display : (d.nombre || d.persona)};
   render();
 }
 function render(){
@@ -340,7 +340,7 @@ function initAdmin(){
 }
 function renderAdmin(out, filas){
   out.innerHTML = '';
-  const nm = p => (MBYKEY[p] || {display:p}).display;
+  const NOM = Object.fromEntries(filas.map(f => [f.persona, f.nombre])); const nm = p => MBYKEY[p] ? MBYKEY[p].display : (NOM[p] || p);
   const si = filas.filter(f => f.asiste === 'si'), no = filas.filter(f => f.asiste === 'no'), pend = filas.filter(f => !f.asiste);
   const nEst = si.reduce((s,f) => s + (f.estudiantes||[]).length, 0);
   out.appendChild(el('div', {class:'kpis'},
@@ -369,7 +369,7 @@ function renderAdmin(out, filas){
 function csv(filas){
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const rows = [['Tipo','Nombre','Asiste','Acompaña a','Alimentación','Detalle','Comentario','Actualizado']];
-  filas.forEach(f => { const n = (MBYKEY[f.persona] || {display:f.persona}).display;
+  filas.forEach(f => { const n = MBYKEY[f.persona] ? MBYKEY[f.persona].display : (f.nombre || f.persona);
     rows.push(['Integrante', n, f.asiste || 'sin respuesta', '', (f.dieta||[]).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle, f.comentario, f.actualizado || '']);
     (f.estudiantes||[]).forEach(e => rows.push(['Estudiante', e.nombre || '(sin nombre)', f.asiste, n, '', e.dieta, '', ''])); });
   const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});

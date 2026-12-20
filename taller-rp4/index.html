@@ -846,7 +846,7 @@ async function renderConf(refresh){
     catch (e){ box.replaceChildren(head); return banner(errMsg(e), 'error'); }
     box.replaceChildren(head);
   }
-  const F = confRows, nm = k => (MBYKEY[k] || {display:k}).display;
+  const F = confRows, NOM = Object.fromEntries(F.map(f => [f.persona, f.nombre ? f.nombre + (f.tipo ? ` (${TIPOS[f.tipo] || f.tipo})` : '') : f.persona])), nm = k => MBYKEY[k] ? MBYKEY[k].display : NOM[k];
   const si = F.filter(f => f.asiste === 'si'), no = F.filter(f => f.asiste === 'no'), pend = F.filter(f => !f.asiste);
   box.append(el('div', {class:'kpis'}, ...[[si.length,'confirman asistencia'],[no.length,'no asistirán'],[pend.length,'sin respuesta']].map(([v,t]) => el('div', {class:'kpi'}, el('b', {}, String(v)), el('span', {}, t)))));
   // alimentación
@@ -877,7 +877,7 @@ async function renderConf(refresh){
 function confCsv(F){
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const lines = [['Integrante','Asistirá','Alimentación','Detalle','Comentario','Respondió'].map(q).join(';')];
-  F.forEach(f => lines.push([(MBYKEY[f.persona] || {display:f.persona}).display, f.asiste === 'si' ? 'Sí' : f.asiste === 'no' ? 'No' : 'Sin respuesta',
+  F.forEach(f => lines.push([MBYKEY[f.persona] ? MBYKEY[f.persona].display : (f.nombre || f.persona), f.asiste === 'si' ? 'Sí' : f.asiste === 'no' ? 'No' : 'Sin respuesta',
     (f.dieta || []).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle, f.comentario, f.actualizado || ''].map(q).join(';')));
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
   const a = el('a', {href:URL.createObjectURL(blob), download:'encuentro_RP4_confirmaciones.csv'}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);

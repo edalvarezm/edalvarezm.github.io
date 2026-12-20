@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Encuentro RP4 · Confirmación de asistencia</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#d7e8c8; --surface:#fbfdf8; --soft:#eef5e7; --ink:#141414; --ink2:#47523f; --grid:#e0e8d6; --axis:#b3c1a6;
+  --ring:rgba(20,20,20,.13); --opp:#ef8a17; --opp-ink:#9a5000;
+  --s1:#38b6c0; --s2:#b8352b; --s3:#8a9a1b; --s4:#f07b6e; --s5:#6a4fc4; --s6:#b33a9a; --s7:#1d7a4e;
+  --seq0:#e4f4f5; --seq1:#0b5d63; --yes:#0b5d63; --maybe:#9fd3d6; --maybe-ink:#0b4a4f; --bad:#b8352b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 28px 6px}
+.brandrow{display:flex;align-items:center;gap:18px}
+.ieblogo{height:74px;width:auto;display:block}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+h1{font-family:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;font-weight:900;font-size:30px;letter-spacing:.02em;text-transform:uppercase;margin:2px 0 2px;line-height:1.1}
+.sub2{font-size:16px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0;max-width:1150px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:9px 14px;min-width:150px}
+.kpi b{display:block;font-size:22px;font-weight:800}
+.kpi b.small{font-size:16px;line-height:1.25;padding:3px 0}
+.kpi span{color:var(--ink2);font-size:12px}
+.statusbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin:6px 0 0}
+.banner{border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:13px;border:1px solid var(--ring);background:var(--surface)}
+.banner.error{border-color:var(--bad);color:#7a1f18;background:#fbeceb}
+.banner.ok{border-color:var(--yes);color:var(--yes);background:var(--seq0)}
+main{padding:10px 28px 30px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{border:0;background:none;color:var(--ink2);padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;border-radius:10px 10px 0 0}
+nav button[aria-selected="true"]{color:var(--ink);background:var(--surface)}
+nav button:hover{color:var(--ink)}
+.tabbody{background:var(--surface);border-radius:0 14px 14px 14px;padding:16px;border:1px solid var(--ring)}
+.tabbody[hidden]{display:none}
+h3{margin:0 0 8px;font-size:16px}
+h4{font-size:13px;margin:14px 0 6px;color:var(--ink2);font-weight:700}
+.step{margin:0 0 18px}
+.grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 6px}
+.gtitle{font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:12px;min-width:190px}
+.chip{font:inherit;font-size:12.5px;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px 3px 7px;cursor:pointer;background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.chip.dashed{border-style:dashed}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--ink);color:#fff;border-style:solid}
+.chip small{font-size:11px;opacity:.8}
+.act{font:inherit;font-size:12.5px;border:1px solid var(--ink2);background:var(--surface);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.act:hover{background:var(--soft)}
+.act:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--ink);color:#fff}
+.btn:hover{background:#333}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.light{background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
+.muted{color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px;font-size:12px;color:var(--ink2);align-items:center}
+.legend .sw{display:inline-block;width:26px;height:16px;border-radius:5px;vertical-align:middle;margin-right:5px}
+.sw.y{background:var(--yes)} .sw.m{background:var(--maybe);border:1.5px dashed var(--yes)} .sw.n{background:var(--surface);border:1.5px solid var(--axis)}
+.periods{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pcard{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:10px 12px;flex:1 1 340px;max-width:520px}
+.pcard h4{margin:0 0 6px;color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:3px 6px;text-align:left;vertical-align:middle}
+th{color:var(--ink2);font-weight:700;font-size:12px;white-space:nowrap}
+.daygrid td{border-top:1px solid var(--grid)}
+.daygrid td.day{white-space:nowrap;font-weight:600;width:1%}
+.daygrid th:not(:first-child),.daygrid td:not(.day){width:40%}
+.daygrid tr.we td.day{color:var(--ink2);font-weight:500}
+.tag{font-size:10.5px;color:var(--ink2);border:1px solid var(--axis);border-radius:999px;padding:0 6px;margin-left:5px;font-weight:500}
+.cell{font:inherit;font-size:12.5px;width:100%;min-height:34px;border-radius:8px;border:1.5px solid var(--axis);background:var(--surface);color:var(--ink2);cursor:pointer;padding:4px 6px}
+.cell:hover:not(:disabled){border-color:var(--ink)}
+.cell[data-v="2"]{background:var(--yes);border-color:var(--yes);color:#fff;font-weight:700}
+.cell[data-v="1"]{background:var(--maybe);border:1.5px dashed var(--yes);color:var(--maybe-ink);font-weight:700}
+.cell:disabled{cursor:default}
+.daygrid.off .cell{opacity:.5}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+textarea{font:inherit;width:100%;max-width:1040px;min-height:60px;border:1px solid var(--axis);border-radius:8px;padding:6px 8px;background:var(--surface);color:var(--ink)}
+textarea:disabled{background:var(--soft)}
+.note{background:var(--soft);border:1px solid var(--ring);border-radius:10px;padding:10px 12px;margin:8px 0;max-width:1040px}
+.note.lock{border-left:4px solid var(--ink)}
+.note.open{border-left:4px solid var(--opp)}
+.confirm{background:#fff7ec;border:1px solid var(--opp);border-radius:10px;padding:10px 12px;margin:8px 0;max-width:1040px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--ink2);font-size:13px}
+select,input[type=password]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:4px 8px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:12px}
+ol.rank{list-style:none;margin:0;padding:0}
+ol.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;padding:8px 6px;border-top:1px solid var(--grid);cursor:pointer;border-radius:8px}
+ol.rank li:first-child{border-top:0}
+ol.rank li:hover,ol.rank li.sel{background:var(--soft)}
+.pos{font-weight:800;font-size:18px;color:var(--ink2);text-align:center}
+.cnt{font-weight:800;white-space:nowrap;text-align:right}
+.cnt small{display:block;font-weight:500;color:var(--ink2);font-size:11.5px}
+.bar{display:flex;gap:2px;height:12px;background:var(--grid);border-radius:4px;overflow:hidden;margin:4px 0}
+.bar span{display:block;height:100%}
+.bar .by{background:var(--yes)} .bar .bm{background:var(--maybe)}
+.names{font-size:12px;color:var(--ink2)}
+.names b{color:var(--ink);font-weight:600}
+.heat td.hc{width:44%;text-align:center;font-weight:700;border:2px solid var(--surface);border-radius:8px;cursor:pointer;height:32px;font-size:12.5px}
+.heat td.hc.sel{outline:2.5px solid var(--ink);outline-offset:-2px}
+.heat td.hc.x{background:repeating-linear-gradient(135deg,var(--surface) 0 5px,var(--grid) 5px 7px)!important;color:var(--ink2)!important;font-weight:500}
+.heat td.day{white-space:nowrap;font-size:12.5px;width:1%}
+.heat tr.we td.day{color:var(--ink2)}
+.detail{margin-top:10px}
+.detail ul{margin:4px 0 0;padding-left:18px}
+.tablewrap{overflow:auto;border:1px solid var(--ring);border-radius:10px;background:var(--surface);max-height:640px}
+.matrix{border-collapse:separate;border-spacing:0;width:auto;font-size:12px}
+.matrix th,.matrix td{border-bottom:1px solid var(--grid);padding:3px 4px;text-align:center}
+.matrix thead th{position:sticky;top:0;background:var(--surface);z-index:2}
+.matrix thead tr:nth-child(2) th{top:24px}
+.matrix .nm{position:sticky;left:0;background:var(--surface);text-align:left;white-space:nowrap;z-index:1;padding-right:10px}
+.matrix thead .nm{z-index:3}
+.matrix th.d{border-left:2px solid var(--grid);font-weight:600}
+.matrix th.d.we{color:#8b9583}
+.matrix td.c{width:24px;min-width:24px;height:24px;font-weight:700}
+.matrix td.c.first{border-left:2px solid var(--grid)}
+.matrix td.c.y{background:var(--yes);color:#fff}
+.matrix td.c.m{background:var(--maybe);color:var(--maybe-ink)}
+.matrix td.c.p{color:var(--axis)}
+.matrix tr.gr td{background:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:11px;text-align:left}
+.matrix tr.tot td{font-weight:800;border-top:2px solid var(--axis)}
+.matrix td.st{text-align:left;white-space:nowrap;color:var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.dot.hollow{background:transparent!important;border:2px solid}
+.how{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:10px 12px;margin-top:14px;color:var(--ink2);font-size:13px;max-width:1040px}
+.how p{margin:0 0 6px}
+.adm td,.adm th{border-top:1px solid var(--grid);padding:5px 8px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;border:1px solid var(--axis)}
+.pill.lock{border-color:var(--ink)} .pill.open{border-color:var(--opp);color:var(--opp-ink)} .pill.pend{color:var(--ink2)}
+footer{padding:0 28px 24px;font-size:12px;color:var(--ink2)}
+.sr{position:absolute;left:-9999px}
+.chip.dotted{border-style:dotted;border-width:2px}
+.chip.pending{outline:3px solid var(--opp);outline-offset:1px}
+.chip.add{border:1.5px solid var(--ink2);color:var(--ink2);font-weight:700;padding:3px 10px}
+.chip.add:hover:not(:disabled){color:var(--ink);border-color:var(--ink)}
+.chip:disabled{opacity:.5;cursor:default}
+.gtitle.small{min-width:170px;font-size:11px}
+.idbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--seq0);border:1px solid var(--yes);border-radius:10px;padding:8px 12px;margin:8px 0 0;max-width:1040px}
+.regform{background:var(--soft);border:1px solid var(--ring);border-radius:10px;padding:12px;margin:8px 0 0;max-width:1040px}
+.flabel{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;width:100%;max-width:420px}
+.radio{display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;margin-right:12px}
+.ferr{color:#7a1f18;margin:8px 0 0;font-weight:600}
+.dot.dotted{border-style:dotted}
+.act.danger{border-color:var(--bad);color:#7a1f18}
+td.acts{white-space:nowrap}
+td.acts .act{margin-right:4px}
+@media (max-width:600px){
+  header{padding:14px 12px 6px} main{padding:8px 8px 24px} footer{padding:0 12px 20px}
+  .ieblogo{height:52px} h1{font-size:21px} .sub2{font-size:14px}
+  .tabbody{padding:10px;border-radius:0 10px 10px 10px} .pcard{padding:8px;flex-basis:100%}
+  .daygrid td{padding:3px 3px} .daygrid td.day{white-space:nowrap;font-size:12.5px} .tag{display:block;width:max-content;margin:1px 0 0}
+  .cell{font-size:11.5px;padding:4px 2px} .gtitle,.gtitle.small{min-width:100%} .kpis{display:grid;grid-template-columns:1fr 1fr} .kpi{min-width:0;padding:8px 10px} .kpi:nth-child(3){grid-column:1 / -1} nav button{padding:8px 9px}
+}
+
+/* ---------- confirmación ---------- */
+.wrap{max-width:760px}
+.q{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.q h3{margin:0 0 4px}
+.q p.help{margin:0 0 10px;color:var(--ink2);font-size:13px}
+.big{display:flex;gap:10px;flex-wrap:wrap}
+.big button{flex:1 1 200px;font:inherit;font-size:16px;font-weight:800;padding:14px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.big button[aria-pressed="true"].si{background:var(--yes);border-color:var(--yes);color:#fff}
+.big button[aria-pressed="true"].no{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.big.small button{flex:0 1 150px;font-size:14px;padding:9px 12px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts .chip{font-size:13.5px;padding:6px 12px}
+.st{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin:0 0 6px}
+.st input,.q input[type=text]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:7px 9px;width:100%}
+.st .rm{font:inherit;border:0;background:none;color:var(--ink2);cursor:pointer;font-size:18px;padding:0 6px}
+.sug{margin:6px 0 10px;font-size:13px;color:var(--ink2)}
+.sug .chip{font-size:12.5px;margin:2px 4px 2px 0}
+@media (max-width:560px){ .st{grid-template-columns:1fr auto;border:1px solid var(--grid);border-radius:10px;padding:6px} .st input.n{grid-column:1;grid-row:1} .st input.d{grid-column:1;grid-row:2} .st .rm{grid-column:2;grid-row:1 / span 2} .st.hdr{display:none} header,main{padding-left:14px;padding-right:14px} h1{font-size:23px} }
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fact{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:7px 12px;font-size:13px}
+.fact b{display:block;font-size:15px}
+.done{border-left:4px solid var(--yes)}
+table.adm td,table.adm th{border-top:1px solid var(--grid);padding:6px;vertical-align:top;font-size:13px}
+input[type=password]{padding:7px 9px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandrow">
+    <img class="ieblogo" src="https://ieb-chile.cl/wp-content/uploads/2021/12/ieb.png" alt="Instituto de Ecología y Biodiversidad (IEB)" onerror="this.remove();document.getElementById('kicker').hidden=false">
+    <div>
+      <div class="kicker" id="kicker" hidden>Instituto de Ecología y Biodiversidad</div>
+      <h1>Encuentro RP4 · Taller de trabajo estratégico</h1>
+      <p class="sub2">RP4 Conservación y Bienestar Humano · Confirmación de asistencia</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="muted">Fecha</span><b id="fFecha"></b></div>
+    <div class="fact"><span class="muted">Horario</span><b id="fHora"></b></div>
+    <div class="fact"><span class="muted">Lugar</span><b id="fLugar"></b></div>
+    <div class="fact"><span class="muted">Confirmar hasta</span><b id="fPlazo"></b></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="banner" role="status" aria-live="polite"></div>
+  <div id="app"><p class="muted">Cargando…</p></div>
+</main>
+<script src="vendor/supabase.js"></script>
+<script>
+'use strict';
+const CFG = {
+  url: 'https://cctbsbfmyfajnizbgkts.supabase.co',          // proyecto Supabase "redactor-usach" (tablas propias taller_rp4_*)
+  key: 'sb_publishable_-zyZYK4ddLvQ-jXtdOZ4Ew_4JhTkoyc'      // clave pública por diseño; la seguridad la dan las reglas de la base
+};
+const EVENTO = {fecha:'Lunes 18 de enero de 2027', hora:'09:00 a 16:00', lugar:'Santiago (por confirmar)', plazo:'Viernes 8 de enero'};
+const MEMBERS = [
+  {key:'pauchard',      short:'Pauchard',        display:'Dr. Aníbal Pauchard',            cat:'Investigadores', color:'var(--s1)'},
+  {key:'barbosa',       short:'Barbosa',         display:'Dra. Olga Barbosa',              cat:'Investigadores', color:'var(--s5)'},
+  {key:'martinezharms', short:'Martínez-Harms',  display:'Dra. María José Martínez-Harms', cat:'Investigadores', color:'var(--s5)'},
+  {key:'smith',         short:'Smith-Ramírez',   display:'Dra. Cecilia Smith-Ramírez',     cat:'Investigadores', color:'var(--s2)'},
+  {key:'squeo',         short:'Squeo',           display:'Dr. Francisco A. Squeo',         cat:'Investigadores', color:'var(--s3)'},
+  {key:'ortiz',         short:'Ortiz',           display:'Dra. Mónica Ortiz',              cat:'Investigadores', color:'var(--s5)'},
+  {key:'napolitano',    short:'Napolitano',      display:'Dra. Constanza Napolitano',      cat:'Investigadores', color:'var(--s4)'},
+  {key:'alvarez',       short:'Álvarez-Miranda', display:'Dr. Eduardo Álvarez-Miranda',    cat:'Investigadores', color:'var(--s6)'},
+  {key:'loayza',        short:'Loayza',          display:'Dra. Andrea Loayza',             cat:'Investigadores', color:'var(--s3)'},
+  {key:'pizarro',       short:'Pizarro',         display:'Dr. Cristóbal Pizarro',          cat:'Investigadores', color:'var(--s5)'},
+  {key:'godoy',         short:'Godoy',           display:'Karina Godoy',                   cat:'Postdoc + Colaboradores', color:'var(--s3)'},
+  {key:'larrain',       short:'Larraín',         display:'Dra. Bárbara Larraín',           cat:'Postdoc + Colaboradores', color:'var(--s1)'},
+  {key:'castillo',      short:'Castillo',        display:'Dra. Jessica Castillo',          cat:'Postdoc + Colaboradores', color:'var(--s2)'},
+  {key:'lavin',         short:'Lavín',           display:'Urania Lavín',                   cat:'Postdoc + Colaboradores', color:'var(--s2)'},
+  {key:'barcelo',       short:'Barceló',         display:'Dr. Matías Barceló',             cat:'Postdoc + Colaboradores', color:'var(--s4)'}
+];
+const MBYKEY = Object.fromEntries(MEMBERS.map(m => [m.key, m]));
+const DIETAS = [['ninguna','Sin restricciones'],['vegetariana','Vegetariana'],['vegana','Vegana'],['sin_gluten','Sin gluten'],['sin_lactosa','Sin lactosa'],['alergia','Alergia alimentaria'],['otra','Otra']];
+const DLABEL = Object.fromEntries(DIETAS);
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); }
+  kids.flat().forEach(k => e.append(k && k.nodeType ? k : document.createTextNode(k ?? ''))); return e; }
+function banner(msg, kind){ const b = $('#banner'); b.innerHTML = ''; if (msg) b.appendChild(el('div', {class:'banner ' + (kind||'')}, msg)); }
+function fmtFecha(s){ try { const d = new Date(s); return d.toLocaleDateString('es-CL', {day:'numeric', month:'long'}) + ', a las ' + d.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit', hour12:false}); } catch (e) { return s; } }
+$('#fFecha').textContent = EVENTO.fecha; $('#fHora').textContent = EVENTO.hora; $('#fLugar').textContent = EVENTO.lugar; $('#fPlazo').textContent = EVENTO.plazo;
+
+function supabaseApi(){
+  if (!window.supabase || !window.supabase.createClient) throw new Error('No se pudo cargar la biblioteca de Supabase.');
+  const sb = window.supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}});
+  const rpc = async (fn, args) => { const {data, error} = await sb.rpc(fn, args); if (error) throw error; return data; };
+  return {
+    ver: t => rpc('taller_rp4_asis_ver', {p_token:t}),
+    guardar: (t, r) => rpc('taller_rp4_asis_guardar', {p_token:t, p_asiste:r.asiste, p_estudiantes:r.estudiantes, p_dieta:r.dieta, p_dieta_detalle:r.dieta_detalle, p_comentario:r.comentario}),
+    admin: c => rpc('taller_rp4_asis_admin', {p_clave:c})
+  };
+}
+let API = null;
+try { API = window.__RP4_API__ || supabaseApi(); } catch (e) { API = null; }
+
+const qs = new URLSearchParams(location.search);
+const TOKEN = qs.get('t'); const PRE = qs.get('r');
+if (TOKEN && history.replaceState) history.replaceState(null, '', location.pathname + (PRE ? '?t=' + encodeURIComponent(TOKEN) : '?t=' + encodeURIComponent(TOKEN)));
+
+/* ---------------- formulario personal ---------------- */
+let S = null;   // estado del formulario
+async function initPersona(){
+  const app = $('#app');
+  if (!API) { app.innerHTML = ''; return banner('No se pudo conectar con la base de datos. Revise su conexión e inténtelo de nuevo.', 'error'); }
+  let d;
+  try { d = await API.ver(TOKEN); }
+  catch (e) { app.innerHTML = ''; return banner('No se pudo conectar con la base de datos (' + (e.message || e) + '). Inténtelo de nuevo en unos minutos.', 'error'); }
+  if (!d || !d.ok) { app.innerHTML = ''; return banner('Este enlace no es válido. Use el enlace personal que recibió por correo o escriba a Eduardo Álvarez-Miranda.', 'error'); }
+  const m = MBYKEY[d.persona];
+  S = {persona:d.persona, asiste: d.asiste || (PRE === 'si' || PRE === 'no' ? PRE : null), conEst: (d.estudiantes||[]).length ? true : (d.asiste ? false : null),
+       estudiantes: (d.estudiantes||[]).map(x => ({nombre:x.nombre||'', dieta:x.dieta||''})), dieta: d.dieta || [], dieta_detalle: d.dieta_detalle || '',
+       comentario: d.comentario || '', sugeridos: d.sugeridos || [], previo: d.actualizado, nombre: m ? m.display : d.persona};
+  render();
+}
+function render(){
+  const app = $('#app'); app.innerHTML = '';
+  app.appendChild(el('p', {class:'sub2'}, `Hola, ${S.nombre}`));
+  if (S.previo) app.appendChild(el('div', {class:'note done'}, `Su respuesta quedó registrada el ${fmtFecha(S.previo)}. Puede cambiarla aquí y volver a enviarla cuando quiera, hasta el ${EVENTO.plazo.toLowerCase()}.`));
+  // 1. asistencia
+  const q1 = el('section', {class:'q'}, el('h3', {}, '1. ¿Asistirá al encuentro?'));
+  const b1 = el('div', {class:'big', role:'group', 'aria-label':'Asistencia'});
+  [['si','Sí, asistiré'],['no','No podré asistir']].forEach(([v,t]) => b1.appendChild(el('button', {type:'button', class:v, 'aria-pressed':String(S.asiste === v), onclick:() => { S.asiste = v; render(); }}, t)));
+  q1.appendChild(b1); app.appendChild(q1);
+  if (S.asiste === 'si') {
+    // 2. estudiantes
+    const q2 = el('section', {class:'q'}, el('h3', {}, '2. ¿Irá con estudiantes?'), el('p', {class:'help'}, 'Indique a cada estudiante que lo acompañará. Si aún no sabe el nombre, déjelo en blanco y agregue la fila igual.'));
+    const b2 = el('div', {class:'big small', role:'group', 'aria-label':'Estudiantes'});
+    [[false,'No'],[true,'Sí']].forEach(([v,t]) => b2.appendChild(el('button', {type:'button', class:v ? 'si' : 'no', 'aria-pressed':String(S.conEst === v), onclick:() => { S.conEst = v; if (v && !S.estudiantes.length) S.estudiantes.push({nombre:'', dieta:''}); render(); }}, t)));
+    q2.appendChild(b2);
+    if (S.conEst) {
+      const pend = S.sugeridos.filter(n => !S.estudiantes.some(e => e.nombre.trim().toLowerCase() === n.toLowerCase()));
+      if (pend.length) { const sg = el('div', {class:'sug'}, 'Inscritos en la encuesta como sus estudiantes (clic para agregar): ');
+        pend.forEach(n => sg.appendChild(el('button', {type:'button', class:'chip', onclick:() => { const blank = S.estudiantes.find(e => !e.nombre.trim()); if (blank) blank.nombre = n; else S.estudiantes.push({nombre:n, dieta:''}); render(); }}, '+ ' + n)));
+        q2.appendChild(sg); }
+      const list = el('div', {style:'margin-top:10px'});
+      list.appendChild(el('div', {class:'st hdr muted', style:'font-size:12px'}, el('span', {}, 'Nombre del estudiante'), el('span', {}, 'Restricción alimentaria (opcional)'), el('span', {})));
+      S.estudiantes.forEach((e, i) => list.appendChild(el('div', {class:'st'},
+        el('input', {type:'text', class:'n', value:e.nombre, maxlength:120, placeholder:'Nombre y apellido', 'aria-label':`Nombre del estudiante ${i+1}`, oninput:ev => { e.nombre = ev.target.value; }}),
+        el('input', {type:'text', class:'d', value:e.dieta, maxlength:120, placeholder:'p. ej., vegetariano', 'aria-label':`Restricción alimentaria del estudiante ${i+1}`, oninput:ev => { e.dieta = ev.target.value; }}),
+        el('button', {type:'button', class:'rm', title:'Quitar', 'aria-label':`Quitar estudiante ${i+1}`, onclick:() => { S.estudiantes.splice(i, 1); if (!S.estudiantes.length) S.conEst = false; render(); }}, '×'))));
+      q2.appendChild(list);
+      q2.appendChild(el('div', {class:'row'}, el('button', {type:'button', class:'act', disabled:S.estudiantes.length >= 12, onclick:() => { S.estudiantes.push({nombre:'', dieta:''}); render(); }}, '+ Agregar otro estudiante'),
+        el('span', {class:'muted'}, `${S.estudiantes.length} ${S.estudiantes.length === 1 ? 'estudiante' : 'estudiantes'}`)));
+    }
+    app.appendChild(q2);
+    // 3. alimentación
+    const q3 = el('section', {class:'q'}, el('h3', {}, '3. Su alimentación'), el('p', {class:'help'}, 'Habrá café y almuerzo. Marque todo lo que corresponda.'));
+    const op = el('div', {class:'opts', role:'group', 'aria-label':'Alimentación'});
+    DIETAS.forEach(([v,t]) => op.appendChild(el('button', {type:'button', class:'chip', 'aria-pressed':String(S.dieta.includes(v)), onclick:() => {
+      if (S.dieta.includes(v)) S.dieta = S.dieta.filter(x => x !== v);
+      else S.dieta = v === 'ninguna' ? ['ninguna'] : [...S.dieta.filter(x => x !== 'ninguna'), v];
+      render(); }}, t)));
+    q3.appendChild(op);
+    if (S.dieta.includes('alergia') || S.dieta.includes('otra')) q3.appendChild(el('div', {style:'margin-top:10px'},
+      el('label', {style:'display:block;max-width:520px'}, el('span', {class:'muted', style:'font-size:12.5px;display:block;margin-bottom:3px'}, S.dieta.includes('alergia') ? '¿A qué es alérgico(a)? / detalle' : 'Detalle'),
+        el('input', {type:'text', id:'dd', value:S.dieta_detalle, maxlength:300, placeholder:'p. ej., alergia a frutos secos', oninput:ev => { S.dieta_detalle = ev.target.value; }}))));
+    app.appendChild(q3);
+  }
+  if (S.asiste) {
+    const q4 = el('section', {class:'q'}, el('h3', {}, (S.asiste === 'si' ? '4. ' : '2. ') + 'Comentario (opcional)'),
+      el('textarea', {maxlength:500, placeholder:S.asiste === 'si' ? 'p. ej., llegaré a las 10:00' : 'Si quiere, deje un mensaje para los organizadores', oninput:ev => { S.comentario = ev.target.value; }}));
+    q4.querySelector('textarea').value = S.comentario;
+    app.appendChild(q4);
+    app.appendChild(el('div', {class:'row'}, el('button', {type:'button', class:'btn', id:'send', onclick:enviar}, 'Enviar respuesta')));
+  } else {
+    app.appendChild(el('p', {class:'muted'}, 'Elija «Sí, asistiré» o «No podré asistir».'));
+  }
+}
+async function enviar(){
+  const b = $('#send');
+  if (S.asiste === 'si' && !S.dieta.length) { banner('Indique su alimentación (si no tiene restricciones, marque «Sin restricciones»).', 'error'); return document.querySelector('.opts').scrollIntoView({behavior:'smooth', block:'center'}); }
+  const est = S.conEst ? S.estudiantes.map(e => ({nombre:e.nombre.trim(), dieta:e.dieta.trim()})) : [];
+  b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await API.guardar(TOKEN, {asiste:S.asiste, estudiantes:est, dieta:S.asiste === 'si' ? S.dieta : [], dieta_detalle:S.asiste === 'si' ? S.dieta_detalle.trim() : '', comentario:S.comentario.trim()});
+    if (!r || !r.ok) throw new Error(r && r.error === 'enlace' ? 'el enlace no es válido' : 'datos no válidos');
+    S.previo = new Date().toISOString(); S.estudiantes = est; if (!est.length) S.conEst = S.asiste === 'si' ? false : null;
+    render();
+    const n = est.length;
+    banner(S.asiste === 'si' ? `¡Gracias! Quedó registrado que asistirá${n ? ` con ${n} ${n === 1 ? 'estudiante' : 'estudiantes'}` : ''}. Puede volver a este enlace para cambiar su respuesta.` : 'Gracias por avisar. Quedó registrado que no podrá asistir.', 'ok');
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch (e) { banner('No se pudo guardar (' + (e.message || e) + '). Inténtelo de nuevo.', 'error'); b.disabled = false; b.textContent = 'Enviar respuesta'; }
+}
+
+/* ---------------- panel del organizador ---------------- */
+function initAdmin(){
+  const app = $('#app'); app.innerHTML = '';
+  const box = el('section', {class:'q'}, el('h3', {}, 'Panel del organizador'), el('p', {class:'help'}, 'Escriba la clave de administrador de la encuesta del taller.'));
+  const pw = el('input', {type:'password', 'aria-label':'Clave de administrador', autocomplete:'current-password'});
+  const go = el('button', {type:'button', class:'btn'}, 'Ver respuestas');
+  const out = el('div');
+  go.onclick = async () => { go.disabled = true; banner('');
+    try { const r = await API.admin(pw.value); if (!r || !r.ok) throw new Error('clave incorrecta'); renderAdmin(out, r.filas); }
+    catch (e) { banner('No se pudo abrir el panel: ' + (e.message || e), 'error'); }
+    go.disabled = false; };
+  pw.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+  box.appendChild(el('div', {class:'row'}, pw, go)); app.appendChild(box); app.appendChild(out);
+}
+function renderAdmin(out, filas){
+  out.innerHTML = '';
+  const nm = p => (MBYKEY[p] || {display:p}).display;
+  const si = filas.filter(f => f.asiste === 'si'), no = filas.filter(f => f.asiste === 'no'), pend = filas.filter(f => !f.asiste);
+  const nEst = si.reduce((s,f) => s + (f.estudiantes||[]).length, 0);
+  out.appendChild(el('div', {class:'kpis'},
+    ...[[si.length,'confirman'],[nEst,'estudiantes'],[si.length + nEst,'asistentes en total'],[no.length,'no asistirán'],[pend.length,'sin respuesta']].map(([v,t]) => el('div', {class:'kpi'}, el('b', {}, String(v)), el('span', {}, t)))));
+  // alimentación
+  const cnt = {}; si.forEach(f => (f.dieta||[]).forEach(d => cnt[d] = (cnt[d]||0) + 1));
+  const det = [];
+  si.forEach(f => { if (f.dieta_detalle) det.push(`${nm(f.persona)}: ${f.dieta_detalle}`); (f.estudiantes||[]).forEach(e => { if (e.dieta) det.push(`${e.nombre || 'Estudiante sin nombre'} (estudiante de ${nm(f.persona)}): ${e.dieta}`); }); });
+  const sinDato = si.filter(f => !(f.dieta||[]).length).length;
+  const al = el('section', {class:'q'}, el('h3', {}, 'Alimentación (para el catering)'),
+    el('p', {}, DIETAS.filter(([v]) => cnt[v]).map(([v,t]) => `${t}: ${cnt[v]}`).join(' · ') || 'Aún no hay datos.'),
+    el('p', {class:'help'}, `Integrantes confirmados. Estudiantes sin restricción indicada: ${si.reduce((s,f) => s + (f.estudiantes||[]).filter(e => !e.dieta).length, 0)}.` + (sinDato ? ` Sin dato: ${sinDato}.` : '')));
+  if (det.length) { const ul = el('ul'); det.forEach(x => ul.appendChild(el('li', {}, x))); al.appendChild(el('h4', {}, 'Detalles y restricciones de estudiantes')); al.appendChild(ul); }
+  out.appendChild(al);
+  // tabla
+  const t = el('table', {class:'adm'}); t.appendChild(el('tr', {}, ...['Integrante','Asiste','Estudiantes','Alimentación','Comentario','Actualizado'].map(h => el('th', {}, h))));
+  const orden = f => f.asiste === 'si' ? 0 : f.asiste === 'no' ? 1 : 2;
+  [...filas].sort((a,b) => orden(a) - orden(b) || nm(a.persona).localeCompare(nm(b.persona), 'es')).forEach(f => t.appendChild(el('tr', {},
+    el('td', {}, nm(f.persona)), el('td', {}, f.asiste === 'si' ? 'Sí' : f.asiste === 'no' ? 'No' : '—'),
+    el('td', {}, (f.estudiantes||[]).map(e => (e.nombre || 'sin nombre') + (e.dieta ? ` (${e.dieta})` : '')).join('; ')),
+    el('td', {}, [(f.dieta||[]).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle].filter(Boolean).join(' — ')),
+    el('td', {}, f.comentario || ''), el('td', {}, f.actualizado ? fmtFecha(f.actualizado) : ''))));
+  out.appendChild(el('section', {class:'q'}, el('h3', {}, 'Respuestas por integrante'), el('div', {style:'overflow-x:auto'}, t),
+    el('div', {class:'row'}, el('button', {type:'button', class:'act', onclick:() => csv(filas)}, 'Descargar planilla (.csv)'))));
+}
+function csv(filas){
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['Tipo','Nombre','Asiste','Acompaña a','Alimentación','Detalle','Comentario','Actualizado']];
+  filas.forEach(f => { const n = (MBYKEY[f.persona] || {display:f.persona}).display;
+    rows.push(['Integrante', n, f.asiste || 'sin respuesta', '', (f.dieta||[]).map(d => DLABEL[d] || d).join(', '), f.dieta_detalle, f.comentario, f.actualizado || '']);
+    (f.estudiantes||[]).forEach(e => rows.push(['Estudiante', e.nombre || '(sin nombre)', f.asiste, n, '', e.dieta, '', ''])); });
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = el('a', {href:URL.createObjectURL(blob), download:'confirmaciones_encuentro_RP4.csv'}); document.body.appendChild(a); a.click(); a.remove();
+}
+
+if (TOKEN) initPersona();
+else if (qs.has('admin')) initAdmin();
+else { $('#app').innerHTML = ''; $('#app').appendChild(el('section', {class:'q'}, el('h3', {}, 'Use su enlace personal'),
+  el('p', {}, 'Para confirmar su asistencia, abra el enlace que recibió por correo: lo identifica directamente, sin necesidad de escribir su nombre.'),
+  el('p', {class:'muted'}, el('a', {href:'?admin'}, 'Panel del organizador')))); }
+</script>
+</body>
+</html>

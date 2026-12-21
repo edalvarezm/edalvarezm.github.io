@@ -1,6 +1,142 @@
 {
   "snapshots": [
     {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "topic": "conservacion",
+          "source": "Ministerio del Medio Ambiente (MMA)",
+          "date": "dic 2026",
+          "lang": "ES",
+          "url": "https://mma.gob.cl/ministerio-del-medio-ambiente-inicia-proceso-de-homologacion-de-cuatro-areas-protegidas-y-abre-periodo-de-informacion-publica/",
+          "title": "Ministerio del Medio Ambiente inicia proceso de homologación de cuatro áreas protegidas y abre período de información pública",
+          "summary": "El MMA abre información pública para homologar la Reserva Marina La Puntilla y tres Santuarios de la Naturaleza."
+        },
+        {
+          "topic": "distritos",
+          "source": "The Conversation",
+          "date": "late 2026",
+          "lang": "EN",
+          "url": "https://theconversation.com/premier-danielle-smiths-government-brings-american-style-gerrymandering-to-canada-297123",
+          "title": "Premier Danielle Smith’s government brings American-style gerrymandering to Canada",
+          "summary": "Analysis arguing that Alberta's government is importing U.S.-style gerrymandering into Canadian electoral boundary-drawing."
+        },
+        {
+          "topic": "redes",
+          "source": "MIT Technology Review",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+          "title": "Building the next cognitive network",
+          "summary": "Networks must be redesigned so AI agents can share goals and reasoning, not just move data, argues new analysis."
+        },
+        {
+          "topic": "salud",
+          "source": "OPS/OMS",
+          "date": "dic 2026",
+          "lang": "ES",
+          "url": "https://www.paho.org/es/noticias/4-12-2026-ops-minsa-realizan-taller-para-evaluar-avances-desafios-acelerar-consolidacion",
+          "title": "La OPS y Minsa realizan taller para evaluar los avances, desafíos y acelerar la consolidación de las Redes Integradas de Salud",
+          "summary": "OPS y Minsa Perú evalúan la madurez de las Redes Integradas de Salud en cuatro regiones y acuerdan fortalecerlas."
+        },
+        {
+          "topic": "energia",
+          "source": "CNE",
+          "date": "dic 2026",
+          "lang": "ES",
+          "url": "https://www.cne.cl/prensa/prensa-2026/12-diciembre-2026/licitacion-de-suministro-electrico-2026-01-recibe-11-ofertas-para-abastecer-a-clientes-regulados-del-pais/",
+          "title": "Licitación de Suministro Eléctrico 2026/01 recibe 11 ofertas para abastecer a clientes regulados del país",
+          "summary": "La CNE recibió 11 ofertas para suministrar 1.575 y 1.260 GWh anuales a clientes regulados desde 2029 y 2030."
+        },
+        {
+          "topic": "lineas",
+          "source": "Supply Chain Dive",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.supplychaindive.com/news/shippers-aim-to-scale-transport-provider-networks-in-2027/876180/",
+          "title": "Shippers aim to scale transport provider networks in 2027",
+          "summary": "Shippers weigh more flexible carrier networks for 2027, while providers warn a longer vendor list adds complexity."
+        },
+        {
+          "topic": "educacion",
+          "source": "Times Higher Education",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.timeshighereducation.com/news/limited-options-prevent-disorderly-market-exit-finds-nao",
+          "title": "‘Limited options’ to prevent disorderly market exit, finds NAO",
+          "summary": "UK audit finds government has limited tools to prevent a disorderly university closure, urges stronger financial oversight."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "topic": "conservacion",
+          "source": "SBAP",
+          "date": "dic 2026",
+          "lang": "ES",
+          "url": "https://sbap.gob.cl/sala-de-prensa/noticias-y-comunicados/detalle/2026/12/02/chile-y-per%C3%BA-comparten-experiencias-de-conservaci%C3%B3n-marina-con-avances-del-plan-de-manejo-del-mar-de-pisagua",
+          "title": "Chile y Perú comparten experiencias de conservación marina con avances del Plan de Manejo del Mar de Pisagua",
+          "summary": "Chile y Perú intercambian experiencias de conservación marina con los avances del plan de manejo del Mar de Pisagua."
+        },
+        {
+          "topic": "distritos",
+          "source": "The Conversation",
+          "date": "late 2026",
+          "lang": "EN",
+          "url": "https://theconversation.com/premier-danielle-smiths-government-brings-american-style-gerrymandering-to-canada-297123",
+          "title": "Premier Danielle Smith’s government brings American-style gerrymandering to Canada",
+          "summary": "Analysis arguing that Alberta's government is importing U.S.-style gerrymandering into Canadian electoral boundary-drawing."
+        },
+        {
+          "topic": "redes",
+          "source": "Quanta Magazine",
+          "date": "nov 2026",
+          "lang": "EN",
+          "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
+          "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+          "summary": "Computer scientists show four simple network structures explain when routing can survive any link failures without loops."
+        },
+        {
+          "topic": "salud",
+          "source": "OPS/PAHO",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.paho.org/en/news/4-12-2026-international-organizations-launch-pivot-project-anticipate-health-threats-and",
+          "title": "International organizations launch PIVOT project to anticipate health threats and strengthen the prevention of future pandemics in Latin America and the Caribbean",
+          "summary": "Pandemic Fund-backed PIVOT project, worth over US$378 million, will strengthen pandemic prevention in Latin America, starting with avian influenza."
+        },
+        {
+          "topic": "energia",
+          "source": "CNE",
+          "date": "dic 2026",
+          "lang": "ES",
+          "url": "https://www.cne.cl/prensa/prensa-2026/12-diciembre-2026/licitacion-de-suministro-electrico-2026-01-recibe-11-ofertas-para-abastecer-a-clientes-regulados-del-pais/",
+          "title": "Licitación de Suministro Eléctrico 2026/01 recibe 11 ofertas para abastecer a clientes regulados del país",
+          "summary": "La CNE recibió 11 ofertas para suministrar 1.575 y 1.260 GWh anuales a clientes regulados desde 2029 y 2030."
+        },
+        {
+          "topic": "lineas",
+          "source": "Supply Chain Dive",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.supplychaindive.com/news/atri-trucking-congestion-costs-topped-128b-in-2024-despite-fewer-truck-mi/876133/",
+          "title": "ATRI: Trucking congestion costs topped $128B in 2024 despite fewer truck miles",
+          "summary": "ATRI estimates highway congestion cost the U.S. trucking industry over $128 billion in 2024, even as truck miles fell."
+        },
+        {
+          "topic": "educacion",
+          "source": "Times Higher Education",
+          "date": "dic 2026",
+          "lang": "EN",
+          "url": "https://www.timeshighereducation.com/news/universities-getting-basics-wrong-marginalised-students-say",
+          "title": "Universities ‘getting basics wrong’, marginalised students say",
+          "summary": "Survey of 377 marginalised undergraduates finds support policies exist but arrive too late, forcing students to self-advocate."
+        }
+      ]
+    },
+    {
       "date": "2026-11-30",
       "items": [
         {

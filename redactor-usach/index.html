@@ -44,6 +44,7 @@ button{cursor:pointer}
 .nav button{border:1px solid transparent;background:transparent;padding:6px 12px;border-radius:999px;color:var(--ink-2);font-weight:500;white-space:nowrap}
 .nav button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .nav button:hover{border-color:var(--line)}
+.iabtn{border:1px solid var(--line);background:transparent;padding:6px 12px;border-radius:999px;color:var(--ink-2);font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;font-size:inherit}.iabtn:hover{border-color:var(--accent)}.iabtn i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}.iabtn.on i{background:#03BF6A}.iabtn.off i{background:#FF6647}.ia-chip{font-size:12px;color:var(--ink-3);align-self:center;margin-left:4px}.ia-aviso{font-size:12px;line-height:1.55;border-left:3px solid #FFB701;padding:6px 10px;margin:0 0 12px;background:var(--surface-2);color:var(--ink-2)}.ia-est{font-size:13px;margin:0 0 12px}.ia-est b{font-weight:600}.ia-chk{flex:1 1 100%!important;flex-direction:row!important;align-items:flex-start;gap:8px!important;font-size:12px;color:var(--ink-2)!important;line-height:1.45}.ia-chk input{margin-top:2px}.ia-tabla{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.ia-tabla th,.ia-tabla td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:middle}.ia-tabla th{color:var(--ink-3);font-weight:600}#mdl [hidden]{display:none!important}@media (max-width:820px){.iabtn{order:2}}
 .demo{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--bad);border:1px solid var(--bad);border-radius:4px;padding:2px 6px;white-space:nowrap;order:3}
 /* body */
 .work{display:grid;grid-template-columns:320px minmax(0,1fr);flex:1;min-height:0}
@@ -454,6 +455,7 @@ button.lk:hover{color:var(--accent);text-decoration:underline}
       <button data-view="files" aria-pressed="false">Archivos</button>
       <button data-view="io" aria-pressed="false">Respaldo</button>
     </nav>
+    <button class="iabtn" id="iaBtn" type="button" aria-label="Inteligencia artificial: cargar o cambiar su clave" title="Inteligencia artificial: cargar o cambiar su clave"><i aria-hidden="true"></i>IA</button>
     <button class="userbtn" id="userBtn" aria-label="Mi cuenta">Mi cuenta</button>
   </header>
   <div class="work">
@@ -715,8 +717,8 @@ function editor(){
       </div>
       <div class="sticky">
         <div class="card"><h3>Juicio renderizado <span class="right">${c.ok}/${c.tot} obligatorios</span></h3><div class="meter"><i style="width:${c.tot?Math.round(100*c.ok/c.tot):0}%"></i></div><div class="prose" id="prose">${render(e,true,false,true)}</div><div class="prleg"><span><i style="background:var(--warn-soft)"></i>obligatorio sin completar</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>recomendado sin completar (en gris)</span></div>
-        <div class="tools" style="padding:0 14px 12px"><button class="btn small" id="btnCopy">Copiar texto</button><button class="btn small primary" id="btnIA" ${ro?'disabled title="Solo lectura"':SAMPLE?'':'disabled title="Disponible solo dentro del visor de Claude"'}>Mejorar juicio con IA generativa</button><button class="btn small" id="btnIAStop" hidden>Detener</button></div>
-        <div id="iaBox" ${j.ia?'':'hidden'}><h3>Versión mejorada con IA <span class="right" id="iaState">${j.ia?'aceptada por el redactor':''}</span></h3><div class="prose" id="iaProse">${j.ia?esc(j.ia):''}</div><ul class="alerts" id="iaChecks"></ul>
+        <div class="tools" style="padding:0 14px 12px"><button class="btn small" id="btnCopy">Copiar texto</button><button class="btn small primary" id="btnIA" ${ro?'disabled title="Solo lectura"':IA.listo()?'':'title="Primero cargue su clave en el botón IA de la barra superior"'}>Mejorar juicio con IA generativa</button><button class="btn small" id="btnIAStop" hidden>Detener</button><span class="ia-chip" id="iaChip">${ro?'':esc(IA.etiqueta())}</span></div>
+        <div id="iaBox" ${j.ia?'':'hidden'}><h3>Versión mejorada con IA <span class="right" id="iaState">${j.ia?esc(iaOrigen(j)):''}</span></h3><div class="prose" id="iaProse">${j.ia?esc(j.ia):''}</div><ul class="alerts" id="iaChecks"></ul>
           <div class="tools" style="padding:0 14px 12px"><button class="btn small primary" id="btnIAUse" ${j.ia?'hidden':''}>Usar esta versión en el documento</button><button class="btn small" id="btnIARedo" hidden>Regenerar</button><button class="btn small danger" id="btnIADrop">${j.ia?'Volver a la versión automática':'Descartar'}</button></div>
           <p class="note" style="padding:0 14px 12px;margin:0">La IA solo reordena y condensa lo que ya está en los campos. No puede agregar cifras, nombres ni evidencias; la verificación de fidelidad marca cualquier dato nuevo. La versión aceptada queda registrada como redacción del responsable.</p></div></div>
         <div class="card" style="margin-top:12px"><h3>Revisión automática</h3><ul class="alerts">${alerts(e,true).map(a=>`<li class="${a.c}">${esc(a.t)}</li>`).join('')}</ul></div>
@@ -768,11 +770,55 @@ function bindEditor(e,j){
   bindEvid(e); bindRec(e); bindRef(e);
 }
 
-/* ---------------- IA generativa (capacidad sample) ---------------- */
-let SAMPLE=null, SAMPLE_READY=false, iaCtl=null;
-if(window.claude && typeof window.claude.use==='function'){
-  window.claude.use('sample').then(s=>{ SAMPLE=s; SAMPLE_READY=true; if(VIEW==='editor') editor(); }).catch(()=>{ SAMPLE_READY=true; });
-} else { SAMPLE_READY=true; }
+/* ---------------- IA generativa con la clave propia de cada persona (2026-12-22) ----------------
+   La página no guarda ni ve la clave: la usa el puente IA (Edge Function "ia" de Supabase). */
+let iaCtl=null;
+const IA_PROV = {anthropic:'Claude (Anthropic)', openai:'ChatGPT (OpenAI)', gemini:'Gemini (Google)', xai:'Grok (xAI)', deepseek:'DeepSeek', mistral:'Mistral', openrouter:'OpenRouter', otro:'Otro compatible con OpenAI'};
+const IA = {
+  est:null, instalada:true,
+  listo(){ const e=this.est; return !!(e && e.cargada && !e.desactivada && e.modelo); },
+  etiqueta(){ const e=this.est; if(!this.instalada) return ''; if(!e||!e.cargada) return 'sin clave de IA'; return (IA_PROV[e.proveedor]||e.proveedor)+' | '+(e.modelo||'sin modelo')+(e.desactivada?' | desactivada':''); },
+  async cargar(){
+    try{ const r=await SBX.rpc('ia_estado'); if(r.error) throw r.error; this.est=r.data||{cargada:false}; this.instalada=true; }
+    catch(err){ this.est=null; this.instalada=false; }
+    pintarIA(); return this.est;
+  },
+  async llamar(cuerpo, signal){
+    const CFG=window.MESA_CONFIG||{}; const ses=(await SBX.auth.getSession()).data.session;
+    if(!ses) throw Object.assign(new Error('La sesión expiró. Recargue la página.'),{code:'sin_sesion'});
+    let r;
+    try{ r=await fetch(String(CFG.url).replace(/\/+$/,'')+'/functions/v1/ia',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':CFG.key},body:JSON.stringify(cuerpo),signal}); }
+    catch(err){ if(err&&err.name==='AbortError') throw Object.assign(new Error('Detenido'),{code:'cancelled'}); throw Object.assign(new Error('No se pudo conectar con el puente IA. Revise su conexión o avise al administrador.'),{code:'red'}); }
+    if(r.ok && /ndjson/.test(r.headers.get('content-type')||'')) return r;
+    let j={}; try{ j=await r.json(); }catch(_e){}
+    if(r.ok) return j;
+    const e=j.error||{}; throw Object.assign(new Error(e.mensaje||('El puente IA respondió con un error ('+r.status+').')),{code:e.codigo||('http_'+r.status)});
+  },
+  async mejorar(codigo, prompt, {signal, onText}={}){
+    const r=await this.llamar({accion:'mejorar', codigo, prompt}, signal);
+    const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', text='', fin=null;
+    try{
+      while(true){
+        const {value,done}=await rd.read(); if(done) break;
+        buf+=dec.decode(value,{stream:true}); let k;
+        while((k=buf.indexOf('\n'))>=0){
+          const l=buf.slice(0,k); buf=buf.slice(k+1); if(!l.trim()) continue;
+          const o=JSON.parse(l);
+          if(o.t){ text+=o.t; if(onText) onText({text}); }
+          else if(o.fin) fin=o.fin;
+          else if(o.error) throw Object.assign(new Error(o.error.mensaje),{code:o.error.codigo,text});
+        }
+      }
+    }catch(err){
+      if(err&&err.name==='AbortError') throw Object.assign(new Error('Detenido'),{code:'cancelled',text});
+      if(err&&err.code) throw err;
+      throw Object.assign(new Error('Se interrumpió la respuesta.'),{code:'red',text});
+    }
+    if(!fin) throw Object.assign(new Error('La respuesta llegó incompleta.'),{code:'red',text});
+    return {text, truncated:!!fin.truncado, proveedor:fin.proveedor, nombre:fin.nombre, modelo:fin.modelo};
+  }
+};
+function iaOrigen(j){ const m=j&&j.iam&&typeof j.iam==='object'?j.iam:null; return 'aceptada por el redactor'+(m&&m.p?' | '+m.p+(m.m?', '+m.m:'')+(m.f?' | '+fecha(m.f):''):''); }
 const PROSCRITOS_TXT = D.proscritos.join(', ');
 function iaPrompt(e,j){
   const valOf=k=>k==='J8'?[j.J8sel,j.f.J8].filter(Boolean).join('; '):k==='J11'?[j.J11sel,j.f.J11].filter(Boolean).join('; queda pendiente '):((j.f[k]||'').trim());
@@ -825,26 +871,28 @@ function bindIA(e,j){
   if(!btn) return;
   if(j.ia){ checks.innerHTML=iaFidelity(e,j,j.ia).map(a=>`<li class="${a.c}">${esc(a.t)}</li>`).join(''); }
   const run=async(fresh)=>{
-    if(!SAMPLE) return; const pend=dirtyFields(e,j); if(pend.length){ pend.forEach(k=>commitField(j,k)); if(j.d) delete j.d; save(); $$('[data-field]',$('#view-editor')).forEach(fd=>{ const k=fd.dataset.field; fd.classList.remove('dirty'); const fs=$('#fs-'+k); if(fs) fs.innerHTML=fsaveHTML(j,k); }); const sbar=$('#saveBar'); if(sbar) sbar.hidden=true; tree(); toast(`Se guardaron ${pend.join(', ')} antes de consultar a la IA`); }
+    if(!IA.listo()){ abrirIA(IA.est&&IA.est.desactivada?'Un administrador desactivó su clave. Puede cargar una nueva.':'Para mejorar con IA, primero cargue su clave.'); return; } const pend=dirtyFields(e,j); if(pend.length){ pend.forEach(k=>commitField(j,k)); if(j.d) delete j.d; save(); $$('[data-field]',$('#view-editor')).forEach(fd=>{ const k=fd.dataset.field; fd.classList.remove('dirty'); const fs=$('#fs-'+k); if(fs) fs.innerHTML=fsaveHTML(j,k); }); const sbar=$('#saveBar'); if(sbar) sbar.hidden=true; tree(); toast(`Se guardaron ${pend.join(', ')} antes de consultar a la IA`); }
     iaCtl=new AbortController(); box.hidden=false; use.hidden=false; redo.hidden=true; stop.hidden=false; btn.disabled=true; drop.textContent='Descartar';
     state.textContent='pensando…'; prose.textContent='La IA está leyendo los campos y la evidencia…'; checks.innerHTML='';
     try{
-      const r=await SAMPLE(iaPrompt(e,j),{signal:iaCtl.signal, modelTier:'default', cache: fresh?false:true, onText:({text})=>{ prose.textContent=text; state.textContent='escribiendo…'; }});
-      const text=r.text.trim(); prose.textContent=text; j.iaDraft=text; state.textContent=r.truncated?'respuesta cortada':'borrador listo';
+      const r=await IA.mejorar(e.id, iaPrompt(e,j),{signal:iaCtl.signal, onText:({text})=>{ prose.textContent=text; state.textContent='escribiendo…'; }});
+      const text=r.text.trim(); prose.textContent=text; j.iaDraft=text; j.iaDraftMeta={p:r.nombre||r.proveedor, m:r.modelo};
+      state.textContent=(r.truncated?'respuesta cortada':'borrador listo')+' | '+(r.nombre||r.proveedor)+', '+r.modelo;
+      if(IA.est) IA.est.usos_mes=(IA.est.usos_mes||0)+1;
       checks.innerHTML=iaFidelity(e,j,text).map(a=>`<li class="${a.c}">${esc(a.t)}</li>`).join(''); redo.hidden=false;
     }catch(err){
-      const code=err&&err.code; if(code==='cancelled'){ state.textContent='detenido'; if(err.text) prose.textContent=err.text; }
-      else if(code==='not_granted'||code==='sampling_disabled'||code==='not_declared'||code==='capability_disabled'){ box.hidden=true; btn.disabled=true; btn.title='La IA no está habilitada para este visor'; toast('La IA no está habilitada en esta vista'); }
-      else if(code==='rate_limited'){ state.textContent='límite de uso alcanzado; intente más tarde'; }
-      else if(code==='refused'){ prose.textContent=''; state.textContent='la IA declinó esta solicitud'; }
-      else { state.textContent='error temporal; puede reintentar'; if(err&&err.text) prose.textContent=err.text; }
-    } finally { stop.hidden=true; btn.disabled=!SAMPLE; iaCtl=null; }
+      const code=err&&err.code;
+      if(code==='cancelled'||code==='cancelado'){ state.textContent='detenido'; if(err.text) prose.textContent=err.text; }
+      else if(['sin_clave','desactivada','clave_invalida','modelo','falta_clave'].includes(code)){ box.hidden=!j.ia; toast(err.message); IA.cargar(); abrirIA(err.message); }
+      else if(code==='permiso'||code==='sin_sesion'){ box.hidden=!j.ia; toast(err.message); }
+      else { state.textContent=(err&&err.message)||'Error temporal; puede reintentar.'; prose.textContent=(err&&err.text)||''; }
+    } finally { stop.hidden=true; btn.disabled=false; iaCtl=null; }
   };
   btn.addEventListener('click',()=>run(false));
   redo.addEventListener('click',()=>run(true));
   stop.addEventListener('click',()=>{ if(iaCtl) iaCtl.abort(); });
-  use.addEventListener('click',()=>{ if(!j.iaDraft) return; j.ia=j.iaDraft; save(); editor(); toast('Versión mejorada aceptada'); });
-  drop.addEventListener('click',()=>{ j.ia=''; j.iaDraft=''; save(); editor(); });
+  use.addEventListener('click',()=>{ if(!j.iaDraft) return; j.ia=j.iaDraft; j.iam=Object.assign({f:new Date().toISOString()}, j.iaDraftMeta||{}); save(); editor(); toast('Versión mejorada aceptada'); });
+  drop.addEventListener('click',()=>{ j.ia=''; j.iam=''; j.iaDraft=''; save(); editor(); });
 }
 function refreshPreview(e){ refreshEstSub(e); const p=$('#prose'); if(p) p.innerHTML=render(e,true,false,true); const al=$('#view-editor .alerts:not(#iaChecks)'); if(al) al.innerHTML=alerts(e,true).map(a=>`<li class="${a.c}">${esc(a.t)}</li>`).join(''); const c=compl(e,true); const m=$('#view-editor .meter i'); if(m) m.style.width=(c.tot?Math.round(100*c.ok/c.tot):0)+'%'; const r=$('#view-editor .card h3 .right'); if(r) r.textContent=`${c.ok}/${c.tot} obligatorios`; }
 function copy(t){ navigator.clipboard.writeText(t).then(()=>toast('Copiado')).catch(()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); toast('Seleccione y copie el texto'); setTimeout(()=>ta.remove(),4000); }); }
@@ -1286,7 +1334,7 @@ function docView(){
   const fort=[],deb=[],acc=[];
   [1,2,3].forEach(n=>{ body+=`<h2>Nivel ${n}</h2>`; es.filter(e=>e.nivel===n).forEach(e=>{ const j=J(e.id); const evs=evFor(e.id); const filledAny=Object.values(j.f).some(x=>x&&x.trim())||j.J8sel||j.J11sel;
     body+=`<h3>${e.id} | ${esc(TIPO_NOM[e.tipo].nombre)}</h3><blockquote>"${esc(e.texto)}"</blockquote>`;
-    body+= j.ia? `<p>${esc(j.ia)}</p><p class="note" style="font-family:var(--font-ui)">Redacción revisada con IA generativa y aceptada por el responsable; la versión automática se conserva como respaldo.</p>` : filledAny? `<p>${render(e,true,true)}</p>` : `<p><span class="pend">Juicio pendiente de redacción</span></p>`;
+    body+= j.ia? `<p>${esc(j.ia)}</p><p class="note" style="font-family:var(--font-ui)">Redacción revisada con IA generativa${j.iam&&j.iam.p?' ('+esc(j.iam.p)+(j.iam.m?', '+esc(j.iam.m):'')+')':''} y aceptada por el responsable; la versión automática se conserva como respaldo.</p>` : filledAny? `<p>${render(e,true,true)}</p>` : `<p><span class="pend">Juicio pendiente de redacción</span></p>`;
     if(evs.length) body+=`<p class="note" style="font-family:var(--font-ui)">Evidencias: ${evs.map(x=>`<span class="ev">${x.ev}</span> ${esc(x.titulo)} (${x.solidez}, ${x.estado})`).join('; ')}.</p>`;
     const al=alerts(e).filter(a=>a.c!=='ok'); if(al.length) body+=`<p class="note" style="font-family:var(--font-ui)">Revisión: ${al.map(a=>esc(a.t)).join(' ')}</p>`;
     const dfs=dirtyFields(e,j); if(dfs.length) body+=`<p class="note" style="font-family:var(--font-ui)">Hay cambios sin guardar en ${dfs.join(', ')}; el documento muestra la versión guardada.</p>`;
@@ -1367,14 +1415,95 @@ $('#userBtn').addEventListener('click',()=>{
   $('#mcSalir',m).addEventListener('click',async()=>{ if(SYNC.pendiente()){ say('Espere a que termine de guardar e intente de nuevo.','bad'); SYNC.empujar(); return; } await SBX.auth.signOut(); location.reload(); });
 });
 
+/* ---------- botón "IA": clave propia de cada persona (2026-12-22) ---------- */
+function pintarIA(){
+  const b=$('#iaBtn'); if(b){ b.classList.toggle('on',IA.listo()); b.classList.toggle('off',!IA.instalada||!!(IA.est&&IA.est.desactivada));
+    const t=!IA.instalada?'Inteligencia artificial: aún no está instalada en este servidor':IA.listo()?'Inteligencia artificial: '+IA.etiqueta():'Inteligencia artificial: cargar su clave';
+    b.title=t; b.setAttribute('aria-label',t); }
+  const c=$('#iaChip'); if(c) c.textContent=IA.etiqueta();
+  const bi=$('#btnIA'); if(bi&&!bi.disabled) bi.title=IA.listo()?'Mejorar con '+IA.etiqueta():'Primero cargue su clave en el botón IA de la barra superior';
+}
+function abrirIA(aviso){
+  if(!IA.instalada){ modal('Inteligencia artificial',`<p>La mejora con IA aún no está instalada en este servidor. Avise al administrador de la plataforma.</p>`,480); return; }
+  const e=IA.est||{cargada:false};
+  const ops=Object.entries(IA_PROV).map(([k,n])=>`<option value="${k}" ${e.proveedor===k?'selected':''}>${esc(n)}</option>`).join('');
+  const m=modal('Inteligencia artificial',`
+    ${aviso?`<p class="note bad" id="iaAviso" style="margin:0 0 10px">${esc(aviso)}</p>`:''}
+    <div class="ia-est" id="iaEst"></div>
+    <p class="ia-aviso">Su clave queda guardada cifrada en el servidor y asociada a su cuenta, así que sirve en cualquier equipo. Nadie puede verla, tampoco el administrador. Cada mejora envía al proveedor el enunciado, los campos completados y los títulos de las evidencias vinculadas; nunca los archivos. Use una cuenta de pago, porque con planes gratuitos algunos proveedores usan lo enviado para mejorar sus productos (por ejemplo, Gemini gratuito).</p>
+    <form id="iaForm" class="mform" autocomplete="off">
+      <label>Proveedor<select id="iaProv">${ops}</select></label>
+      <label id="iaUrlL" hidden>Dirección de la API (compatible con OpenAI)<input type="url" id="iaUrl" placeholder="https://..." value="${esc(e.proveedor==='otro'?(e.url||''):'')}"></label>
+      <label>Clave de API<input type="password" id="iaClave" autocomplete="new-password" spellcheck="false" placeholder=""></label>
+      <button type="button" class="btn" id="iaProbar">Probar clave y ver modelos</button>
+      <label>Modelo<select id="iaModSel"></select><input type="text" id="iaModTxt" hidden placeholder="nombre exacto del modelo" spellcheck="false"></label>
+      <label class="ia-chk" id="iaChkL"><input type="checkbox" id="iaAcepto"> <span>Acepto que el texto de los enunciados que mejore se envíe al proveedor elegido.</span></label>
+      <button class="btn primary" id="iaGuardar">Guardar</button>
+    </form>
+    <p class="note" id="iaMsg" role="status"></p>
+    <div class="tools" id="iaTools"><button class="btn danger" id="iaBorrar" type="button">Eliminar mi clave</button></div>
+    <div id="iaAdm"></div>`,560);
+  const say=(t,c)=>{ const p=$('#iaMsg',m); p.textContent=t||''; p.className='note '+(c||''); };
+  const prov=$('#iaProv',m), url=$('#iaUrl',m), clave=$('#iaClave',m), sel=$('#iaModSel',m), txt=$('#iaModTxt',m), chk=$('#iaAcepto',m);
+  const pintarEst=()=>{ const x=IA.est||{cargada:false};
+    $('#iaEst',m).innerHTML=x.cargada?`Clave cargada de <b>${esc(IA_PROV[x.proveedor]||x.proveedor)}</b> | modelo <b>${esc(x.modelo||'sin elegir')}</b> | termina en <b>...${esc(x.ultimos4||'')}</b> | guardada el ${esc(fecha(x.actualizado))} | mejoras este mes ${x.usos_mes||0}${x.desactivada?' | <b style="color:#FF6647">desactivada por un administrador</b>':''}`:'Aún no ha cargado una clave de IA.';
+    $('#iaTools',m).hidden=!x.cargada; };
+  const mismoGuardado=()=>{ const x=IA.est||{}; return x.cargada && x.proveedor===prov.value && (prov.value!=='otro' || url.value.trim().replace(/\/+$/,'')===(x.url||'')); };
+  const ponerModelos=(lista,actual)=>{
+    if(lista===null){ sel.hidden=true; txt.hidden=false; if(actual) txt.value=actual; return; }
+    const l=[...new Set([...(lista||[]), ...(actual?[actual]:[])])].sort();
+    sel.innerHTML=(l.length?'':'<option value="">(pruebe la clave para ver la lista)</option>')+l.map(x=>`<option ${x===actual?'selected':''}>${esc(x)}</option>`).join('');
+    sel.hidden=false; txt.hidden=true; };
+  const ajustar=()=>{ $('#iaUrlL',m).hidden=prov.value!=='otro';
+    const g=mismoGuardado(); clave.placeholder=g?'(se mantiene la clave guardada; pegue otra para reemplazarla)':'pegue aquí su clave';
+    $('#iaChkL',m).hidden=g&&!clave.value.trim();
+    if(!g) ponerModelos([],''); else ponerModelos([], (IA.est||{}).modelo); };
+  prov.addEventListener('change',()=>{ say(''); ajustar(); });
+  url.addEventListener('change',ajustar); clave.addEventListener('input',()=>{ $('#iaChkL',m).hidden=mismoGuardado()&&!clave.value.trim(); });
+  pintarEst(); ajustar();
+  const ocupado=on=>{ $('#iaProbar',m).disabled=on; $('#iaGuardar',m).disabled=on; };
+  $('#iaProbar',m).addEventListener('click',async()=>{
+    const k=clave.value.trim(); if(!k&&!mismoGuardado()) return say('Pegue su clave de API para probarla.','bad');
+    say('Consultando al proveedor…'); ocupado(true);
+    try{ const r=await IA.llamar(k?{accion:'modelos',proveedor:prov.value,url:url.value.trim(),clave:k}:{accion:'modelos'});
+      ponerModelos(r.modelos, sel.hidden?txt.value.trim():(sel.value||(IA.est||{}).modelo||''));
+      say(r.modelos===null?'Clave aceptada. Este proveedor no entrega la lista de modelos; escriba el nombre exacto del modelo.':(r.modelos.length?`Clave aceptada. Hay ${r.modelos.length} modelos disponibles; elija uno y guarde.`:'Clave aceptada, pero el proveedor no informó modelos de texto.'),'ok');
+    }catch(err){ say(err.message,'bad'); } finally{ ocupado(false); }
+  });
+  $('#iaForm',m).addEventListener('submit',async ev=>{ ev.preventDefault();
+    const k=clave.value.trim(), mod=(sel.hidden?txt.value:sel.value).trim();
+    if(!k&&!mismoGuardado()) return say('Pegue su clave de API.','bad');
+    if(!mod) return say('Pruebe la clave y elija un modelo.','bad');
+    if(k&&!chk.checked) return say('Para guardar una clave nueva, marque la casilla de aceptación.','bad');
+    say('Guardando…'); ocupado(true);
+    try{ const r=await IA.llamar({accion:'guardar',proveedor:prov.value,url:url.value.trim(),clave:k||undefined,modelo:mod});
+      IA.est=r.estado; clave.value=''; chk.checked=false; const av=$('#iaAviso',m); if(av) av.remove(); pintarEst(); ajustar(); pintarIA(); say('Listo. Ya puede usar "Mejorar juicio con IA generativa".','ok'); if(PERM.rol==='admin') admIA();
+    }catch(err){ say(err.message,'bad'); } finally{ ocupado(false); }
+  });
+  $('#iaBorrar',m).addEventListener('click',async()=>{
+    if(!$('#iaBorrar',m).dataset.conf){ $('#iaBorrar',m).dataset.conf='1'; $('#iaBorrar',m).textContent='Confirmar eliminación'; return say('Pulse de nuevo para confirmar. Tendrá que pegar la clave otra vez para volver a usar la IA.'); }
+    say('Eliminando…');
+    try{ await IA.llamar({accion:'borrar'}); await IA.cargar(); pintarEst(); ajustar(); clave.value=''; $('#iaBorrar',m).textContent='Eliminar mi clave'; delete $('#iaBorrar',m).dataset.conf; say('Clave eliminada.','ok'); if(PERM.rol==='admin') admIA(); }
+    catch(err){ say(err.message,'bad'); }
+  });
+  async function admIA(){
+    const d=$('#iaAdm',m); if(!d) return;
+    const r=await SBX.rpc('ia_resumen'); if(r.error){ d.innerHTML=''; return; }
+    d.innerHTML=`<h4 style="margin:18px 0 4px;font-size:13px">Claves de IA cargadas en la plataforma</h4>`+(r.data.length?`<table class="ia-tabla"><thead><tr><th>Persona</th><th>Proveedor y modelo</th><th>Guardada</th><th>Mes</th><th></th></tr></thead><tbody>${r.data.map(x=>`<tr><td>${esc(x.nombre||x.email||'')}</td><td>${esc(IA_PROV[x.proveedor]||x.proveedor)} | ${esc(x.modelo||'')}</td><td>${esc(fecha(x.actualizado))}</td><td>${x.usos_mes}</td><td><button class="btn small ${x.desactivada?'':'danger'}" data-iades="${esc(x.user_id)}" data-v="${x.desactivada?'0':'1'}">${x.desactivada?'Reactivar':'Desactivar'}</button></td></tr>`).join('')}</tbody></table><p class="note">Desactivar impide que esa persona use su clave; nadie puede leerla.</p>`:'<p class="note">Nadie ha cargado una clave todavía.</p>');
+    $$('[data-iades]',d).forEach(b=>b.addEventListener('click',async()=>{ const q=await SBX.rpc('ia_desactivar',{p_uid:b.dataset.iades,p_desactivar:b.dataset.v==='1'}); if(q.error) return say('No se pudo cambiar: '+errTxt(q.error),'bad'); if(b.dataset.iades===UID){ await IA.cargar(); pintarEst(); } admIA(); }));
+  }
+  if(PERM.rol==='admin') admIA();
+}
+$('#iaBtn').addEventListener('click',()=>abrirIA());
+
 /* ---------- conflictos: alguien guardó el mismo campo mientras usted lo editaba ---------- */
 function mostrarConflictos(lst){
-  const items=lst.map(x=>`<li><b>${esc(x.code)} | ${esc(fieldOf2(x.c))}</b>: ${esc(NOMBRE(x.srv.updated_by))} guardó otra versión a las ${hhmm(Date.parse(x.srv.updated_at))}. ${['estado','resp','ia'].includes(x.c)?'Quedó vigente la de esa persona.':'Quedó vigente la de esa persona; la suya quedó como borrador en el campo para que las compare.'} <button class="btn small" data-ir="${esc(x.code)}">Ir al enunciado</button></li>`).join('');
+  const items=lst.map(x=>`<li><b>${esc(x.code)} | ${esc(fieldOf2(x.c))}</b>: ${esc(NOMBRE(x.srv.updated_by))} guardó otra versión a las ${hhmm(Date.parse(x.srv.updated_at))}. ${['estado','resp','ia','iam'].includes(x.c)?'Quedó vigente la de esa persona.':'Quedó vigente la de esa persona; la suya quedó como borrador en el campo para que las compare.'} <button class="btn small" data-ir="${esc(x.code)}">Ir al enunciado</button></li>`).join('');
   const m=modal('Cambios simultáneos',`<p>Mientras usted editaba, otra persona guardó los mismos campos. No se perdió nada:</p><ul class="mlist">${items}</ul><p class="note">Revise el campo, use "Historial" si necesita ver versiones anteriores y presione "Guardar" para dejar la versión definitiva.</p>`,560);
   $$('[data-ir]',m).forEach(b=>b.addEventListener('click',()=>{ CUR=b.dataset.ir; cerrarModal(); setView('editor'); }));
   if(VIEW==='editor') editor(); tree();
 }
-function fieldOf2(c){ return c==='J2v'?'J2 (verbo)':c==='J8sel'?'J8 (veredicto)':c==='J11sel'?'J11 (veredicto)':c==='estado'?'estado':c==='resp'?'responsable':c==='ia'?'versión con IA':c; }
+function fieldOf2(c){ return c==='J2v'?'J2 (verbo)':c==='J8sel'?'J8 (veredicto)':c==='J11sel'?'J11 (veredicto)':c==='estado'?'estado':c==='resp'?'responsable':c==='ia'?'versión con IA':c==='iam'?'origen de la versión con IA':c; }
 
 /* ---------- cambios de otras personas: refrescar sin perder lo que se está escribiendo ---------- */
 let refT=null, refQ={};
@@ -1602,7 +1731,7 @@ function ioView(){
   const ad=$('#admDir',v); if(ad) ad.addEventListener('change',async()=>{ const ok=await BT.subirDatos([...ad.files],$('#admProg',v)); if(ok) toast('Datos actualizados: recargue la página para verlos'); });
 }
 
-pintarUsuario(); pintarEstado(); archCargar();
+pintarUsuario(); pintarEstado(); archCargar(); IA.cargar();
 
 (function(){ const n=navLoad(); if(n){ if(n.cur&&BY[n.cur]) CUR=n.cur; if(n.tab) TAB=n.tab; if(n.doc) DOCCRIT=n.doc; if(n.refv) Object.assign(REFV,n.refv); if(n.cat===false) setCat(false); }
   setView(n&&['editor','panel','doc','ref','io','files'].includes(n.view)?n.view:'editor'); })();
@@ -1857,8 +1986,8 @@ BOOT.subirDatos = subirDatos;
    diferencias. Cada campo lleva versión: si otra persona lo guardó
    mientras usted lo editaba, se avisa y nada se pierde.
    ===================================================================== */
-const CAMPOS = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7', 'J8', 'J9', 'J10', 'J11', 'J2v', 'J8sel', 'J11sel', 'estado', 'resp', 'ia'];
-const META = ['J2v', 'J8sel', 'J11sel', 'estado', 'resp', 'ia'];
+const CAMPOS = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7', 'J8', 'J9', 'J10', 'J11', 'J2v', 'J8sel', 'J11sel', 'estado', 'resp', 'ia', 'iam'];
+const META = ['J2v', 'J8sel', 'J11sel', 'estado', 'resp', 'ia', 'iam'];
 const fieldOf = c => c === 'J2v' ? 'J2' : c === 'J8sel' ? 'J8' : c === 'J11sel' ? 'J11' : c;
 function getC(j, c) { return META.includes(c) ? j[c] : (j.f || {})[c]; }
 function setC(j, c, v) {
@@ -1981,7 +2110,7 @@ const SYNC = window.SYNC = {
         (this.sh[x.code] = this.sh[x.code] || {})[x.c] = { v: norm(x.c, x.srv.valor), ver: x.srv.version, by: x.srv.updated_by, at: x.srv.updated_at };
         setC(j, x.c, x.srv.valor);
         if (j.cb) delete j.cb[x.c];
-        if (!['estado', 'resp', 'ia'].includes(x.c)) { j.d = j.d || {}; j.d[x.c] = x.mio == null ? (x.c === 'J2v' ? 'cuenta con' : '') : x.mio; j.db = j.db || {}; j.db[x.c] = x.srv.version; }
+        if (!['estado', 'resp', 'ia', 'iam'].includes(x.c)) { j.d = j.d || {}; j.d[x.c] = x.mio == null ? (x.c === 'J2v' ? 'cuenta con' : '') : x.mio; j.db = j.db || {}; j.db[x.c] = x.srv.version; }
       });
       // 3. borradores (privados)
       const codes = new Set([...Object.keys(this.shBor), ...Object.keys(S.juicios)]);

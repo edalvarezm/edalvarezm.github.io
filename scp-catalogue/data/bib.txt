@@ -2630,9 +2630,9 @@ geospatial networks},
   note = {Not in the reference library. Tool: coenocliner (coenocliner). Metadata checked 2026-12-07}
 }
 
-@misc{davidw.roberts<droberts@montana.edu>2012coenoflex,
+@misc{davidw.roberts<[email removed]>2012coenoflex,
   title = {coenoflex: Gradient-Based Coenospace Vegetation Simulator},
-  author = {David W. Roberts <droberts@montana.edu>},
+  author = {David W. Roberts <[email removed]>},
   year = {2012},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.coenoflex},
@@ -12240,9 +12240,9 @@ quality assessment data},
   note = {Not in the reference library. Tool: qPRAentry (qpraentry). Metadata checked 2026-12-07}
 }
 
-@misc{soriginalbyberwina.turlach<berwin.turlach@gmail.com>rportbyandreasweingessel<andreas.weingessel@ci.tuwien.ac.at>fortrancontributionsfromclevemoler(dposl/linpackand(amodifiedversionof)dpodi/linpack)1999quadprog,
+@misc{soriginalbyberwina.turlach<[email removed]>rportbyandreasweingessel<[email removed]>fortrancontributionsfromclevemoler(dposl/linpackand(amodifiedversionof)dpodi/linpack)1999quadprog,
   title = {quadprog: Functions to Solve Quadratic Programming Problems},
-  author = {S original by Berwin A. Turlach <Berwin.Turlach@gmail.com>  R port by Andreas Weingessel <Andreas.Weingessel@ci.tuwien.ac.at> Fortran contributions from Cleve Moler (dposl/LINPACK and (a modified version of) dpodi/LINPACK)},
+  author = {S original by Berwin A. Turlach <[email removed]>  R port by Andreas Weingessel <[email removed]> Fortran contributions from Cleve Moler (dposl/LINPACK and (a modified version of) dpodi/LINPACK)},
   year = {1999},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/cran.package.quadprog},

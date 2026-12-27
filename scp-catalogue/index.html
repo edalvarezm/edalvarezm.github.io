@@ -641,7 +641,7 @@ $('#dl-csv').onclick=()=>{const C=['id','name','aliases','summary','tier','domai
  dl('catalogue.csv','text/csv',[C.join(',')].concat(rows).join('\n'))};
 /* ---------- start ---------- */
 async function start(){
- let D;try{D=await getJSON('data/tools.json?v=8b8e408d',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
+ let D;try{D=await getJSON('data/tools.json?v=38fde33b',n=>{$('#lpct').textContent=` - ${(n/1e6).toFixed(1)} MB received`;$('#lbar').style.width=Math.min(100,n/(window.__SZ||8e6)*100)+'%'})}
  catch(e){$('#loading').textContent='The catalogue data could not be loaded ('+e.message+').';return}
  META=D.metadata;T=D.tools;T.forEach(t=>{BY[t.id]=t;t.year=+((t.date_first_release||'').slice(0,4))||null;t.yupd=+((t.date_last_update||'').slice(0,4))||null;t.cites=(t.citations_openalex||{}).count||0;
   t._q=[t.name,(t.aliases||[]).join(' '),t.summary,t.family||'',(t.methods||[]).join(' '),(t.problem_types||[]).join(' '),(t.languages||[]).join(' '),t.id,(t.contributors||[]).map(c=>c.name).join(' '),(t.institutions||[]).join(' ')].join(' ').toLowerCase()});

@@ -4377,6 +4377,15 @@ Python},
   note = {Not in the reference library. Tool: ELMFIRE (elmfire). Metadata checked 2026-12-07}
 }
 
+@misc{anon2024an,
+  title = {An operational framework to map Essential Life Support Areas (ELSAs) for biodiversity, climate, and sustainable development},
+  author = {},
+  year = {2024},
+  howpublished = {bioRxiv},
+  doi = {10.1101/2024.11.25.625159},
+  note = {Not in the reference library. Tool: ELSA tool (elsa-tool). Metadata checked 2026-12-07}
+}
+
 @article{staniczenko2017linking,
   title = {Linking macroecology and community ecology: refining predictions of species distributions using biotic interaction networks},
   author = {Staniczenko, Phillip P.A. and Sivasubramaniam, Prabu and Suttle, K. Blake and Pearson, Richard G.},
@@ -5564,6 +5573,17 @@ Python},
   journal = {arXiv},
   doi = {10.48550/arxiv.2305.17967},
   note = {Not in the reference library. Tool: FORFIS (forfis). Metadata checked 2026-12-07}
+}
+
+@article{ager2021planning,
+  title = {Planning for future fire: scenario analysis of an accelerated fuel reduction plan for the western United States},
+  author = {Ager, A and Evers, C and Day, M and Alcasena, F and Houtman, R},
+  year = {2021},
+  journal = {Landscape and Urban Planning},
+  volume = {215},
+  pages = {104212},
+  doi = {10.1016/j.landurbplan.2021.104212},
+  note = {Not in the reference library. Tool: ForSysR (forsysr). Metadata checked 2026-12-07}
 }
 
 @article{dissanayake2026foxwatch,
@@ -7412,18 +7432,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: iPydisp (ipydisp). Metadata checked 2026-12-07}
 }
 
-@article{arenascastro2018assessing,
-  title = {Assessing the multi-scale predictive ability of ecosystem functional attributes for species distribution modelling},
-  author = {Arenas-Castro, Salvador and Gonçalves, João and Alves, Paulo and Alcaraz-Segura, Domingo and Honrado, João P.},
-  year = {2018},
-  journal = {PLOS ONE},
-  volume = {13},
-  number = {6},
-  pages = {e0199292},
-  doi = {10.1371/journal.pone.0199292},
-  note = {In the reference library (Zotero key arenascastro2018assessing). Tool: IRIS SDM (iris-sdm). Metadata checked 2026-12-07}
-}
-
 @article{hattab2017a,
   title = {A unified framework to model the potential and realized distributions of invasive species within the invaded range},
   author = {Hattab, Tarek and Garzón‐López, Carol X. and Ewald, Michael and Skowronek, Sandra and Aerts, Raf and Horen, Hélène and Brasseur, Boris and Gallet‐Moron, Emilie and Spicher, Fabien and Decocq, Guillaume and Feilhauer, Hannes and Honnay, Olivier and Kempeneers, Pieter and Schmidtlein, Sebastian and Somers, Ben and Van De Kerchove, Ruben and Rocchini, Duccio and Lenoir, Jonathan},
@@ -8338,6 +8346,17 @@ quality assessment data},
   pages = {3215--3229},
   doi = {10.5194/gmd-8-3215-2015},
   note = {Not in the reference library. Tool: lulcc (lulcc). Metadata checked 2026-12-07}
+}
+
+@article{herzig2018assessing,
+  title = {Assessing resource-use efficiency of land use},
+  author = {Herzig, A and Nguyen, TT and Ausseil, A-GE and Maharjan, GR and Dymond, JR and Arnhold, S and Koellner, T and Rutledge, D and Tenhunen, J},
+  year = {2018},
+  journal = {Environmental Modelling \& Software},
+  volume = {107},
+  pages = {34--49},
+  doi = {10.1016/j.envsoft.2018.05.005},
+  note = {Not in the reference library. Tool: LUMASS (lumass). Metadata checked 2026-12-07}
 }
 
 @misc{jeffhanson2022prioritizrc,
@@ -9977,6 +9996,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: Multivariate Quantitative Representativeness and Constituency Analysis of Ecological Observation Networks (multivariate-quantitative-representativeness-and-constituenc). Metadata checked 2026-12-07}
 }
 
+@article{bras2013linking,
+  title = {Linking habitats for multiple species},
+  author = {Brás, R and Cerdeira, JO and Alagador, D and Araújo, MB},
+  year = {2013},
+  journal = {Environmental Modelling \& Software},
+  volume = {40},
+  pages = {336--339},
+  doi = {10.1016/j.envsoft.2012.08.001},
+  note = {Not in the reference library. Tool: MulTyLink (multylink). Metadata checked 2026-12-07}
+}
+
 @article{chauvel2026a,
   title = {A general-purpose multivariate marine recovery index (MUMARINEX) for quantifying the influence of human activities on benthic habitat ecological status},
   author = {Chauvel, Nathan and Grall, Jacques and Thiébaut, Eric and Houbin, Céline and Pezy, Jean-Philippe},
@@ -11059,6 +11089,17 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.18493039},
   note = {Not in the reference library. Tool: PatchBuilder (patchbuilder). Metadata checked 2026-12-07}
+}
+
+@article{belavenutti2022designing,
+  title = {Designing forest restoration projects to optimize the application of broadcast burning},
+  author = {Belavenutti, P and Ager, AA and Day, MA and Chung, W},
+  year = {2022},
+  journal = {Ecological Economics},
+  volume = {201},
+  pages = {107558},
+  doi = {10.1016/j.ecolecon.2022.107558},
+  note = {Not in the reference library. Tool: patchmax (patchmax). Metadata checked 2026-12-07}
 }
 
 @article{hargrove2005a,
@@ -14853,6 +14894,18 @@ with Stock Synthesis Operating Models},
   pages = {4937},
   doi = {10.21105/joss.04937},
   note = {Not in the reference library. Tool: SSMSE (ssmse). Metadata checked 2026-12-07}
+}
+
+@article{pearse2020ssndesign,
+  title = {SSNdesign—An R package for pseudo-Bayesian optimal and adaptive sampling designs on stream networks},
+  author = {Pearse, AR and McGree, JM and Som, NA and Leigh, C and Maxwell, P and Ver Hoef, JM and Peterson, EE},
+  year = {2020},
+  journal = {PLOS ONE},
+  volume = {15},
+  number = {9},
+  pages = {e0238422},
+  doi = {10.1371/journal.pone.0238422},
+  note = {Not in the reference library. Tool: SSNdesign (ssndesign). Metadata checked 2026-12-07}
 }
 
 @article{guerracastro2021ssp,

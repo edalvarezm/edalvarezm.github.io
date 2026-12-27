@@ -159,11 +159,7 @@ window.SITE = {
   managementNote: { es:"Durante el ejercicio del cargo se desarrolló el 5° proceso de acreditación institucional, concluido en junio de 2026 con la decisión de la CNA de acreditar la institución por 7 años.",
                     en:"During the tenure, the 5th institutional accreditation process was carried out, concluded in June 2026 with the CNA's decision to accredit the institution for 7 years." },
 
-  institutes: [
-    { yr:"2022 –", ti:{es:"Investigador Asociado — IEB",en:"Associate Researcher — IEB"}, desc:{es:"Instituto de Ecología & Biodiversidad, Iniciativa Milenio",en:"Institute of Ecology & Biodiversity, Millennium Initiative"} },
-    { yr:"2017 –", ti:{es:"Investigador Asociado — ISCI",en:"Associate Researcher — ISCI"}, desc:{es:"Instituto Sistemas Complejos de Ingeniería, Iniciativa Milenio",en:"Complex Engineering Systems Institute, Millennium Initiative"} },
-    { yr:"2014–2017",ti:{es:"Investigador Invitado / Joven — ISCI",en:"Visiting / Junior Researcher — ISCI"}, desc:{es:"Instituto Sistemas Complejos de Ingeniería",en:"Complex Engineering Systems Institute"} }
-  ],
+  institutes: [],
 
   projectsIR: [
     { code:"FONDECYT Regular 1260465", yrs:"2026–2030", t:{es:"Resilient marine-terrestrial conservation: a MIP framework for supporting the Kunming-Montreal 30x30 conservation targets",en:"Resilient marine-terrestrial conservation: a MIP framework for supporting the Kunming-Montreal 30x30 conservation targets"} },

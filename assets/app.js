@@ -118,8 +118,8 @@ function renderTrajectory(){
     '<div>'+
       '<h3 class="sub">'+T('traj_academic')+'</h3>'+
       '<ul class="tl">'+tl(S.academic)+'</ul>'+
-      '<h3 class="sub" style="margin-top:34px">'+T('traj_inst')+'</h3>'+
-      '<ul class="tl">'+tl(S.institutes)+'</ul>'+
+      (S.institutes&&S.institutes.length?'<h3 class="sub" style="margin-top:34px">'+T('traj_inst')+'</h3>'+
+      '<ul class="tl">'+tl(S.institutes)+'</ul>':'')+
     '</div>'+
     '<div>'+
       '<h3 class="sub">'+T('traj_mgmt')+'</h3>'+

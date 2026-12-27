@@ -16,6 +16,17 @@
   note = {Not in the reference library. Tool: 3D fire spread visualization post-processor (3d-fire-spread-visualization-post-processor). Metadata checked 2026-12-07}
 }
 
+@article{zhang2021visual,
+  title = {A visual analytics framework for conservation planning optimization},
+  author = {Zhang, Rui and Lu, Yafeng and Adams, Katherine and Sefair, Jorge A. and Mellin, Haley and Acevedo, Miguel A. and Maciejewski, Ross},
+  year = {2021},
+  journal = {Environmental Modelling \& Software},
+  volume = {145},
+  pages = {105178},
+  doi = {10.1016/j.envsoft.2021.105178},
+  note = {In the reference library (Zotero key zhang2021visual). Tool: A Visual Analytics Framework for Conservation Planning (visual-analytics-framework-for-conservation-planning). Metadata checked 2026-12-07}
+}
+
 @misc{yen2026aae,
   title = {aae.pop: Flexible population dynamics simulations in R},
   author = {Yen, Jian},
@@ -282,6 +293,25 @@ tools for NOAA AFSC RACE GAP},
   note = {Not in the reference library. Tool: AkvaVis (aquaculture-planning-web-dss-akvavis). Metadata checked 2026-12-07}
 }
 
+@misc{anon2026x,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.24852452},
+  note = {Not in the reference library. Tool: ALA Collection Skills (ala-collection-skills). Metadata checked 2026-12-07}
+}
+
+@article{belbin2021the,
+  title = {The Atlas of Living Australia: History, current state and future directions},
+  author = {Belbin, Lee and Wallis, Elycia and Hobern, Donald and Zerger, Andre},
+  year = {2021},
+  journal = {Biodiversity Data Journal},
+  volume = {9},
+  doi = {10.3897/bdj.9.e65023},
+  note = {Not in the reference library. Tool: ALA Spatial Portal (ala-spatial-portal). Metadata checked 2026-12-07}
+}
+
 @article{lembo2009aladym,
   title = {ALADYM: an age and length-based single species simulator for exploring alternative management strategies},
   author = {Lembo, Giuseppe and Abella, Alvaro and Fiorentino, Fabio and Martino, Sergio and Spedicato, Maria-Teresa},
@@ -337,6 +367,18 @@ tools for NOAA AFSC RACE GAP},
   pages = {1161--1167},
   doi = {10.1111/j.1755-0998.2012.03176.x},
   note = {Not in the reference library. Tool: AlleleRetain (alleleretain). Metadata checked 2026-12-07}
+}
+
+@article{gorjanc2018alphamate,
+  title = {AlphaMate: a program for optimizing selection, maintenance of diversity and mate allocation in breeding programs},
+  author = {Gorjanc, Gregor and Hickey, John M},
+  year = {2018},
+  journal = {Bioinformatics},
+  volume = {34},
+  number = {19},
+  pages = {3408--3411},
+  doi = {10.1093/bioinformatics/bty375},
+  note = {Not in the reference library. Tool: AlphaMate (alphamate). Metadata checked 2026-12-07}
 }
 
 @misc{longo2026alphasdm,
@@ -491,17 +533,6 @@ tools for NOAA AFSC RACE GAP},
   pages = {267--279},
   doi = {10.1016/j.envsoft.2012.10.003},
   note = {Not in the reference library. Tool: ANUCLIM (anuclim). Metadata checked 2026-12-07}
-}
-
-@article{jung2020a,
-  title = {A global map of terrestrial habitat types},
-  author = {Jung, Martin and Dahal, Prabhat Raj and Butchart, Stuart H. M. and Donald, Paul F. and De Lamo, Xavier and Lesiv, Myroslava and Kapos, Valerie and Rondinini, Carlo and Visconti, Piero},
-  year = {2020},
-  journal = {Scientific Data},
-  volume = {7},
-  number = {1},
-  doi = {10.1038/s41597-020-00599-8},
-  note = {Not in the reference library. Tool: aoh (aoh). Metadata checked 2026-12-07}
 }
 
 @article{kessous2026area,
@@ -737,6 +768,15 @@ tools for NOAA AFSC RACE GAP},
   note = {Not in the reference library. Tool: auk (auk). Metadata checked 2026-12-07}
 }
 
+@techreport{anon2026xb,
+  title = {},
+  author = {},
+  year = {2026},
+  institution = {Zenodo},
+  doi = {10.5281/zenodo.19495004},
+  note = {Not in the reference library. Tool: AURORA Shiny App (aurora-shiny-app). Metadata checked 2026-12-07}
+}
+
 @article{munroe2021ausplotsr,
   title = {ausplotsR: An R package for rapid extraction and analysis of vegetation and soil data collected by Australia's Terrestrial Ecosystem Research Network},
   author = {Munroe, Samantha and Guerin, Greg and Saleeba, Tom and Martín‐Forés, Irene and Blanco‐Martin, Bernardo and Sparrow, Ben and Tokmakoff, Andrew},
@@ -934,6 +974,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: BayesianDEB (bayesiandeb). Metadata checked 2026-12-07}
 }
 
+@article{cullen2022identifying,
+  title = {Identifying latent behavioural states in animal movement with M4, a nonparametric Bayesian method},
+  author = {Cullen, Joshua A. and Poli, Caroline L. and Fletcher, Robert J. and Valle, Denis},
+  year = {2022},
+  journal = {Methods in Ecology and Evolution},
+  volume = {13},
+  number = {2},
+  pages = {432--446},
+  doi = {10.1111/2041-210X.13745},
+  note = {Not in the reference library. Tool: bayesmove (bayesmove). Metadata checked 2026-12-07}
+}
+
 @article{figueira2024a,
   title = {A shiny R app for spatial analysis of species distribution models},
   author = {Figueira, Mario and Conesa, David and López-Quílez, Antonio},
@@ -964,6 +1016,17 @@ geospatial networks},
   volume = {2},
   doi = {10.3897/mbmg.2.25649},
   note = {Not in the reference library. Tool: BBI (bbi). Metadata checked 2026-12-07}
+}
+
+@article{visalli2020data,
+  title = {Data-driven approach for highlighting priority areas for protection in marine areas beyond national jurisdiction},
+  author = {Visalli, Morgan E. and Best, Benjamin D. and Cabral, Reniel B. and Cheung, William W.L. and Clark, Nichola A. and Garilao, Cristina and Kaschner, Kristin and Kesner-Reyes, Kathleen and Lam, Vicky W.Y. and Maxwell, Sara M. and Mayorga, Juan and Moeller, Holly V. and Morgan, Lance and Crespo, Guillermo Ortuño and Pinsky, Malin L. and White, Timothy D. and McCauley, Douglas J.},
+  year = {2020},
+  journal = {Marine Policy},
+  volume = {122},
+  pages = {103927},
+  doi = {10.1016/j.marpol.2020.103927},
+  note = {Not in the reference library. Tool: bbnj (bbnj). Metadata checked 2026-12-07}
 }
 
 @article{dalgarno2025bbousuite,
@@ -1009,6 +1072,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: BCGcalc (bcgcalc). Metadata checked 2026-12-07}
 }
 
+@article{gurarie2009a,
+  title = {A novel method for identifying behavioural changes in animal movement data},
+  author = {Gurarie, Eliezer and Andrews, Russel D. and Laidre, Kristin L.},
+  year = {2009},
+  journal = {Ecology Letters},
+  volume = {12},
+  number = {5},
+  pages = {395--408},
+  doi = {10.1111/j.1461-0248.2009.01293.x},
+  note = {Not in the reference library. Tool: bcpa (bcpa). Metadata checked 2026-12-07}
+}
+
 @article{ribeiro2022bdc,
   title = {bdc
                     : A toolkit for standardizing, integrating and cleaning biodiversity data},
@@ -1041,6 +1116,17 @@ geospatial networks},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.bean},
   note = {Not in the reference library. Tool: bean (bean). Metadata checked 2026-12-07}
+}
+
+@article{thiele2018participative,
+  title = {Participative dendromass bioenergy modeling in regional dialogs with the open-source BEAST system},
+  author = {Thiele, Jan C.},
+  year = {2018},
+  journal = {Journal of Agricultural Informatics},
+  volume = {9},
+  number = {3},
+  doi = {10.17700/jai.2018.9.3.476},
+  note = {Not in the reference library. Tool: BEAST (beast-bio-energy-allocation). Metadata checked 2026-12-07}
 }
 
 @article{bradburd2013disentangling,
@@ -1085,6 +1171,19 @@ geospatial networks},
   note = {Not in the reference library. Tool: BeeBDC (beebdc). Metadata checked 2026-12-07}
 }
 
+@article{becher2014beehave,
+  title = {BEEHAVE
+                    : a systems model of honeybee colony dynamics and foraging to explore multifactorial causes of colony failure},
+  author = {Becher, Matthias A. and Grimm, Volker and Thorbek, Pernille and Horn, Juliane and Kennedy, Peter J. and Osborne, Juliet L.},
+  year = {2014},
+  journal = {Journal of Applied Ecology},
+  volume = {51},
+  number = {2},
+  pages = {470--482},
+  doi = {10.1111/1365-2664.12222},
+  note = {Not in the reference library. Tool: BEEHAVE (beehave). Metadata checked 2026-12-07}
+}
+
 @article{houtman2025evaluating,
   title = {Evaluating the usability and utility of a spatial decision support system for pollinator ecology},
   author = {Houtman, Lily and Robinson, Anthony C. and McLaughlin, Dave and Grozinger, Christina M.},
@@ -1105,6 +1204,15 @@ geospatial networks},
   pages = {126--133},
   doi = {10.1016/j.ecolmodel.2016.09.013},
   note = {Not in the reference library. Tool: BEESCOUT (beescout). Metadata checked 2026-12-07}
+}
+
+@techreport{heinsch2010behaveplus,
+  title = {BehavePlus fire modeling system, version 5.0: Design and Features},
+  author = {Heinsch, Faith Ann and Andrews, Patricia L.},
+  year = {2010},
+  institution = {},
+  doi = {10.2737/rmrs-gtr-249},
+  note = {Not in the reference library. Tool: BehavePlus (behaveplus). Metadata checked 2026-12-07}
 }
 
 @article{nowosad2020belg,
@@ -1201,6 +1309,17 @@ geospatial networks},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/cran.package.biasproxyr},
   note = {Not in the reference library. Tool: biasProxyR (biasproxyr). Metadata checked 2026-12-07}
+}
+
+@article{nassivera2027wind,
+  title = {Wind energy development alters breeding habitat of the Bicknell's Thrush, a threatened range-restricted boreal songbird: evidence for opportunities in biodiversity-informed spatial planning},
+  author = {Nassivera, Pierre and Lessard, Francis and Dorion, Hugues and Lemaître, Jérôme and Aubry, Yves and Tremblay, Junior A.},
+  year = {2027},
+  journal = {Biological Conservation},
+  volume = {325},
+  pages = {112179},
+  doi = {10.1016/j.biocon.2026.112179},
+  note = {Not in the reference library. Tool: BicknellWindTool (bicknellwindtool). Metadata checked 2026-12-07}
 }
 
 @article{maitner2017the,
@@ -1562,6 +1681,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: BioMonTools (biomontools). Metadata checked 2026-12-07}
 }
 
+@article{midgley2010biomove,
+  title = {BioMove – an integrated platform simulating the dynamic response of species to environmental change},
+  author = {Midgley, Guy F. and Davies, Ian D. and Albert, Cécile H. and Altwegg, Res and Hannah, Lee and Hughes, Gregory O. and O'Halloran, Lydia R. and Seo, Changwan and Thorne, James H. and Thuiller, Wilfried},
+  year = {2010},
+  journal = {Ecography},
+  volume = {33},
+  number = {3},
+  pages = {612--616},
+  doi = {10.1111/j.1600-0587.2009.06000.x},
+  note = {Not in the reference library. Tool: BioMove (biomove). Metadata checked 2026-12-07}
+}
+
 @article{dokter2018biorad,
   title = {bioRad: biological analysis and visualization of weather radar data},
   author = {Dokter, Adriaan M. and Desmet, Peter and Spaaks, Jurriaan H. and van Hoey, Stijn and Veen, Lourens and Verlinden, Liesbeth and Nilsson, Cecilia and Haase, Günther and Leijnse, Hidde and Farnsworth, Andrew and Bouten, Willem and Shamoun‐Baranes, Judy},
@@ -1572,6 +1703,18 @@ geospatial networks},
   pages = {852--860},
   doi = {10.1111/ecog.04028},
   note = {Not in the reference library. Tool: bioRad (biorad). Metadata checked 2026-12-07}
+}
+
+@article{heap2016introducing,
+  title = {Introducing BioSARN – an ecological niche model refinement tool},
+  author = {Heap, Marshall J.},
+  year = {2016},
+  journal = {Ecology and Evolution},
+  volume = {6},
+  number = {16},
+  pages = {5808--5816},
+  doi = {10.1002/ece3.2331},
+  note = {Not in the reference library. Tool: BioSARN (biosarn). Metadata checked 2026-12-07}
 }
 
 @misc{andermann2024deep,
@@ -2144,6 +2287,15 @@ geospatial networks},
   note = {Not in the reference library. Tool: CarbonViewer (carbonviewer). Metadata checked 2026-12-07}
 }
 
+@article{anonx,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.5424/1299},
+  note = {Not in the reference library. Tool: CARDIN (cardin). Metadata checked 2026-12-07}
+}
+
 @misc{esser2025caretsdm,
   title = {caretSDM: Build Species Distribution Modeling using 'caret'},
   author = {Esser, Luíz Fernando and Ré, Reginaldo and Lima, Marcos R. and Couto, Edivando and Hilário Delconte Ferreira, José and Batista, Valéria and Bailly, Dayani},
@@ -2169,6 +2321,18 @@ geospatial networks},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.15827741},
   note = {Not in the reference library. Tool: Cartovege (cartovege). Metadata checked 2026-12-07}
+}
+
+@article{bagnara2022simulating,
+  title = {Simulating the spread and establishment of alien species along aquatic and terrestrial transport networks: A multi‐pathway and high‐resolution approach},
+  author = {Bagnara, Maurizio and Nowak, Larissa and Boehmer, Hans Juergen and Schöll, Franz and Schurr, Frank M. and Seebens, Hanno},
+  year = {2022},
+  journal = {Journal of Applied Ecology},
+  volume = {59},
+  number = {7},
+  pages = {1769--1780},
+  doi = {10.1111/1365-2664.14184},
+  note = {Not in the reference library. Tool: CASPIAN (caspian). Metadata checked 2026-12-07}
 }
 
 @incollection{meyer2025the,
@@ -2233,6 +2397,19 @@ geospatial networks},
   note = {Not in the reference library. Tool: ccva (ccva). Metadata checked 2026-12-07}
 }
 
+@article{endicott2024ccvir,
+  title = {ccviR: an R package and Shiny app to implement the
+NatureServe Climate Change Vulnerability Index},
+  author = {Endicott, Sarah and Naujokaitis-Lewis, Ilona},
+  year = {2024},
+  journal = {Journal of Open Source Software},
+  volume = {9},
+  number = {103},
+  pages = {7150},
+  doi = {10.21105/joss.07150},
+  note = {Not in the reference library. Tool: ccviR (ccvir). Metadata checked 2026-12-07}
+}
+
 @article{landguth2011cdfish,
   title = {CDFISH: an individual-based, spatially-explicit, landscape genetics simulator for aquatic species in complex riverscapes},
   author = {Landguth, Erin L. and Muhlfeld, C. C. and Luikart, G.},
@@ -2243,6 +2420,21 @@ geospatial networks},
   pages = {133--136},
   doi = {10.1007/s12686-011-9492-6},
   note = {Not in the reference library. Tool: CDFISH (cdfish). Metadata checked 2026-12-07}
+}
+
+@article{landguth2017cdm,
+  title = {CDM
+                    eta
+                    POP
+                    : an individual‐based, eco‐evolutionary model for spatially explicit simulation of landscape demogenetics},
+  author = {Landguth, Erin L. and Bearlin, Andrew and Day, Casey C. and Dunham, Jason},
+  year = {2017},
+  journal = {Methods in Ecology and Evolution},
+  volume = {8},
+  number = {1},
+  pages = {4--11},
+  doi = {10.1111/2041-210x.12608},
+  note = {Not in the reference library. Tool: CDMetaPOP (cdmetapop). Metadata checked 2026-12-07}
 }
 
 @misc{alo2026cdmetapopr,
@@ -2403,6 +2595,19 @@ geospatial networks},
   note = {In the reference library (Zotero key justeauallaire2018unifying). Tool: choco-reserve (choco-reserve). Metadata checked 2026-12-07}
 }
 
+@article{prudhomme2022choco,
+  title = {Choco-solver: A Java library for constraint
+programming},
+  author = {Prud’homme, Charles and Fages, Jean-Guillaume},
+  year = {2022},
+  journal = {Journal of Open Source Software},
+  volume = {7},
+  number = {78},
+  pages = {4708},
+  doi = {10.21105/joss.04708},
+  note = {Not in the reference library. Tool: Choco-solver (choco-solver). Metadata checked 2026-12-07}
+}
+
 @article{esser2024choosegcm,
   title = {chooseGCM: A Toolkit to Select General Circulation Models in R},
   author = {Esser, Luíz Fernando and Bailly, Dayani and Lima, Marcos Robalinho and Ré, Reginaldo},
@@ -2436,6 +2641,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: CircuitscapeMKLPardiso (circuitscapemklpardiso). Metadata checked 2026-12-07}
 }
 
+@article{ross2019citesdb,
+  title = {citesdb: An R package to support analysis of CITES Trade Database shipment-level data},
+  author = {Ross, Noam and Eskew, Evan and Ray, Nicolas},
+  year = {2019},
+  journal = {Journal of Open Source Software},
+  volume = {4},
+  number = {37},
+  pages = {1483},
+  doi = {10.21105/joss.01483},
+  note = {Not in the reference library. Tool: citesdb (citesdb). Metadata checked 2026-12-07}
+}
+
 @misc{santosandrade2026citesperu,
   title = {citesperu: Peruvian Species Checklists from CITES Publications},
   author = {Santos Andrade, Paul E.},
@@ -2455,6 +2672,15 @@ geospatial networks},
   pages = {1--24},
   doi = {10.1117/1.3223675},
   note = {Not in the reference library. Tool: CLASlite (claslite). Metadata checked 2026-12-07}
+}
+
+@misc{valavi2026a,
+  title = {A scalable workflow for ecosystem condition assessment from Earth observation data},
+  author = {Valavi, Roozbeh and Williams, Kristen and Lehmann, Eric and Collings, Simon and Levick, Shaun and Gilijohann, Kate and Liu, Ning and Johnson, Stephanie and Munroe, Samantha and Van Niel, Thomas and Paget, Matthew and Malley, Cassandra and Lyon, Peter and Harwood, Thomas and Ferrier, Simon},
+  year = {2026},
+  howpublished = {},
+  doi = {10.32942/X27104},
+  note = {Not in the reference library. Tool: ClassicHCAS (classichcas). Metadata checked 2026-12-07}
 }
 
 @article{erickson2022climate,
@@ -2500,6 +2726,15 @@ geospatial networks},
   pages = {8--13},
   doi = {10.17161/bi.v14i0.9786},
   note = {Not in the reference library. Tool: climateStability (climatestability). Metadata checked 2026-12-07}
+}
+
+@misc{anon2026xc,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.23753927},
+  note = {Not in the reference library. Tool: Climatic Gaps Atlas | Peru (climatic-gaps-atlas-peru). Metadata checked 2026-12-07}
 }
 
 @article{taheri2024climetrics,
@@ -2600,6 +2835,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: CLUZ (cluz). Metadata checked 2026-12-07}
 }
 
+@article{fouchet2016anrpackage,
+  title = {Anrpackage for analysing survival using continuous‐time open capture–recapture models},
+  author = {Fouchet, David and Santin‐Janin, Hugues and Sauvage, Frank and Yoccoz, Nigel Gilles and Pontier, Dominique},
+  year = {2016},
+  journal = {Methods in Ecology and Evolution},
+  volume = {7},
+  number = {5},
+  pages = {518--528},
+  doi = {10.1111/2041-210x.12497},
+  note = {Not in the reference library. Tool: CMRCT (cmrct). Metadata checked 2026-12-07}
+}
+
 @article{assis2025coastal,
   title = {Coastal oceanographic connectivity at the global scale: a dataset of pairwise probabilities and travel times derived from biophysical modeling},
   author = {Assis, Jorge and Fragkopoulou, Eliza and Serrão, Ester A. and Araújo, Miguel B.},
@@ -2611,6 +2858,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: coastalNet (coastalnet-2). Metadata checked 2026-12-07}
 }
 
+@inproceedings{forshaw2025constraint,
+  title = {Constraint Optimisation Approaches for Designing Group-Living Captive Breeding Programmes},
+  author = {Forshaw, Matthew and Gray, Rachel and VonHoldt, Bridgett and Ochoa, Alexander and Miller, Joshua M. and Brzeski, Kristin E. and Caccone, Adalgisa and Jensen, Evelyn L.},
+  year = {2025},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {39},
+  number = {27},
+  pages = {27989--27997},
+  doi = {10.1609/aaai.v39i27.35016},
+  note = {Not in the reference library. Tool: CoBreeder (cobreeder). Metadata checked 2026-12-07}
+}
+
 @article{mantgem2023coco,
   title = {Coco: conservation design for optimal ecological connectivity},
   author = {van Mantgem, Eline S. and Hillebrand, Johanna and Rose, Lukas and Klau, Gunnar W.},
@@ -2619,6 +2878,15 @@ geospatial networks},
   volume = {11},
   doi = {10.3389/fevo.2023.1149571},
   note = {In the reference library (Zotero key mantgem2023coco). Tool: Coco (coco). Metadata checked 2026-12-07}
+}
+
+@article{anonxb,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1016/0006-3207(92)90932-d},
+  note = {Not in the reference library. Tool: CODA (coda-reserve-selection). Metadata checked 2026-12-07}
 }
 
 @misc{simpson2014coenocliner,
@@ -2677,6 +2945,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: colorist (colorist). Metadata checked 2026-12-07}
 }
 
+@article{hines1999comdyn,
+  title = {COMDYN: software to study the dynamics of animal communities using a capture—recapture approach},
+  author = {Hines, James E. and Boulinier, Thierry and Nichols, James D. and Sauer, John R. and Pollock, Kenneth H.},
+  year = {1999},
+  journal = {Bird Study},
+  volume = {46},
+  number = {sup1},
+  pages = {S209--S217},
+  doi = {10.1080/00063659909477247},
+  note = {Not in the reference library. Tool: COMDYN (comdyn). Metadata checked 2026-12-07}
+}
+
 @book{walker2017the,
   title = {The Planners Guide to CommunityViz},
   author = {Walker, Doug},
@@ -2729,7 +3009,7 @@ geospatial networks},
   note = {Not in the reference library. Tool: confcons (confcons). Metadata checked 2026-12-07}
 }
 
-@misc{valavi2026a,
+@misc{valavi2026ab,
   title = {A scalable multi-resolution framework for connectivity-based biodiversity indicators},
   author = {Valavi, Roozbeh and Mokany, Karel and Ware, Chris and Vickers, Mat and Giljohann, Kathryn and Ferrier, Simon},
   year = {2026},
@@ -3021,6 +3301,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: CRAFTY-UI (crafty-ui). Metadata checked 2026-12-07}
 }
 
+@article{johnson2008continuous,
+  title = {CONTINUOUS‐TIME CORRELATED RANDOM WALK MODEL FOR ANIMAL TELEMETRY DATA},
+  author = {Johnson, Devin S. and London, Joshua M. and Lea, Mary-Anne and Durban, John W.},
+  year = {2008},
+  journal = {Ecology},
+  volume = {89},
+  number = {5},
+  pages = {1208--1215},
+  doi = {10.1890/07-1032.1},
+  note = {Not in the reference library. Tool: crawl (crawl). Metadata checked 2026-12-07}
+}
+
 @misc{provete2026crywolf,
   title = {crywolf: Bayesian false-positive occupancy models with calibration checks},
   author = {Provete, Diogo B. and Piatti, Liliana and Sugai, Larissa Sayuri Moreira},
@@ -3085,6 +3377,15 @@ geospatial networks},
   note = {Not in the reference library. Tool: CyberTracker (cybertracker). Metadata checked 2026-12-07}
 }
 
+@misc{hodel2021cylcop,
+  title = {cylcop: An R Package for Circular-Linear Copulae with Angular Symmetry},
+  author = {Hodel, Florian H. and Fieberg, John R.},
+  year = {2021},
+  howpublished = {bioRxiv},
+  doi = {10.1101/2021.07.14.452253},
+  note = {Not in the reference library. Tool: cylcop (cylcop). Metadata checked 2026-12-07}
+}
+
 @misc{weeber2024d,
   title = {D-Eco Impact},
   author = {Weeber, Marc and Elzinga, Hidde and Schoonveld, Wouter and Van de Vries, Cindy and Klapwijk, Maarten and Mischa, Ioanna and Rodriguez Aguilera, David and Farrag, Mostafa and Ye, Qinghua and Markus, Arjen and Van Oorschot, Mijke and Saager, Paul and Icke, Joost},
@@ -3092,6 +3393,15 @@ geospatial networks},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.10941913},
   note = {Not in the reference library. Tool: D-EcoImpact (d-ecoimpact). Metadata checked 2026-12-07}
+}
+
+@article{anonxc,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.5281/zenodo.3897423},
+  note = {Not in the reference library. Tool: Dams-MCDA (Dam Toolbox) (dams-mcda). Metadata checked 2026-12-07}
 }
 
 @article{gruber2018dartr,
@@ -3493,6 +3803,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: dissmapr (dissmapr). Metadata checked 2026-12-07}
 }
 
+@article{miller2019distance,
+  title = {Distance Sampling in
+                    R},
+  author = {Miller, David L. and Rexstad, Eric and Thomas, Len and Marshall, Laura and Laake, Jeffrey L.},
+  year = {2019},
+  journal = {Journal of Statistical Software},
+  volume = {89},
+  number = {1},
+  doi = {10.18637/jss.v089.i01},
+  note = {Not in the reference library. Tool: Distance (R package) (distance). Metadata checked 2026-12-07}
+}
+
 @article{haucke2022overcoming,
   title = {Overcoming the distance estimation bottleneck in estimating animal abundance with camera traps},
   author = {Haucke, Timm and Kühl, Hjalmar S. and Hoyer, Jacqueline and Steinhage, Volker},
@@ -3764,6 +4086,17 @@ geospatial networks},
   note = {Not in the reference library. Tool: ebvcube (ebvcube). Metadata checked 2026-12-07}
 }
 
+@article{chen2026eccas,
+  title = {ECCAS: An interactive web platform for assessing water-sustainable ecosystem productivity in large-scale dryland restoration},
+  author = {Chen, Ning and Gou, Fen and Zhang, Weibin and Xu, Xinyao and Gao, Nan and Li, Shuai and Fu, Bojie and Lü, Yihe and Wang, Shuai and Yan, Jianwu and Liang, Wei},
+  year = {2026},
+  journal = {Journal of Environmental Management},
+  volume = {405},
+  pages = {129654},
+  doi = {10.1016/j.jenvman.2026.129654},
+  note = {Not in the reference library. Tool: ECCAS (eccas). Metadata checked 2026-12-07}
+}
+
 @article{esser2026distance,
   title = {Distance metrics for ecological niche modeling: beyond a chi-squared correction},
   author = {Esser, Luíz Fernando and Baumgartner, Matheus and Bailly, Dayani and Lima, Marcos Robalinho and Ré, Reginaldo},
@@ -3801,6 +4134,28 @@ geospatial networks},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.24132851},
   note = {Not in the reference library. Tool: eco_corridor (eco-corridor). Metadata checked 2026-12-07}
+}
+
+@article{wanghe2026ecobound,
+  title = {EcoBound: translating ecological thresholds into spatially explicit conservation boundaries},
+  author = {Wanghe, Kunyuan and Hu, Faxiang and Ahmad, Shahid and Zhou, Xin and Tong, Chao and Nandongzhu, Suo and Li, Jing and Guo, Xinle},
+  year = {2026},
+  journal = {Ecological Indicators},
+  volume = {186},
+  pages = {114878},
+  doi = {10.1016/j.ecolind.2026.114878},
+  note = {Not in the reference library. Tool: EcoBound (ecobound). Metadata checked 2026-12-07}
+}
+
+@article{hazen2018a,
+  title = {A dynamic ocean management tool to reduce bycatch and support sustainable fisheries},
+  author = {Hazen, Elliott L. and Scales, Kylie L. and Maxwell, Sara M. and Briscoe, Dana K. and Welch, Heather and Bograd, Steven J. and Bailey, Helen and Benson, Scott R. and Eguchi, Tomo and Dewar, Heidi and Kohin, Suzy and Costa, Daniel P. and Crowder, Larry B. and Lewison, Rebecca L.},
+  year = {2018},
+  journal = {Science Advances},
+  volume = {4},
+  number = {5},
+  doi = {10.1126/sciadv.aar3001},
+  note = {Not in the reference library. Tool: EcoCast (ecocast). Metadata checked 2026-12-07}
 }
 
 @misc{guerra-castro2023ecocbo,
@@ -3870,6 +4225,18 @@ geospatial networks},
   note = {Not in the reference library. Tool: ecode (ecode). Metadata checked 2026-12-07}
 }
 
+@article{spence2023ecoensemble,
+  title = {EcoEnsemble: A general framework for combining ecosystem models in R},
+  author = {Spence, Michael A. and Martindale, James A. and Thomson, Michael J.},
+  year = {2023},
+  journal = {Methods in Ecology and Evolution},
+  volume = {14},
+  number = {8},
+  pages = {2011--2018},
+  doi = {10.1111/2041-210X.14148},
+  note = {Not in the reference library. Tool: EcoEnsemble (ecoensemble). Metadata checked 2026-12-07}
+}
+
 @article{sedighkia2026ecoflex,
   title = {EcoFlex: an integrated simulation–optimization framework for assessing river ecological flow time series},
   author = {Sedighkia, Mahdi and Datta, Bithin},
@@ -3924,6 +4291,15 @@ geospatial networks},
   volume = {11},
   doi = {10.5334/jors.452},
   note = {Not in the reference library. Tool: Ecoindicators (ecoindicators). Metadata checked 2026-12-07}
+}
+
+@article{anonxd,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1016/0304-3800(93)90073-2},
+  note = {Not in the reference library. Tool: ECOLECON (ecolecon). Metadata checked 2026-12-07}
 }
 
 @article{mu2026an,
@@ -4103,6 +4479,18 @@ Habitat Connectivity},
   note = {In the reference library (Zotero key cola2017ecospat). Tool: ecospat (ecospat). Metadata checked 2026-12-07}
 }
 
+@article{thorson2025the,
+  title = {The Benefits of Hierarchical Ecosystem Models: Demonstration Using EcoState, a New State‐Space Mass‐Balance Model},
+  author = {Thorson, James T. and Kristensen, Kasper and Aydin, Kerim Y. and Gaichas, Sarah K. and Kimmel, David G. and McHuron, Elizabeth A. and Nielsen, Jens M. and Townsend, Howard and Whitehouse, George A.},
+  year = {2025},
+  journal = {Fish and Fisheries},
+  volume = {26},
+  number = {2},
+  pages = {203--218},
+  doi = {10.1111/faf.12874},
+  note = {Not in the reference library. Tool: ecostate (ecostate). Metadata checked 2026-12-07}
+}
+
 @article{rowland2019ecosystem,
   title = {Ecosystem indices to support global biodiversity conservation},
   author = {Rowland, Jessica A. and Bland, Lucie M. and Keith, David A. and Juffe‐Bignoli, Diego and Burgman, Mark A. and Etter, Andres and Ferrer‐Paris, José Rafael and Miller, Rebecca M. and Skowno, Andrew L. and Nicholson, Emily},
@@ -4222,6 +4610,18 @@ Habitat Connectivity},
   pages = {886--894},
   doi = {10.1111/2041-210x.70000},
   note = {In the reference library (Zotero key keller2025ednajoint). Tool: eDNAjoint (ednajoint). Metadata checked 2026-12-07}
+}
+
+@article{dorazio2018ednaoccupancy,
+  title = {ednaoccupancy: An r package for multiscale occupancy modelling of environmental DNA data},
+  author = {Dorazio, Robert M. and Erickson, Richard A.},
+  year = {2018},
+  journal = {Molecular Ecology Resources},
+  volume = {18},
+  number = {2},
+  pages = {368--380},
+  doi = {10.1111/1755-0998.12735},
+  note = {Not in the reference library. Tool: eDNAoccupancy (ednaoccupancy). Metadata checked 2026-12-07}
 }
 
 @article{diana2024ednaplus,
@@ -4611,6 +5011,15 @@ Python},
   note = {Not in the reference library. Tool: EnsembleRandomForests (ensemblerandomforests). Metadata checked 2026-12-07}
 }
 
+@inproceedings{anon2011using,
+  title = {Using the Environmental Systems Modelling Platform (EnSym) to assess the impact of climate change on groundwater in the Port Phillip Region},
+  author = {},
+  year = {2011},
+  booktitle = {19th International Congress on Modelling and Simulation (MODSIM2011)},
+  doi = {10.36334/modsim.2011.i6.ha},
+  note = {Not in the reference library. Tool: EnSym (ensym). Metadata checked 2026-12-07}
+}
+
 @article{simoncini2026envar,
   title = {‘envar’: An R package to retrieve and process environmental variables for macroecology and biogeography},
   author = {Simoncini, Andrea and Bertoncini, Michele and Cerofolini, Andrea and Dalpasso, Andrea and Ficetola, Gentile Francesco and Falaschi, Mattia and Lo Parrino, Elia},
@@ -4682,6 +5091,18 @@ Python},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.24118750},
   note = {Not in the reference library. Tool: eo-landscape-indicators (eo-landscape-indicators). Metadata checked 2026-12-07}
+}
+
+@article{huso2015estimating,
+  title = {Estimating wind‐turbine‐caused bird and bat fatality when zero carcasses are observed},
+  author = {Huso, Manuela M. P. and Dalthorp, Dan and Dail, David and Madsen, Lisa},
+  year = {2015},
+  journal = {Ecological Applications},
+  volume = {25},
+  number = {5},
+  pages = {1213--1225},
+  doi = {10.1890/14-0764.1},
+  note = {Not in the reference library. Tool: eoa3 (eoa3). Metadata checked 2026-12-07}
 }
 
 @article{saldananunez2022epcc,
@@ -4865,6 +5286,18 @@ Python},
   note = {Not in the reference library. Tool: ExActR (exactr). Metadata checked 2026-12-07}
 }
 
+@article{mesgaran2014here,
+  title = {Here be dragons: a tool for quantifying novelty due to covariate range and correlation change when projecting species distribution models},
+  author = {Mesgaran, Mohsen B. and Cousens, Roger D. and Webber, Bruce L.},
+  year = {2014},
+  journal = {Diversity and Distributions},
+  volume = {20},
+  number = {10},
+  pages = {1147--1159},
+  doi = {10.1111/ddi.12209},
+  note = {Not in the reference library. Tool: ExDet (exdet). Metadata checked 2026-12-07}
+}
+
 @article{langley2024exmove,
   title = {ExMove
                     : An open‐source toolkit for processing and exploring animal‐tracking data in R},
@@ -5011,18 +5444,6 @@ Python},
   number = {7},
   doi = {10.1111/ecog.05880},
   note = {Not in the reference library. Tool: fauxcurrence (fauxcurrence). Metadata checked 2026-12-07}
-}
-
-@article{deslauriers2017fish,
-  title = {Fish Bioenergetics 4.0: An R-Based Modeling Application},
-  author = {Deslauriers, David and Chipps, Steven R. and Breck, James E. and Rice, James A. and Madenjian, Charles P.},
-  year = {2017},
-  journal = {Fisheries},
-  volume = {42},
-  number = {11},
-  pages = {586--596},
-  doi = {10.1080/03632415.2017.1377558},
-  note = {Not in the reference library. Tool: fb4package (fb4package). Metadata checked 2026-12-07}
 }
 
 @article{farahmand2020introducing,
@@ -5218,6 +5639,18 @@ Python},
   note = {Not in the reference library. Tool: fireSense_burn (firesense-burn). Metadata checked 2026-12-07}
 }
 
+@article{deslauriers2017fish,
+  title = {Fish Bioenergetics 4.0: An R-Based Modeling Application},
+  author = {Deslauriers, David and Chipps, Steven R. and Breck, James E. and Rice, James A. and Madenjian, Charles P.},
+  year = {2017},
+  journal = {Fisheries},
+  volume = {42},
+  number = {11},
+  pages = {586--596},
+  doi = {10.1080/03632415.2017.1377558},
+  note = {Not in the reference library. Tool: Fish Bioenergetics 4.0 (fish-bioenergetics-4-0). Metadata checked 2026-12-07}
+}
+
 @article{pais2017fish,
   title = {Fish behaviour effects on the accuracy and precision of underwater visual census surveys. A virtual ecologist approach using an individual-based model},
   author = {Pais, Miguel Pessanha and Cabral, Henrique N.},
@@ -5227,6 +5660,17 @@ Python},
   pages = {58--69},
   doi = {10.1016/j.ecolmodel.2016.12.011},
   note = {Not in the reference library. Tool: FishCensus (fishcensus). Metadata checked 2026-12-07}
+}
+
+@article{beale2026fishdiver,
+  title = {FishDiveR: wavelet analyses and machine learning provide robust classification of animal behaviour from time-depth data},
+  author = {Beale, Calvin S. and Hounslow, Jenna L. and Beer, Angela J. E. and Braccini, Matias and Erdmann, Mark V. and Harry, Alastair and Loneragan, Neil R. and Meekan, Mark and Newman, Stephen J. and Righton, David and Runtuboy, Ferawati and Travers, Michael J. and Wright, Serena and Gleiss, Adrian C.},
+  year = {2026},
+  journal = {Movement Ecology},
+  volume = {14},
+  number = {1},
+  doi = {10.1186/s40462-025-00622-w},
+  note = {Not in the reference library. Tool: FishDiveR (fishdiver). Metadata checked 2026-12-07}
 }
 
 @incollection{dowling2016fishpath,
@@ -5294,6 +5738,18 @@ Python},
   pages = {57--65},
   doi = {10.1080/03632415.2016.1263195},
   note = {Not in the reference library. Tool: FishWerks (great-lakes-barrier-removal-prioritization-dst). Metadata checked 2026-12-07}
+}
+
+@article{lavender2023an,
+  title = {An integrative modelling framework for passive acoustic telemetry},
+  author = {Lavender, Edward and Biber, Stanisław and Illian, Janine and James, Mark and Wright, Peter J. and Thorburn, James and Smout, Sophie},
+  year = {2023},
+  journal = {Methods in Ecology and Evolution},
+  volume = {14},
+  number = {10},
+  pages = {2626--2638},
+  doi = {10.1111/2041-210X.14193},
+  note = {Not in the reference library. Tool: flapper (flapper). Metadata checked 2026-12-07}
 }
 
 @article{kell2007flr,
@@ -5373,6 +5829,18 @@ Python},
   number = {6},
   doi = {10.1002/aps3.11616},
   note = {Not in the reference library. Tool: florabr (florabr). Metadata checked 2026-12-07}
+}
+
+@article{justeauallaire2022fragmented,
+  title = {Fragmented landscape generator (flsgen): A neutral landscape generator with control of landscape structure and fragmentation indices},
+  author = {Justeau‐Allaire, Dimitri and Blanchard, Grégoire and Ibanez, Thomas and Lorca, Xavier and Vieilledent, Ghislain and Birnbaum, Philippe},
+  year = {2022},
+  journal = {Methods in Ecology and Evolution},
+  volume = {13},
+  number = {7},
+  pages = {1412--1420},
+  doi = {10.1111/2041-210x.13859},
+  note = {In the reference library (Zotero key justeauallaire2022fragmented). Tool: flsgen (flsgen). Metadata checked 2026-12-07}
 }
 
 @article{cid2017an,
@@ -5575,6 +6043,26 @@ Python},
   note = {Not in the reference library. Tool: FORFIS (forfis). Metadata checked 2026-12-07}
 }
 
+@article{fischer2016lessons,
+  title = {Lessons learned from applying a forest gap model to understand ecosystem and carbon dynamics of complex tropical forests},
+  author = {Fischer, Rico and Bohn, Friedrich and Dantas de Paula, Mateus and Dislich, Claudia and Groeneveld, Jürgen and Gutiérrez, Alvaro G. and Kazmierczak, Martin and Knapp, Nikolai and Lehmann, Sebastian and Paulick, Sebastian and Pütz, Sandro and Rödig, Edna and Taubert, Franziska and Köhler, Peter and Huth, Andreas},
+  year = {2016},
+  journal = {Ecological Modelling},
+  volume = {326},
+  pages = {124--133},
+  doi = {10.1016/j.ecolmodel.2015.11.018},
+  note = {Not in the reference library. Tool: FORMIND (formind). Metadata checked 2026-12-07}
+}
+
+@article{anonxe,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1287/opre.39.1.13},
+  note = {Not in the reference library. Tool: FORPLAN (forplan). Metadata checked 2026-12-07}
+}
+
 @article{ager2021planning,
   title = {Planning for future fire: scenario analysis of an accelerated fuel reduction plan for the western United States},
   author = {Ager, A and Evers, C and Day, M and Alcasena, F and Houtman, R},
@@ -5624,6 +6112,18 @@ quality assessment data},
   institution = {U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station},
   doi = {10.2737/pnw-gtr-351},
   note = {Not in the reference library. Tool: FRAGSTATS (fragstats). Metadata checked 2026-12-07}
+}
+
+@article{zylstra2021linking,
+  title = {Linking fire behaviour and its ecological effects to plant traits, using FRaME in R},
+  author = {Zylstra, Philip},
+  year = {2021},
+  journal = {Methods in Ecology and Evolution},
+  volume = {12},
+  number = {8},
+  pages = {1365--1378},
+  doi = {10.1111/2041-210X.13615},
+  note = {Not in the reference library. Tool: FRaME (frame). Metadata checked 2026-12-07}
 }
 
 @article{wanghe2022fresf,
@@ -6015,6 +6515,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: gen3sis (gen3sis). Metadata checked 2026-12-07}
 }
 
+@article{kaczmarczyk2020genassemblage,
+  title = {Genassemblage 2.0 software facilitates conservation of genetic variation of captively propagated species},
+  author = {Kaczmarczyk, Dariusz and Wolnicki, Jacek},
+  year = {2020},
+  journal = {Scientific Reports},
+  volume = {10},
+  number = {1},
+  doi = {10.1038/s41598-020-74683-9},
+  note = {Not in the reference library. Tool: Genassemblage (genassemblage). Metadata checked 2026-12-07}
+}
+
 @article{wilberg2004genecap,
   title = {genecap: a program for analysis of multilocus genotype data for non‐invasive sampling and capture‐recapture population estimation},
   author = {WILBERG, MICHAEL J. and DREHER, BRIAN P.},
@@ -6081,6 +6592,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: GENPRES (genpres). Metadata checked 2026-12-07}
 }
 
+@article{gronefeld2026identifying,
+  title = {Identifying Key Biodiversity Areas Based on Distinct Genetic Diversity},
+  author = {Gronefeld, Sarah Christin and López, Heriberto and Schmidt, Robin and Hochkirch, Axel},
+  year = {2026},
+  journal = {Molecular Ecology Resources},
+  volume = {26},
+  number = {2},
+  doi = {10.1111/1755-0998.70094},
+  note = {Not in the reference library. Tool: GENVERS (genvers). Metadata checked 2026-12-07}
+}
+
 @article{bachman2011supporting,
   title = {Supporting Red List threat assessments with GeoCAT: geospatial conservation assessment tool},
   author = {Bachman, Steven and Moat, Justin and Hill, Andrew and de la Torre, Javier and Scott, Ben},
@@ -6113,6 +6635,15 @@ quality assessment data},
   pages = {2094--2100},
   doi = {10.1111/2041-210X.13677},
   note = {In the reference library (Zotero key smith2021geodiv). Tool: geodiv (geodiv). Metadata checked 2026-12-07}
+}
+
+@misc{anon2021x,
+  title = {},
+  author = {},
+  year = {2021},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.4774141},
+  note = {Not in the reference library. Tool: GeoGraph (geograph-ai4er). Metadata checked 2026-12-07}
 }
 
 @misc{jud2026geograph,
@@ -6259,18 +6790,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: GIFT (gift). Metadata checked 2026-12-07}
 }
 
-@article{padrao2022a,
-  title = {A GIS Plugin for Susceptibility Modeling: Case Study of Wildfires in Vila Nova de Foz Côa},
-  author = {Padrão, André and Duarte, Lia and Teodoro, Ana Cláudia},
-  year = {2022},
-  journal = {Land},
-  volume = {11},
-  number = {7},
-  pages = {1093},
-  doi = {10.3390/land11071093},
-  note = {Not in the reference library. Tool: GIS susceptibility modelling plugin (Vila Nova de Foz Côa) (gis-susceptibility-modelling-plugin-vila-nova-de-foz-coa). Metadata checked 2026-12-07}
-}
-
 @article{clark2017generalized,
   title = {Generalized joint attribute modeling for biodiversity analysis: median‐zero, multivariate, multifarious data},
   author = {Clark, James S. and Nemergut, Diana and Seyednasrollah, Bijan and Turner, Phillip J. and Zhang, Stacy},
@@ -6296,17 +6815,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: gllvm (gllvm). Metadata checked 2026-12-07}
 }
 
-@article{sterzinger2023maximum,
-  title = {Maximum softly-penalized likelihood for mixed effects logistic regression},
-  author = {Sterzinger, Philipp and Kosmidis, Ioannis},
-  year = {2023},
-  journal = {Statistics and Computing},
-  volume = {33},
-  number = {2},
-  doi = {10.1007/s11222-023-10217-3},
-  note = {Not in the reference library. Tool: gllvmTMB (gllvmtmb). Metadata checked 2026-12-07}
-}
-
 @article{sievers2021global,
   title = {Global typologies of coastal wetland status to inform conservation and management},
   author = {Sievers, Michael and Brown, Christopher J. and Buelow, Christina A. and Pearson, Ryan M. and Turschwell, Mischa P. and Fernanda Adame, Maria and Griffiths, Laura and Holgate, Briana and Rayner, Thomas S. and Tulloch, Vivitskaia J.D. and Roy Chowdhury, Mahua and zu Ermgassen, Philine S.E. and Yip Lee, Shing and Lillebø, Ana I. and Mackey, Brendan and Maxwell, Paul S. and Rajkaran, Anusha and Sousa, Ana I. and Connolly, Rod M.},
@@ -6328,6 +6836,15 @@ quality assessment data},
   pages = {2469--2491},
   doi = {10.1175/JAMC-D-15-0297.1},
   note = {Not in the reference library. Tool: Global ECMWF Fire Forecasting (global-ecmwf-fire-forecasting). Metadata checked 2026-12-07}
+}
+
+@article{anonxf,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1016/j.ecoinf.2007.03.006},
+  note = {Not in the reference library. Tool: Global Organism Detection and Monitoring system (GODM) (godm). Metadata checked 2026-12-07}
 }
 
 @article{alkemade2009globio,
@@ -6441,6 +6958,15 @@ quality assessment data},
   pages = {156--168},
   doi = {10.1890/11-0252.1},
   note = {Not in the reference library. Tool: gradientForest (gradientforest). Metadata checked 2026-12-07}
+}
+
+@article{anon2015x,
+  title = {},
+  author = {},
+  year = {2015},
+  journal = {Ecological Informatics},
+  doi = {10.1016/j.ecoinf.2014.12.001},
+  note = {Not in the reference library. Tool: GradientLand (gradientland). Metadata checked 2026-12-07}
 }
 
 @article{golding2016fast,
@@ -6606,6 +7132,24 @@ quality assessment data},
   note = {Not in the reference library. Tool: groundTruther (groundtruther). Metadata checked 2026-12-07}
 }
 
+@misc{tiatragul2026groupbreedr,
+  title = {GroupBreedR: using simulated annealing to optimise group allocation in captive breeding programmes},
+  author = {Tiatragul, Sarin and Keogh, J Scott},
+  year = {2026},
+  howpublished = {},
+  doi = {10.64898/2026.12.10.773058},
+  note = {Not in the reference library. Tool: GroupBreedR (groupbreedr). Metadata checked 2026-12-07}
+}
+
+@inproceedings{li2012development,
+  title = {Development of Python-based ArcGIS Tools for Spatially Balanced Forest Sampling Design},
+  author = {Li, Mingyang and Xu, Ting and Zhou, Qi},
+  year = {2012},
+  booktitle = {Proceedings of the 2012 National Conference on Information Technology and Computer Science},
+  doi = {10.2991/citcs.2012.109},
+  note = {Not in the reference library. Tool: GRTS ArcGIS tools for spatially balanced forest sampling (grts-arcgis-forest-sampling-tools). Metadata checked 2026-12-07}
+}
+
 @article{johnson2023investing,
   title = {Investing in nature can improve equity and economic returns},
   author = {Johnson, Justin Andrew and Baldos, Uris Lantz and Corong, Erwin and Hertel, Thomas and Polasky, Stephen and Cervigni, Raffaello and Roxburgh, Toby and Ruta, Giovanni and Salemi, Colette and Thakrar, Sumil},
@@ -6662,6 +7206,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: Gulf of Mexico red snapper MSE decision-support tool (gulf-of-mexico-red-snapper-mse-decision-support-tool). Metadata checked 2026-12-07}
 }
 
+@article{anon2022x,
+  title = {},
+  author = {},
+  year = {2022},
+  journal = {Methods in Ecology and Evolution},
+  doi = {10.1111/2041-210x.13954},
+  note = {Not in the reference library. Tool: gym-conservation (gym-conservation). Metadata checked 2026-12-07}
+}
+
 @misc{spinola2026hsdm,
   title = {h3sdm: Species Distribution Modeling with H3 Grids},
   author = {Spínola, Manuel},
@@ -6702,6 +7255,16 @@ quality assessment data},
   note = {Not in the reference library. Tool: HabGeo (habgeo). Metadata checked 2026-12-07}
 }
 
+@article{beregovyi2025calculating,
+  title = {Calculating 3D rugosity maps for complex habitat scans},
+  author = {Beregovyi, Kindrat and Dijkstra, Jennifer A. and Butkiewicz, Thomas},
+  year = {2025},
+  journal = {Frontiers in Marine Science},
+  volume = {12},
+  doi = {10.3389/fmars.2025.1449332},
+  note = {Not in the reference library. Tool: HabiCAT 3D (habicat-3d). Metadata checked 2026-12-07}
+}
+
 @misc{ghasemiansorboni2025habitat,
   title = {habitat: An R Package for Analyzing and Comparing Habitat Changes},
   author = {Ghasemian Sorboni, Saman and Hadipour, mehrdad},
@@ -6720,6 +7283,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: habitat_suitability_model (habitat-suitability-model). Metadata checked 2026-12-07}
 }
 
+@article{neumann2020habitat,
+  title = {Habitat sampler—A sampling algorithm for habitat type delineation in remote sensing imagery},
+  author = {Neumann, Carsten},
+  year = {2020},
+  journal = {Diversity and Distributions},
+  volume = {26},
+  number = {12},
+  pages = {1752--1766},
+  doi = {10.1111/ddi.13165},
+  note = {Not in the reference library. Tool: HabitatSampler (habitat-sampler). Metadata checked 2026-12-07}
+}
+
 @article{orucu2026habitus,
   title = {HABITUS: Habitat Analysis and Biodiversity Integrated Toolkit for Unified Species Distribution Modelling},
   author = {Örücü, Ömer K. and Örücü, Seda},
@@ -6732,6 +7307,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: HABITUS (habitus). Metadata checked 2026-12-07}
 }
 
+@article{loehle2006a,
+  title = {A method for landscape analysis of forestry guidelines using bird habitat models and the Habplan harvest scheduler},
+  author = {Loehle, Craig and Van Deusen, Paul and Wigley, T. Bently and Mitchell, Michael S. and Rutzmoser, Scott H. and Aggett, Jonathan and Beebe, John A. and Smith, Michelle L.},
+  year = {2006},
+  journal = {Forest Ecology and Management},
+  volume = {232},
+  number = {1-3},
+  pages = {56--67},
+  doi = {10.1016/j.foreco.2006.05.040},
+  note = {Not in the reference library. Tool: Habplan (habplan). Metadata checked 2026-12-07}
+}
+
 @article{jones2024a,
   title = {A multi-objective approach for timber harvest scheduling to include management of at-risk species and spatial configuration objectives},
   author = {Jones, Max D. and Larsen-Gray, Angela and Prisley, Stephen P. and Munro, Holly L. and Hunter, Elizabeth A.},
@@ -6742,6 +7329,18 @@ quality assessment data},
   pages = {e0302640},
   doi = {10.1371/journal.pone.0302640},
   note = {Not in the reference library. Tool: HabplanR (habplanr). Metadata checked 2026-12-07}
+}
+
+@article{sparks2025hatchr,
+  title = {hatchR: A toolset to predict when fish hatch and emerge},
+  author = {Sparks, Morgan M and Maitland, Bryan M and Felts, Eli A and Swartz, Allison G and Frater, Paul N},
+  year = {2025},
+  journal = {Fisheries},
+  volume = {51},
+  number = {2},
+  pages = {49--59},
+  doi = {10.1093/fshmag/vuaf078},
+  note = {Not in the reference library. Tool: hatchR (hatchr). Metadata checked 2026-12-07}
 }
 
 @article{martinez-lastras2025from,
@@ -7328,6 +7927,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: Invasive plant surveillance GIS toolbox (invasive-plant-surveillance-gis-toolbox). Metadata checked 2026-12-07}
 }
 
+@article{anonxg,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1109/geoinformatics.2009.5293333},
+  note = {Not in the reference library. Tool: Invasive Species Forecasting System (invasive-species-forecasting-system). Metadata checked 2026-12-07}
+}
+
 @misc{vilizzi2026invasiveness,
   title = {Invasiveness Screening Kit (ISK) v3: an integrated multilingual decision-support platform for non-native species risk identification},
   author = {Vilizzi, Lorenzo and Al-Marhoun, Aisha},
@@ -7542,7 +8150,19 @@ quality assessment data},
   note = {Not in the reference library. Tool: jeolib-miallib MSPA (mspa-2). Metadata checked 2026-12-07}
 }
 
-@inproceedings{anon2026x,
+@article{moral2018models,
+  title = {Models for Jointly Estimating Abundances of Two Unmarked Site-Associated Species Subject to Imperfect Detection},
+  author = {Moral, Rafael A. and Hinde, John and Demétrio, Clarice G. B. and Reigada, Carolina and Godoy, Wesley A. C.},
+  year = {2018},
+  journal = {Journal of Agricultural, Biological and Environmental Statistics},
+  volume = {23},
+  number = {1},
+  pages = {20--38},
+  doi = {10.1007/s13253-017-0316-3},
+  note = {Not in the reference library. Tool: jointNmix (jointnmix). Metadata checked 2026-12-07}
+}
+
+@inproceedings{anon2026xd,
   title = {},
   author = {},
   year = {2026},
@@ -7839,6 +8459,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: LANDIS-II Forest Roads Simulation (FRS) extension (landis-ii-forest-roads-simulation-frs-extension). Metadata checked 2026-12-07}
 }
 
+@article{birt2009landisview,
+  title = {LANDISVIEW: A visualization tool for landscape modelling},
+  author = {Birt, Andrew G. and Xi, Weimin and Coulson, Robert N.},
+  year = {2009},
+  journal = {Environmental Modelling \& Software},
+  volume = {24},
+  number = {11},
+  pages = {1339--1341},
+  doi = {10.1016/j.envsoft.2009.04.007},
+  note = {Not in the reference library. Tool: LANDISView (landisview). Metadata checked 2026-12-07}
+}
+
 @phdthesis{anon1996managing,
   title = {Managing for landscape patterns in the sub-boreal forests of British Columbia},
   author = {},
@@ -7873,6 +8505,29 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.17856340},
   note = {Not in the reference library. Tool: Landscape Connectivity Toolbox (landscape-connectivity-toolbox). Metadata checked 2026-12-07}
+}
+
+@article{summers2015simple,
+  title = {Simple models for managing complex social–ecological systems: The Landscape Futures Analysis Tool (LFAT)},
+  author = {Summers, David M. and Bryan, Brett A. and Meyer, Wayne S. and Lyle, Greg and Wells, Sam and McLean, Josie and Moon, Travis and van Gaans, Greg and Siebentritt, Mark},
+  year = {2015},
+  journal = {Environmental Modelling \& Software},
+  volume = {63},
+  pages = {217--229},
+  doi = {10.1016/j.envsoft.2014.10.002},
+  note = {Not in the reference library. Tool: Landscape Futures Analysis Tool (LFAT) (landscape-futures-analysis-tool). Metadata checked 2026-12-07}
+}
+
+@article{dijak2007landscape,
+  title = {Landscape Habitat Suitability Index Software},
+  author = {DIJAK, WILLIAM D. and RITTENHOUSE, CHADWICK D. and LARSON, MICHAEL A. and THOMPSON, FRANK R. and MILLSPAUGH, JOSHUA J.},
+  year = {2007},
+  journal = {Journal of Wildlife Management},
+  volume = {71},
+  number = {2},
+  pages = {668--670},
+  doi = {10.2193/2006-341},
+  note = {Not in the reference library. Tool: Landscape HSImodels (landscape-hsimodels). Metadata checked 2026-12-07}
 }
 
 @misc{barrosoramosneto2026landscape,
@@ -8021,6 +8676,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: LCRapid (lcrapid). Metadata checked 2026-12-07}
 }
 
+@article{machado2018assessment,
+  title = {Assessment of landscape composition and configuration via spatial metrics combination: conceptual framework proposal and method improvement},
+  author = {Machado, Rui and Godinho, Sérgio and Pirnat, Janez and Neves, Nuno and Santos, Pedro},
+  year = {2018},
+  journal = {Landscape Research},
+  volume = {43},
+  number = {5},
+  pages = {652--664},
+  doi = {10.1080/01426397.2017.1336757},
+  note = {Not in the reference library. Tool: LDT4QGIS (ldt4qgis). Metadata checked 2026-12-07}
+}
+
 @article{machado2020ldttool,
   title = {LDTtool: A toolbox to assess landscape dynamics},
   author = {Machado, Rui and Bayot, Roy and Godinho, Sérgio and Pirnat, Janez and Santos, Pedro and de Sousa-Neves, Nuno},
@@ -8042,6 +8709,18 @@ quality assessment data},
   pages = {1508--1523},
   doi = {10.1177/2399808320919769},
   note = {Not in the reference library. Tool: LEAM (leam). Metadata checked 2026-12-07}
+}
+
+@article{lewis2021probabilistic,
+  title = {Probabilistic Modelling for Incorporating Uncertainty in Least Cost Path Results: a Postdictive Roman Road Case Study},
+  author = {Lewis, Joseph},
+  year = {2021},
+  journal = {Journal of Archaeological Method and Theory},
+  volume = {28},
+  number = {3},
+  pages = {911--924},
+  doi = {10.1007/s10816-021-09522-w},
+  note = {Not in the reference library. Tool: leastcostpath (leastcostpath). Metadata checked 2026-12-07}
 }
 
 @article{jung2016lecos,
@@ -8089,6 +8768,18 @@ quality assessment data},
   pages = {1143--1156},
   doi = {10.1016/j.oneear.2023.08.009},
   note = {In the reference library (Zotero key voskamp2023utilizing). Tool: Legacy Landscapes Decision Tool (ll-decision-tool). Metadata checked 2026-12-07}
+}
+
+@article{hall2006a,
+  title = {A length-based multispecies model for evaluating community responses to fishing},
+  author = {Hall, Stephen J and Collie, Jeremy S and Duplisea, Daniel E and Jennings, Simon and Bravington, Mark and Link, Jason},
+  year = {2006},
+  journal = {},
+  volume = {63},
+  number = {6},
+  pages = {1344--1359},
+  doi = {10.1139/f06-039},
+  note = {Not in the reference library. Tool: LeMaRns (lemarns). Metadata checked 2026-12-07}
 }
 
 @article{vilela2015letsr,
@@ -8336,6 +9027,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: LUCI (luci). Metadata checked 2026-12-07}
 }
 
+@article{chen2024a,
+  title = {A QGIS Plugin for GIS-based Multicriteria Decision Analysis: an Application of Developing Alternative Future Land-Use Scenarios in Ghana},
+  author = {Chen, Changjie and Guo, Ziyi and Judge, Jasmeet},
+  year = {2024},
+  journal = {Applied Spatial Analysis and Policy},
+  volume = {17},
+  number = {2},
+  pages = {779--797},
+  doi = {10.1007/s12061-024-09566-x},
+  note = {Not in the reference library. Tool: LUCIS-OPEN (PyLUSATQ) (lucis-open). Metadata checked 2026-12-07}
+}
+
 @article{moulds2015an,
   title = {An open and extensible framework for spatially explicit land use change modelling: the lulcc R package},
   author = {Moulds, S. and Buytaert, W. and Mijic, A.},
@@ -8466,15 +9169,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: MALPOLON (malpolon). Metadata checked 2026-12-07}
 }
 
-@misc{anon2017mamiferos,
-  title = {Mamíferos de Colombia},
-  author = {},
-  year = {2017},
-  howpublished = {},
-  doi = {10.15472/kl1whs},
-  note = {Not in the reference library. Tool: mammalcol (mammalcol). Metadata checked 2026-12-07}
-}
-
 @article{baggio2018managing,
   title = {Managing ecological disturbances: Learning and the structure of social-ecological networks},
   author = {Baggio, J.A. and Hillis, V.},
@@ -8566,9 +9260,9 @@ quality assessment data},
   note = {Not in the reference library. Tool: Marine restoration digital toolbox (CLIMAREST) (marine-restoration-digital-toolbox-climarest). Metadata checked 2026-12-07}
 }
 
-@misc{anon2026xb,
-  title = {},
-  author = {},
+@misc{berhocoirigoin2026marinedb,
+  title = {marinedb: An open-source, flexible and scalable Python workflow for curating, standardizing, and integrating marine biodiversity data},
+  author = {Berhocoïrigoin, Elena and Le Noac'h, Philippe and Laviale, Martin and Ayata, Sakina-Dorothée and Fix, Jérémy and Pradalier, Cédric},
   year = {2026},
   howpublished = {Earth System Science Data Discussions},
   doi = {10.5194/essd-2026-771},
@@ -8652,6 +9346,15 @@ quality assessment data},
   note = {In the reference library (Zotero key ball2009marxan). Tool: Marxan (marxan). Metadata checked 2026-12-07}
 }
 
+@misc{anon2016x,
+  title = {},
+  author = {},
+  year = {2016},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.47078},
+  note = {Not in the reference library. Tool: marxan (R package) (marxan-r-package). Metadata checked 2026-12-07}
+}
+
 @article{daigle2020operationalizing,
   title = {Operationalizing ecological connectivity in spatial conservation planning with Marxan Connect},
   author = {Daigle, Rémi M. and Metaxas, Anna and Balbar, Arieanna C. and McGowan, Jennifer and Treml, Eric A. and Kuempel, Caitlin D. and Possingham, Hugh P. and Beger, Maria},
@@ -8705,18 +9408,6 @@ quality assessment data},
   pages = {106--127},
   doi = {10.4018/978-1-5225-1756-6.ch005},
   note = {Not in the reference library. Tool: MASE (mase). Metadata checked 2026-12-07}
-}
-
-@article{coelho2016mase,
-  title = {MASE-BDI: agent-based simulator for environmental land change with efficient and parallel auto-tuning},
-  author = {Coelho, Cássio G. C. and Abreu, Carolina G. and Ramos, Rafael M. and Mendes, Aldo H. D. and Teodoro, George and Ralha, Célia G.},
-  year = {2016},
-  journal = {Applied Intelligence},
-  volume = {45},
-  number = {3},
-  pages = {904--922},
-  doi = {10.1007/s10489-016-0797-8},
-  note = {Not in the reference library. Tool: MASE-BDI (mase-bdi). Metadata checked 2026-12-07}
 }
 
 @article{merow2022operationalizing,
@@ -8841,6 +9532,15 @@ quality assessment data},
   note = {In the reference library (Zotero key foster2021mbhdesign). Tool: MBHdesign (mbhdesign). Metadata checked 2026-12-07}
 }
 
+@techreport{anon2001x,
+  title = {},
+  author = {},
+  year = {2001},
+  institution = {USDA Forest Service General Technical Report},
+  doi = {10.2737/pnw-gtr-508},
+  note = {Not in the reference library. Tool: MC2 (mc2). Metadata checked 2026-12-07}
+}
+
 @article{klinges2022mcera,
   title = {mcera5
                     : Driving microclimate models with ERA5 global gridded climate data},
@@ -8938,6 +9638,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: memgene (memgene). Metadata checked 2026-12-07}
 }
 
+@article{anonxh,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1111/faf.12726},
+  note = {Not in the reference library. Tool: MERA (Method Evaluation and Risk Assessment) (mera). Metadata checked 2026-12-07}
+}
+
 @misc{allgayer2022mermade,
   title = {MerMADE: Coupled biophysical, eco-evolutionary modelling for predicting population dynamics, movement and dispersal evolution in the marine environment},
   author = {Allgayer, Rebekka L and Fernandes, Paul G and Wright, Peter J and Travis, Justin MJ},
@@ -8986,6 +9695,15 @@ quality assessment data},
   pages = {1354--1361},
   doi = {10.1002/eap.1739},
   note = {Not in the reference library. Tool: metacapa (metacapa). Metadata checked 2026-12-07}
+}
+
+@article{anonxi,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1101/2019.12.30.890921},
+  note = {Not in the reference library. Tool: MetaConnect (metaconnect). Metadata checked 2026-12-07}
 }
 
 @article{anderson2015portfolio,
@@ -9053,6 +9771,18 @@ quality assessment data},
   pages = {40--44},
   doi = {10.1016/j.envsoft.2016.03.007},
   note = {Not in the reference library. Tool: MetaLandSim (metalandsim). Metadata checked 2026-12-07}
+}
+
+@article{soularue2019metapop,
+  title = {Metapop: An individual‐based model for simulating the evolution of tree populations in spatially and temporally heterogeneous landscapes},
+  author = {Soularue, Jean‐Paul and Thöni, Armel and Arnoux, Léo and Le Corre, Valérie and Kremer, Antoine},
+  year = {2019},
+  journal = {Molecular Ecology Resources},
+  volume = {19},
+  number = {1},
+  pages = {296--305},
+  doi = {10.1111/1755-0998.12958},
+  note = {Not in the reference library. Tool: Metapop (metapop-tree-populations). Metadata checked 2026-12-07}
 }
 
 @article{perez-figueroa2008metapop,
@@ -9256,6 +9986,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: Mikrubi (mikrubi). Metadata checked 2026-12-07}
 }
 
+@article{boumans2015the,
+  title = {The Multiscale Integrated Model of Ecosystem Services (MIMES): Simulating the interactions of coupled human and natural systems},
+  author = {Boumans, Roelof and Roman, Joe and Altman, Irit and Kaufman, Les},
+  year = {2015},
+  journal = {Ecosystem Services},
+  volume = {12},
+  pages = {30--41},
+  doi = {10.1016/j.ecoser.2015.01.004},
+  note = {Not in the reference library. Tool: MIMES (mimes). Metadata checked 2026-12-07}
+}
+
 @article{rotllan-puig2021determining,
   title = {Determining the minimal background area for species distribution models: MinBAR package},
   author = {Rotllan-Puig, Xavier and Traveset, Anna},
@@ -9347,6 +10088,18 @@ quality assessment data},
   pages = {1121--1125},
   doi = {10.1111/2041-210X.12256},
   note = {Not in the reference library. Tool: mizer (mizer). Metadata checked 2026-12-07}
+}
+
+@article{tracey2014movement,
+  title = {Movement-Based Estimation and Visualization of Space Use in 3D for Wildlife Ecology and Conservation},
+  author = {Tracey, Jeff A. and Sheppard, James and Zhu, Jun and Wei, Fuwen and Swaisgood, Ronald R. and Fisher, Robert N.},
+  year = {2014},
+  journal = {PLoS ONE},
+  volume = {9},
+  number = {7},
+  pages = {e101205},
+  doi = {10.1371/journal.pone.0101205},
+  note = {Not in the reference library. Tool: mkde (mkde). Metadata checked 2026-12-07}
 }
 
 @misc{pranavkulkarni2025epipandit,
@@ -9522,6 +10275,17 @@ quality assessment data},
   pages = {122},
   doi = {10.32614/rj-2018-019},
   note = {Not in the reference library. Tool: mopa (mopa). Metadata checked 2026-12-07}
+}
+
+@article{rocabert2024accounting,
+  title = {Accounting for the topology of road networks to better explain human‐mediated dispersal in terrestrial landscapes},
+  author = {Rocabert, Charles and Fenet, Serge and Kaufmann, Bernard and Gippet, Jérôme M. W.},
+  year = {2024},
+  journal = {Ecography},
+  volume = {2024},
+  number = {3},
+  doi = {10.1111/ecog.07068},
+  note = {Not in the reference library. Tool: MoRIS (moris). Metadata checked 2026-12-07}
 }
 
 @article{remmel2022extending,
@@ -9822,6 +10586,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: msomgom (msomgom). Metadata checked 2026-12-07}
 }
 
+@article{abspoel2021communicating,
+  title = {Communicating Maritime Spatial Planning: The MSP Challenge approach},
+  author = {Abspoel, Lodewijk and Mayer, Igor and Keijser, Xander and Warmelink, Harald and Fairgrieve, Rhona and Ripken, Malena and Abramic, Andrej and Kannen, Andreas and Cormier, Roland and Kidd, Sue},
+  year = {2021},
+  journal = {Marine Policy},
+  volume = {132},
+  pages = {103486},
+  doi = {10.1016/j.marpol.2019.02.057},
+  note = {Not in the reference library. Tool: MSP Challenge (msp-challenge). Metadata checked 2026-12-07}
+}
+
 @misc{charlesmartin2015mspva,
   title = {msPVA: Initial release},
   author = {Charles Martin},
@@ -9863,11 +10638,14 @@ quality assessment data},
   note = {Not in the reference library. Tool: multAbund (multabund). Metadata checked 2026-12-07}
 }
 
-@article{anon2005x,
-  title = {},
-  author = {},
+@article{moffett2005multcsync,
+  title = {MultCSync: a software package for incorporating multiple criteria in conservation planning},
+  author = {Moffett, Alexander and Garson, Justin and Sarkar, Sahotra},
   year = {2005},
   journal = {Environmental Modelling \& Software},
+  volume = {20},
+  number = {10},
+  pages = {1315--1322},
   doi = {10.1016/j.envsoft.2004.10.001},
   note = {Not in the reference library. Tool: MultCSync (multcsync). Metadata checked 2026-12-07}
 }
@@ -10074,6 +10852,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: n2khab (n2khab). Metadata checked 2026-12-07}
 }
 
+@article{anonxj,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1287/inte.2015.0822},
+  note = {Not in the reference library. Tool: Native Prairie Adaptive Management decision support tool (native-prairie-adaptive-management-tool). Metadata checked 2026-12-07}
+}
+
 @article{poisot2025ncbitaxonomy,
   title = {NCBITaxonomy.jl: rapid biological names finding and reconciliation},
   author = {Poisot, Timothée and Gibb, Rory and Ryan, Sadie J. and Carlson, Colin J.},
@@ -10116,6 +10903,18 @@ quality assessment data},
   pages = {1237--1246},
   doi = {10.1111/2041-210X.13451},
   note = {Not in the reference library. Tool: necsim (necsim). Metadata checked 2026-12-07}
+}
+
+@article{twery2005ned,
+  title = {NED-2: A decision support system for integrated forest ecosystem management},
+  author = {Twery, Mark J. and Knopp, Peter D. and Thomasma, Scott A. and Rauscher, H. Michael and Nute, Donald E. and Potter, Walter D. and Maier, Frederick and Wang, Jin and Dass, Mayukh and Uchiyama, Hajime and Glende, Astrid and Hoffman, Robin E.},
+  year = {2005},
+  journal = {Computers and Electronics in Agriculture},
+  volume = {49},
+  number = {1},
+  pages = {24--43},
+  doi = {10.1016/j.compag.2005.03.001},
+  note = {Not in the reference library. Tool: NED-2 (ned-2). Metadata checked 2026-12-07}
 }
 
 @article{guillaume2006nemo,
@@ -10181,6 +10980,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: NetLogo (netlogo). Metadata checked 2026-12-07}
 }
 
+@article{bauduin2019netlogor,
+  title = {NetLogoR: a package to build and run spatially explicit agent‐based models in R},
+  author = {Bauduin, Sarah and McIntire, Eliot J. B. and Chubaty, Alex M.},
+  year = {2019},
+  journal = {Ecography},
+  volume = {42},
+  number = {11},
+  pages = {1841--1849},
+  doi = {10.1111/ecog.04516},
+  note = {Not in the reference library. Tool: NetLogoR (netlogor). Metadata checked 2026-12-07}
+}
+
 @article{henzler2026coupling,
   title = {Coupling agent-based and InVEST® models for spatio-temporal simulation of land-use change effects on ecosystem services},
   author = {Henzler, Julia and Beyer, Nils and Hanß, Sebastian and Fiedler, Sebastian and Simpkins, Craig Eric and Wiegand, Kerstin},
@@ -10203,6 +11014,18 @@ quality assessment data},
   pages = {1952--1966},
   doi = {10.1111/2041-210x.14126},
   note = {Not in the reference library. Tool: NetworkExtinction (networkextinction). Metadata checked 2026-12-07}
+}
+
+@article{o'hanley2009neuralensembles,
+  title = {NeuralEnsembles: a neural network based ensemble forecasting program for habitat and bioclimatic suitability analysis},
+  author = {O'Hanley, Jesse R.},
+  year = {2009},
+  journal = {Ecography},
+  volume = {32},
+  number = {1},
+  pages = {89--93},
+  doi = {10.1111/j.1600-0587.2008.05601.x},
+  note = {Not in the reference library. Tool: NeuralEnsembles (neuralensembles). Metadata checked 2026-12-07}
 }
 
 @article{etherington2014nlmpy,
@@ -10318,16 +11141,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: nilsier (nilsier). Metadata checked 2026-12-07}
 }
 
-@article{turek2016efficient,
-  title = {Efficient Markov chain Monte Carlo sampling for hierarchical hidden Markov models},
-  author = {Turek, Daniel and de Valpine, Perry and Paciorek, Christopher J.},
-  year = {2016},
-  journal = {Environmental and Ecological Statistics},
-  volume = {23},
-  number = {4},
-  pages = {549--564},
-  doi = {10.1007/s10651-016-0353-z},
-  note = {Not in the reference library. Tool: nimbleEcology (nimbleecology). Metadata checked 2026-12-07}
+@article{turek2021efficient,
+  title = {Efficient estimation of large‐scale spatial capture–recapture models},
+  author = {Turek, Daniel and Milleret, Cyril and Ergon, Torbjørn and Brøseth, Henrik and Dupont, Pierre and Bischof, Richard and de Valpine, Perry},
+  year = {2021},
+  journal = {Ecosphere},
+  volume = {12},
+  number = {2},
+  doi = {10.1002/ecs2.3385},
+  note = {Not in the reference library. Tool: nimbleSCR (nimblescr). Metadata checked 2026-12-07}
 }
 
 @article{gandaho2024nimo,
@@ -10349,6 +11171,15 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.18675992},
   note = {Not in the reference library. Tool: NIOP-S (niop-s). Metadata checked 2026-12-07}
+}
+
+@misc{rudd2026calibrating,
+  title = {Calibrating recovery aspiration: a reverse-timeline framework for the economics of aquatic non-indigenous species control},
+  author = {Rudd, Murray},
+  year = {2026},
+  howpublished = {SSRN},
+  doi = {10.2139/ssrn.6564163},
+  note = {Not in the reference library. Tool: NIS control economics model (nis-control-economics-model). Metadata checked 2026-12-07}
 }
 
 @article{salecker2019the,
@@ -10422,6 +11253,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: nupoint (nupoint). Metadata checked 2026-12-07}
 }
 
+@misc{lee2021nzffdr,
+  title = {nzffdr: an R package to import, clean and update data from the New Zealand Freshwater Fish Database},
+  author = {Lee, Finnbar and Young, Nick},
+  year = {2021},
+  howpublished = {bioRxiv},
+  doi = {10.1101/2021.06.22.449519},
+  note = {Not in the reference library. Tool: nzffdr (nzffdr). Metadata checked 2026-12-07}
+}
+
 @misc{tylar2026marinebon,
   title = {marinebon/obisindicators: manuscript snapshot},
   author = {Tylar and Ben Best and Mathew Biddle and Max Grover and Abby Benson},
@@ -10456,6 +11296,18 @@ quality assessment data},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.obm},
   note = {Not in the reference library. Tool: obm (obm). Metadata checked 2026-12-07}
+}
+
+@article{banner2018improving,
+  title = {Improving geographically extensive acoustic survey designs for modeling species occurrence with imperfect detection and misidentification},
+  author = {Banner, Katharine M. and Irvine, Kathryn M. and Rodhouse, Thomas J. and Wright, Wilson J. and Rodriguez, Rogelio M. and Litt, Andrea R.},
+  year = {2018},
+  journal = {Ecology and Evolution},
+  volume = {8},
+  number = {12},
+  pages = {6144--6156},
+  doi = {10.1002/ece3.4162},
+  note = {Not in the reference library. Tool: OCacoustic (ocacoustic). Metadata checked 2026-12-07}
 }
 
 @article{owens2021occcite,
@@ -10523,6 +11375,18 @@ quality assessment data},
   volume = {5},
   doi = {10.24072/pcjournal.589},
   note = {Not in the reference library. Tool: OccurrencesInterface (occurrencesinterface). Metadata checked 2026-12-07}
+}
+
+@article{verbruggen2013improving,
+  title = {Improving Transferability of Introduced Species’ Distribution Models: New Tools to Forecast the Spread of a Highly Invasive Seaweed},
+  author = {Verbruggen, Heroen and Tyberghein, Lennert and Belton, Gareth S. and Mineur, Frederic and Jueterbock, Alexander and Hoarau, Galice and Gurgel, C. Frederico D. and De Clerck, Olivier},
+  year = {2013},
+  journal = {PLoS ONE},
+  volume = {8},
+  number = {6},
+  pages = {e68337},
+  doi = {10.1371/journal.pone.0068337},
+  note = {Not in the reference library. Tool: OccurrenceThinner (occurrencethinner). Metadata checked 2026-12-07}
 }
 
 @article{pinsky2013marine,
@@ -10890,6 +11754,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: optimx (optimx). Metadata checked 2026-12-07}
 }
 
+@article{wellmann2019optimum,
+  title = {Optimum contribution selection for animal breeding and conservation: the R package optiSel},
+  author = {Wellmann, Robin},
+  year = {2019},
+  journal = {BMC Bioinformatics},
+  volume = {20},
+  number = {1},
+  doi = {10.1186/s12859-018-2450-5},
+  note = {Not in the reference library. Tool: optiSel (optisel). Metadata checked 2026-12-07}
+}
+
 @article{camaclang2022predicting,
   title = {Predicting the optimal amount of time to spend learning before designating protected habitat for threatened species},
   author = {Camaclang, Abbey E. and Chadès, Iadine and Martin, Tara G. and Possingham, Hugh P.},
@@ -11019,6 +11894,26 @@ quality assessment data},
   pages = {1348--1358},
   doi = {10.1111/ecog.03031},
   note = {Not in the reference library. Tool: PaleoView (paleoview). Metadata checked 2026-12-07}
+}
+
+@article{gret-regamey2017integrating,
+  title = {Integrating ecosystem services into spatial planning—A spatial decision support tool},
+  author = {Grêt-Regamey, Adrienne and Altwegg, Jürg and Sirén, Elina A. and van Strien, Maarten J. and Weibel, Bettina},
+  year = {2017},
+  journal = {Landscape and Urban Planning},
+  volume = {165},
+  pages = {206--219},
+  doi = {10.1016/j.landurbplan.2016.05.003},
+  note = {Not in the reference library. Tool: PALM (palm). Metadata checked 2026-12-07}
+}
+
+@article{anonxk,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1177/15578666261481955},
+  note = {Not in the reference library. Tool: PaNDA (panda). Metadata checked 2026-12-07}
 }
 
 @article{pelorosso2017pandora,
@@ -11348,6 +12243,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: photosearcher (photosearcher). Metadata checked 2026-12-07}
 }
 
+@article{fattorini2014a,
+  title = {A permutation-based combination of sign tests for assessing habitat selection},
+  author = {Fattorini, Lorenzo and Pisani, Caterina and Riga, Francesco and Zaccaroni, Marco},
+  year = {2014},
+  journal = {Environmental and Ecological Statistics},
+  volume = {21},
+  number = {2},
+  pages = {161--187},
+  doi = {10.1007/s10651-013-0250-7},
+  note = {Not in the reference library. Tool: phuassess (phuassess). Metadata checked 2026-12-07}
+}
+
 @incollection{asensio2020phyfire,
   title = {PhyFire: An Online GIS-Integrated Wildfire Spread Simulation Tool Based on a Semiphysical Model},
   author = {Asensio, M. I. and Ferragut, L. and Álvarez, D. and Laiz, P. and Cascón, J. M. and Prieto, D. and Pagnini, G.},
@@ -11523,6 +12430,16 @@ quality assessment data},
   note = {Not in the reference library. Tool: plantTracker (planttracker). Metadata checked 2026-12-07}
 }
 
+@article{kotta2025assisting,
+  title = {Assisting Coastal and Marine Governance: Enhancing Decision Support Through Digital Tools for Cumulative Impact Assessment},
+  author = {Kotta, Jonne and Douguet, Jean-Marc and Vollmer, Elis and Fetissov, Mihhail and Furlan, Elisa and Grassi, Gea and Zennaro, Federica and Pagan, Hector Charles and Orav-Kotta, Helen},
+  year = {2025},
+  journal = {Ocean and Society},
+  volume = {2},
+  doi = {10.17645/oas.10300},
+  note = {Not in the reference library. Tool: PlanWise4Blue (planwise4blue). Metadata checked 2026-12-07}
+}
+
 @article{brewer2016plateau,
   title = {Plateau: a new method for ecologically plausible climate envelopes for species distribution modelling},
   author = {Brewer, Mark J. and O'Hara, Robert B. and Anderson, Barbara J. and Ohlemüller, Ralf},
@@ -11694,13 +12611,16 @@ quality assessment data},
   note = {Not in the reference library. Tool: pop.wolf (pop-wolf). Metadata checked 2026-12-07}
 }
 
-@misc{su2008rjags,
-  title = {R2jags: Using R to Run 'JAGS'},
-  author = {Su, Yu-Sung and Yajima, Masanao},
-  year = {2008},
-  howpublished = {CRAN: Contributed Packages},
-  doi = {10.32614/cran.package.r2jags},
-  note = {Not in the reference library. Tool: popbayes (popbayes). Metadata checked 2026-12-07}
+@article{arnason1999using,
+  title = {Using POPAN-5 to analyse banding data},
+  author = {Arnason, A. Neil and Schwarz, Carl J.},
+  year = {1999},
+  journal = {Bird Study},
+  volume = {46},
+  number = {sup1},
+  pages = {S157--S168},
+  doi = {10.1080/00063659909477242},
+  note = {Not in the reference library. Tool: POPAN (popan). Metadata checked 2026-12-07}
 }
 
 @article{stubben2007estimating,
@@ -11741,16 +12661,16 @@ quality assessment data},
   note = {Not in the reference library. Tool: PopGenReport (popgenreport). Metadata checked 2026-12-07}
 }
 
-@article{massatti2022spatially,
-  title = {Spatially explicit management of genetic diversity using ancestry probability surfaces},
-  author = {Massatti, Rob and Winkler, Daniel E.},
-  year = {2022},
-  journal = {Methods in Ecology and Evolution},
-  volume = {13},
-  number = {12},
-  pages = {2668--2681},
-  doi = {10.1111/2041-210x.13902},
-  note = {Not in the reference library. Tool: popmaps2 (popmaps2). Metadata checked 2026-12-07}
+@article{eraud2021popharvest,
+  title = {popharvest: An R package to assess the sustainability of harvesting regimes of bird populations},
+  author = {Eraud, Cyril and Devaux, Tiphaine and Villers, Alexandre and Johnson, Fred A. and Francesiaz, Charlotte},
+  year = {2021},
+  journal = {Ecology and Evolution},
+  volume = {11},
+  number = {23},
+  pages = {16562--16571},
+  doi = {10.1002/ece3.8212},
+  note = {Not in the reference library. Tool: popharvest (popharvest). Metadata checked 2026-12-07}
 }
 
 @article{jones2021iteratively,
@@ -11796,21 +12716,9 @@ quality assessment data},
   note = {Not in the reference library. Tool: Population_Connectivity (population-connectivity). Metadata checked 2026-12-07}
 }
 
-@article{hyndman2015statistical,
-  title = {Statistical issues with using herbarium data for the estimation of invasion lag-phases},
-  author = {Hyndman, R. J. and Mesgaran, M. B. and Cousens, R. D.},
-  year = {2015},
-  journal = {Biological Invasions},
-  volume = {17},
-  number = {12},
-  pages = {3371--3381},
-  doi = {10.1007/s10530-015-0962-8},
-  note = {Not in the reference library. Tool: PopulationGrowthR (populationgrowthr). Metadata checked 2026-12-07}
-}
-
 @misc{ando2012optimal,
-  title = {},
-  author = {},
+  title = {portn: Portfolio Analysis for Nature},
+  author = {Yun, Seong},
   year = {2023},
   howpublished = {CRAN},
   doi = {10.32614/CRAN.package.portn},
@@ -11873,6 +12781,18 @@ quality assessment data},
   pages = {4771},
   doi = {10.21105/joss.04771},
   note = {Not in the reference library. Tool: ppmData (ppmdata). Metadata checked 2026-12-07}
+}
+
+@article{stralberg2011evaluating,
+  title = {Evaluating Tidal Marsh Sustainability in the Face of Sea-Level Rise: A Hybrid Modeling Approach Applied to San Francisco Bay},
+  author = {Stralberg, Diana and Brennan, Matthew and Callaway, John C. and Wood, Julian K. and Schile, Lisa M. and Jongsomjit, Dennis and Kelly, Maggi and Parker, V. Thomas and Crooks, Stephen},
+  year = {2011},
+  journal = {PLoS ONE},
+  volume = {6},
+  number = {11},
+  pages = {e27388},
+  doi = {10.1371/journal.pone.0027388},
+  note = {Not in the reference library. Tool: PRBO San Francisco Bay Sea-Level Rise decision support tool (prbo-sf-bay-sea-level-rise-tool). Metadata checked 2026-12-07}
 }
 
 @misc{nikolavdjokic995-ctrl2026nikolavdjokic,
@@ -11969,10 +12889,13 @@ quality assessment data},
 }
 
 @article{salgadorojas2025optimising,
-  title = {},
-  author = {},
+  title = {Optimising management against dynamic threats: A spatially explicit approach based on integer programming},
+  author = {Salgado‐Rojas, José and Hermoso, Virgilio and Álvarez‐Miranda, Eduardo},
   year = {2025},
   journal = {Methods in Ecology and Evolution},
+  volume = {16},
+  number = {8},
+  pages = {1868--1885},
   doi = {10.1111/2041-210x.70092},
   note = {In the reference library (Zotero key salgadorojas2025optimising). Tool: prioriactionsDynamics (prioriactionsdynamics). Metadata checked 2026-12-07}
 }
@@ -11995,6 +12918,15 @@ quality assessment data},
   howpublished = {CRAN: Contributed Packages},
   doi = {10.32614/CRAN.package.prioritizrdata},
   note = {Not in the reference library. Tool: prioritizrdata (prioritizrdata). Metadata checked 2026-12-07}
+}
+
+@misc{anon2026xe,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.23535491},
+  note = {Not in the reference library. Tool: PriorityCheck (prioritycheck). Metadata checked 2026-12-07}
 }
 
 @article{cattarino2018information,
@@ -12087,6 +13019,15 @@ quality assessment data},
   pages = {1656--1664},
   doi = {10.1111/j.1600-0706.2011.20010.x},
   note = {Not in the reference library. Tool: PVAClone (pvaclone). Metadata checked 2026-12-07}
+}
+
+@article{anonxl,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.5281/zenodo.7086388},
+  note = {Not in the reference library. Tool: pyBRAT (Beaver Restoration Assessment Tool) (pybrat). Metadata checked 2026-12-07}
 }
 
 @article{zhang2022pyclkde,
@@ -12269,6 +13210,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: QIASdetection (aquatic-invasive-plant-remote-sensing-gis-application). Metadata checked 2026-12-07}
 }
 
+@misc{anon2026xf,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.20259145},
+  note = {Not in the reference library. Tool: QMaxent (qmaxent). Metadata checked 2026-12-07}
+}
+
 @article{rosace2025streamlining,
   title = {Streamlining Pest Risk Assessment: The qPRAentry R Package for Assessing Potential Pest Entry},
   author = {Rosace, Maria Chiara and Vicent, Antonio and Crotta, Matteo and Czwienczek, Ewelina and Makowski, David and Rossi, Vittorio and Cendoya, Martina},
@@ -12386,6 +13336,27 @@ quality assessment data},
   note = {Not in the reference library. Tool: RAMAS (ramas). Metadata checked 2026-12-07}
 }
 
+@article{stanbrook-buyer2024economic,
+  title = {Economic value of dung removal by dung beetles in US sub-tropical pastures},
+  author = {Stanbrook-Buyer, Roisin and Bhat, Mahadev and King, Joshua R.},
+  year = {2024},
+  journal = {Basic and Applied Ecology},
+  volume = {79},
+  pages = {123--130},
+  doi = {10.1016/j.baae.2024.07.001},
+  note = {Not in the reference library. Tool: RancheR (rancher-dung-beetles). Metadata checked 2026-12-07}
+}
+
+@article{george2023range,
+  title = {Range Mapper: An Adaptable Process for Making and Using Interactive, Animated Web Maps of Late-Quaternary Open Paleoecological Data},
+  author = {George, Adrian K. and Roth, Robert E. and Widell, Sydney and Williams, John W.},
+  year = {2023},
+  journal = {Open Quaternary},
+  volume = {9},
+  doi = {10.5334/oq.114},
+  note = {Not in the reference library. Tool: Range Mapper (range-mapper). Metadata checked 2026-12-07}
+}
+
 @article{davisrabosky2016coral,
   title = {Coral snakes predict the evolution of mimicry across New World snakes},
   author = {Davis Rabosky, Alison R. and Cox, Christian L. and Rabosky, Daniel L. and Title, Pascal O. and Holmes, Iris A. and Feldman, Anat and McGuire, Jimmy A.},
@@ -12429,6 +13400,18 @@ quality assessment data},
   pages = {1912--1924},
   doi = {10.1111/geb.12993},
   note = {Not in the reference library. Tool: rangeModelMetadata (rangemodelmetadata). Metadata checked 2026-12-07}
+}
+
+@article{bocedi2014rangeshifter,
+  title = {RangeShifter: a platform for modelling spatial eco‐evolutionary dynamics and species' responses to environmental changes},
+  author = {Bocedi, Greta and Palmer, Stephen C.F. and Pe'er, Guy and Heikkinen, Risto K. and Matsinos, Yiannis G. and Watts, Kevin and Travis, Justin M.J.},
+  year = {2014},
+  journal = {Methods in Ecology and Evolution},
+  volume = {5},
+  number = {4},
+  pages = {388--396},
+  doi = {10.1111/2041-210X.12162},
+  note = {Not in the reference library. Tool: RangeShifter (rangeshifter). Metadata checked 2026-12-07}
 }
 
 @article{malchow2021rangeshiftr,
@@ -12488,6 +13471,18 @@ quality assessment data},
   pages = {109526},
   doi = {10.1016/j.ecolmodel.2021.109526},
   note = {Not in the reference library. Tool: raretrans (raretrans). Metadata checked 2026-12-07}
+}
+
+@article{leroy2012improving,
+  title = {Improving occurrence‐based rarity metrics in conservation studies by including multiple rarity cut‐off points},
+  author = {LEROY, BORIS and PETILLON, JULIEN and GALLON, REGIS and CANARD, ALAIN and YSNEL, FREDERIC},
+  year = {2012},
+  journal = {Insect Conservation and Diversity},
+  volume = {5},
+  number = {2},
+  pages = {159--168},
+  doi = {10.1111/j.1752-4598.2011.00148.x},
+  note = {Not in the reference library. Tool: Rarity (rarity). Metadata checked 2026-12-07}
 }
 
 @misc{schipanski2026ensemble,
@@ -12645,6 +13640,27 @@ quality assessment data},
   note = {In the reference library (Zotero key oehri2024rapid). Tool: Reconnect (reconnect). Metadata checked 2026-12-07}
 }
 
+@article{gerber2018endangered,
+  title = {Endangered species recovery: A resource allocation problem},
+  author = {Gerber, Leah R. and Runge, Michael C. and Maloney, Richard F. and Iacona, Gwenllian D. and Drew, C. Ashton and Avery-Gomm, Stephanie and Brazill-Boast, James and Crouse, Deborah and Epanchin-Niell, Rebecca S. and Hall, Sarah B. and Maguire, Lynn A. and Male, Tim and Morgan, Don and Newman, Jeff and Possingham, Hugh P. and Rumpff, Libby and Weiss, Katherine C. B. and Wilson, Robyn S. and Zablan, Marilet A.},
+  year = {2018},
+  journal = {Science},
+  volume = {362},
+  number = {6412},
+  pages = {284--286},
+  doi = {10.1126/science.aat8434},
+  note = {Not in the reference library. Tool: Recovery Explorer (recovery-explorer). Metadata checked 2026-12-07}
+}
+
+@misc{menegon2016open,
+  title = {Open source tools to support Integrated Coastal Management and Maritime Spatial Planning},
+  author = {Menegon, Stefano and Sarretta, Alessandro and Barbanti, Andrea and Gissi, Elena and Venier, Chiara},
+  year = {2016},
+  howpublished = {PeerJ Preprints},
+  doi = {10.7287/peerj.preprints.2245v2},
+  note = {Not in the reference library. Tool: RectifiedGrid (rectifiedgrid). Metadata checked 2026-12-07}
+}
+
 @article{bracis2018revisitation,
   title = {Revisitation analysis uncovers spatio‐temporal patterns in animal movement data},
   author = {Bracis, Chloe and Bildstein, Keith L. and Mueller, Thomas},
@@ -12665,6 +13681,15 @@ quality assessment data},
   volume = {5},
   doi = {10.3897/bdj.5.e20530},
   note = {Not in the reference library. Tool: red (red). Metadata checked 2026-12-07}
+}
+
+@techreport{walters2011a,
+  title = {A Decision Support System for Identifying and Ranking Critical Habitat Parcels on and in the Vicinity of Department of Defense Installations},
+  author = {Walters, Jeffrey R. and Baldassaro, Paige and Convery, Ken M. and McGregor, Ross and Crowler, Larry B. and Priddy, Jeffery A. and Kessler, Dylan C. and Tweddale, Scott A.},
+  year = {2011},
+  institution = {Strategic Environmental Research and Development Program},
+  doi = {10.21236/ada575264},
+  note = {Not in the reference library. Tool: Red-cockaded Woodpecker Habitat Parcel Decision Support System (rcw-habitat-parcel-dss). Metadata checked 2026-12-07}
 }
 
 @misc{santosandrade2023redbookperu,
@@ -12697,6 +13722,15 @@ quality assessment data},
   number = {1},
   doi = {10.1038/s42003-024-06970-4},
   note = {Not in the reference library. Tool: Reef Adapt (reef-adapt). Metadata checked 2026-12-07}
+}
+
+@misc{anon2026xg,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.24532898},
+  note = {Not in the reference library. Tool: Reef Restoration Prioritisation Tool (reef-restoration-prioritisation-tool). Metadata checked 2026-12-07}
 }
 
 @article{bozec2021cumulative,
@@ -12815,6 +13849,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: reptiledbr (reptiledbr). Metadata checked 2026-12-07}
 }
 
+@article{anon2020x,
+  title = {},
+  author = {},
+  year = {2020},
+  journal = {Molecular Ecology Resources},
+  doi = {10.1111/1755-0998.13127},
+  note = {Not in the reference library. Tool: ResDisMapper (resdismapper). Metadata checked 2026-12-07}
+}
+
 @misc{mohedano-munoz2026reserbugs,
   title = {reserBUGS: A reservoir computing framework for probabilistic forecasting of ecological abundance time series},
   author = {Mohedano-Muñoz, Miguel A. and Galeano, Javier and Pastor, Juan M. and de Aledo, Julia G. and Bartomeus, Ignasi and Allen-Perkins, Alfonso},
@@ -12896,6 +13939,15 @@ quality assessment data},
   note = {In the reference library (Zotero key justeauallaire2023restoptr). Tool: restoptr (restoptr). Metadata checked 2026-12-07}
 }
 
+@article{anonxm,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.5281/zenodo.22916831},
+  note = {Not in the reference library. Tool: Restoration Site Finder (RSF) (restoration-site-finder). Metadata checked 2026-12-07}
+}
+
 @article{rossetto2018restore,
   title = {Restore and Renew: a genomics‐era framework for species provenance delimitation},
   author = {Rossetto, Maurizio and Bragg, Jason and Kilian, Andrzej and McPherson, Hannah and van der Merwe, Marlien and Wilson, Peter D.},
@@ -12906,6 +13958,15 @@ quality assessment data},
   pages = {538--548},
   doi = {10.1111/rec.12898},
   note = {Not in the reference library. Tool: Restore and Renew (restore-and-renew). Metadata checked 2026-12-07}
+}
+
+@inproceedings{anon2025x,
+  title = {},
+  author = {},
+  year = {2025},
+  booktitle = {},
+  doi = {10.5194/ems2025-542},
+  note = {Not in the reference library. Tool: Restore4Life Wetland DSS (restore4life-wetland-dss). Metadata checked 2026-12-07}
 }
 
 @techreport{oda2026re,
@@ -12940,18 +14001,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: rfishbase (rfishbase). Metadata checked 2026-12-07}
 }
 
-@article{justeauallaire2022fragmented,
-  title = {Fragmented landscape generator (flsgen): A neutral landscape generator with control of landscape structure and fragmentation indices},
-  author = {Justeau‐Allaire, Dimitri and Blanchard, Grégoire and Ibanez, Thomas and Lorca, Xavier and Vieilledent, Ghislain and Birnbaum, Philippe},
-  year = {2022},
-  journal = {Methods in Ecology and Evolution},
-  volume = {13},
-  number = {7},
-  pages = {1412--1420},
-  doi = {10.1111/2041-210x.13859},
-  note = {In the reference library (Zotero key justeauallaire2022fragmented). Tool: rflsgen (rflsgen). Metadata checked 2026-12-07}
-}
-
 @article{heidarighahfarrokhi2026a,
   title = {A Functional Diversity Approach to Assessing Rangeland Health and Condition},
   author = {Heidari Ghahfarrokhi, Zahra and Tahmasebi, Pejman and Naghipour, Ali Asghar},
@@ -12977,6 +14026,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: rhr (rhr). Metadata checked 2026-12-07}
 }
 
+@article{anonxn,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.21105/joss.05436},
+  note = {Not in the reference library. Tool: Right whale management Shiny tools (right-whale-management-shiny-tools). Metadata checked 2026-12-07}
+}
+
 @misc{barve2013rinat,
   title = {rinat: Access 'iNaturalist' Data Through APIs},
   author = {Barve, Vijay and Hart, Edmund},
@@ -12993,6 +14051,18 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.6670011},
   note = {Not in the reference library. Tool: riskmapjnr (riskmapjnr). Metadata checked 2026-12-07}
+}
+
+@article{froese2019rapid,
+  title = {Rapid spatial risk modelling for management of early weed invasions: Balancing ecological complexity and operational needs},
+  author = {Froese, Jens G. and Pearse, Alan R. and Hamilton, Grant},
+  year = {2019},
+  journal = {Methods in Ecology and Evolution},
+  volume = {10},
+  number = {12},
+  pages = {2105--2117},
+  doi = {10.1111/2041-210X.13284},
+  note = {Not in the reference library. Tool: riskmapr (riskmapr). Metadata checked 2026-12-07}
 }
 
 @misc{conti2025ritalic,
@@ -13045,6 +14115,15 @@ quality assessment data},
   pages = {181--197},
   doi = {10.1111/j.1442-9993.1995.tb00531.x},
   note = {Not in the reference library. Tool: RIVPACS (rivpacs). Metadata checked 2026-12-07}
+}
+
+@article{anonxo,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1111/ecog.04192},
+  note = {Not in the reference library. Tool: RivTool (rivtool). Metadata checked 2026-12-07}
 }
 
 @misc{anon2023rlandfire,
@@ -13249,6 +14328,17 @@ quality assessment data},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.23261166},
   note = {Not in the reference library. Tool: RSA Landscape Planning Tool (rsa-landscape-planning-tool). Metadata checked 2026-12-07}
+}
+
+@article{faulkner2026an,
+  title = {An automated workflow to standardise taxon names for South African alien species lists},
+  author = {Faulkner, Katelyn},
+  year = {2026},
+  journal = {African Biodiversity \& Conservation},
+  volume = {56},
+  number = {2},
+  doi = {10.38201/abc.v56.2.a2},
+  note = {Not in the reference library. Tool: rsa-ans-workflow (rsa-ans-workflow). Metadata checked 2026-12-07}
 }
 
 @misc{prentius2025rsamplr,
@@ -13490,6 +14580,27 @@ quality assessment data},
   pages = {518--527},
   doi = {10.1111/ecog.04891},
   note = {Not in the reference library. Tool: samc (samc). Metadata checked 2026-12-07}
+}
+
+@article{bravo2025sample,
+  title = {SAMPLE
+                    : An R Package to Estimate Sampling Effort for Species' Occurrence Rates},
+  author = {Bravo, Henrique and Ben Chehida, Yacine and van der Meij, Sancia E. T.},
+  year = {2025},
+  journal = {Ecology and Evolution},
+  volume = {15},
+  number = {4},
+  doi = {10.1002/ece3.70998},
+  note = {Not in the reference library. Tool: SAMPLE (sample). Metadata checked 2026-12-07}
+}
+
+@article{anonxp,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1073/pnas.2507202122},
+  note = {Not in the reference library. Tool: Sample Allocation Model (sample-allocation-model). Metadata checked 2026-12-07}
 }
 
 @article{syme2026sampley,
@@ -13980,18 +15091,6 @@ quality assessment data},
   note = {Not in the reference library. Tool: shadia (shadia). Metadata checked 2026-12-07}
 }
 
-@article{may2013metacommunity,
-  title = {Metacommunity, mainland‐island system or island communities? Assessing the regional dynamics of plant communities in a fragmented landscape},
-  author = {May, Felix and Giladi, Itamar and Ristow, Michael and Ziv, Yaron and Jeltsch, Florian},
-  year = {2013},
-  journal = {Ecography},
-  volume = {36},
-  number = {7},
-  pages = {842--853},
-  doi = {10.1111/j.1600-0587.2012.07793.x},
-  note = {Not in the reference library. Tool: shapeconnect (shapeconnect). Metadata checked 2026-12-07}
-}
-
 @article{remmel2015shrinkshape,
   title = {ShrinkShape2: A FOSS toolbox for computing rotation‐invariant shape spectra for characterizing and comparing polygons},
   author = {Remmel, Tarmo K.},
@@ -14080,6 +15179,15 @@ quality assessment data},
   note = {Not in the reference library. Tool: siland (siland). Metadata checked 2026-12-07}
 }
 
+@article{anonxq,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.3390/f6040859},
+  note = {Not in the reference library. Tool: Sim4Tree (sim4tree). Metadata checked 2026-12-07}
+}
+
 @article{tarroso2012simapse,
   title = {Simapse – simulation maps for ecological niche modelling},
   author = {Tarroso, Pedro and Carvalho, Sílvia B. and Brito, José Carlos},
@@ -14110,6 +15218,15 @@ quality assessment data},
   journal = {arXiv},
   doi = {10.48550/arxiv.2311.15925},
   note = {Not in the reference library. Tool: SimHarness (simharness). Metadata checked 2026-12-07}
+}
+
+@article{anonxr,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1080/136588198242012},
+  note = {Not in the reference library. Tool: SimLand (simland). Metadata checked 2026-12-07}
 }
 
 @article{saura2000x,
@@ -14169,6 +15286,33 @@ quality assessment data},
   note = {Not in the reference library. Tool: SInAS (sinas). Metadata checked 2026-12-07}
 }
 
+@article{anonxs,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1016/j.envsoft.2022.105526},
+  note = {Not in the reference library. Tool: SIP (Simulador de Incendios Patagonia) (sip-simulador-incendios-patagonia). Metadata checked 2026-12-07}
+}
+
+@article{anonxt,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1177/003754979606700402},
+  note = {Not in the reference library. Tool: SiroFire (sirofire). Metadata checked 2026-12-07}
+}
+
+@article{anonxu,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.1016/j.ecoinf.2026.103779},
+  note = {Not in the reference library. Tool: Site prioritization tool for invasive species management (USGS) (usgs-invasive-site-prioritization-tool). Metadata checked 2026-12-07}
+}
+
 @article{saghand2021siteopt,
   title = {SiteOpt: an open‐source R‐package for site selection and portfolio optimization},
   author = {Ghasemi Saghand, Payman and Haider, Zulqarnain and Charkhgard, Hadi and Eaton, Mitchell and Martin, Julien and Yurek, Simeon and Udell, Bradley J.},
@@ -14212,6 +15356,18 @@ quality assessment data},
   pages = {E127--E139},
   doi = {10.1086/723601},
   note = {Not in the reference library. Tool: SLiM (slim). Metadata checked 2026-12-07}
+}
+
+@article{hu2021moving,
+  title = {Moving‐resting process with measurement error in animal movement modeling},
+  author = {Hu, Chaoran and Elbroch, Mark and Meyer, Thomas and Pozdnyakov, Vladimir and Yan, Jun},
+  year = {2021},
+  journal = {Methods in Ecology and Evolution},
+  volume = {12},
+  number = {11},
+  pages = {2221--2233},
+  doi = {10.1111/2041-210X.13694},
+  note = {Not in the reference library. Tool: smam (smam). Metadata checked 2026-12-07}
 }
 
 @incollection{cronin2021application,
@@ -14262,6 +15418,17 @@ quality assessment data},
   note = {Not in the reference library. Tool: smsPOMDP (smspomdp). Metadata checked 2026-12-07}
 }
 
+@article{mcknight2025movement,
+  title = {Movement patterns and space use of a large, aquatic turtle, with a comparison of GPS, VHF, and acoustic transmitters},
+  author = {McKnight, Donald T and Ellsworth, Elyse D and Serano, Jaren C and Pop, Thomas and Siler, Cameron D and Thompson, Denise M and Ligon, Day B},
+  year = {2025},
+  journal = {Endangered Species Research},
+  volume = {58},
+  pages = {123--136},
+  doi = {10.3354/esr01442},
+  note = {Not in the reference library. Tool: SNMA (snma). Metadata checked 2026-12-07}
+}
+
 @misc{karahrodi2026snto,
   title = {SNTO — Smart Nature Tourism Observatory},
   author = {Karahrodi, Soroush},
@@ -14292,6 +15459,15 @@ quality assessment data},
   pages = {e0179643},
   doi = {10.1371/journal.pone.0179643},
   note = {Not in the reference library. Tool: SOEL (soel). Metadata checked 2026-12-07}
+}
+
+@article{anonxv,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.5281/zenodo.7683338},
+  note = {Not in the reference library. Tool: Software for optimizing treatment to slow the spatial propagation of invasive species (slow-the-spread-treatment-optimiser). Metadata checked 2026-12-07}
 }
 
 @article{langella2020soil,
@@ -14785,6 +15961,18 @@ quality assessment data},
   note = {Not in the reference library. Tool: spOccupancy (spoccupancy). Metadata checked 2026-12-07}
 }
 
+@article{moilanen2004spomsim,
+  title = {SPOMSIM: software for stochastic patch occupancy models of metapopulation dynamics},
+  author = {Moilanen, Atte},
+  year = {2004},
+  journal = {Ecological Modelling},
+  volume = {179},
+  number = {4},
+  pages = {533--550},
+  doi = {10.1016/j.ecolmodel.2004.04.019},
+  note = {Not in the reference library. Tool: SPOMSIM (spomsim). Metadata checked 2026-12-07}
+}
+
 @article{hoban2013sample,
   title = {Sample Planning Optimization Tool for conservation and population Genetics (SPOTG): a software for choosing the appropriate number of markers and samples},
   author = {Hoban, Sean and Gaggiotti, Oscar and ConGRESS Consortium and Bertorelle, Giorgio},
@@ -14968,6 +16156,26 @@ production population models},
   note = {Not in the reference library. Tool: stagePop (stagepop). Metadata checked 2026-12-07}
 }
 
+@article{anon2021xb,
+  title = {},
+  author = {},
+  year = {2021},
+  journal = {Human-Wildlife Interactions},
+  doi = {10.26077/e056-1a58},
+  note = {Not in the reference library. Tool: StallPOPd (stallpopd). Metadata checked 2026-12-07}
+}
+
+@article{hanley2019how,
+  title = {How can we augment the few that remain? Using stable population dynamics to aid reintroduction planning of an iteroparous species},
+  author = {Hanley, Brenda J. and Bunting, Elizabeth M. and Schuler, Krysten L.},
+  year = {2019},
+  journal = {PeerJ},
+  volume = {7},
+  pages = {e6873},
+  doi = {10.7717/peerj.6873},
+  note = {Not in the reference library. Tool: staPOPd (stapopd). Metadata checked 2026-12-07}
+}
+
 @article{chen2024stemflow,
   title = {stemflow: A Python Package for Adaptive Spatio-Temporal
 Exploratory Model},
@@ -15137,11 +16345,12 @@ Exploratory Model},
   note = {Not in the reference library. Tool: Suitability Cube (suitability-cube). Metadata checked 2026-12-07}
 }
 
-@incollection{anon2009x,
-  title = {},
-  author = {},
+@incollection{sarkar2009the,
+  title = {The ConsNet Software Platform for Systematic Conservation Planning},
+  author = {Sarkar, Sahotra and Fuller, Trevon and Aggarwal, Anshu and Moffett, Alexander and Kelley, Christopher D},
   year = {2009},
   booktitle = {Spatial Conservation Prioritization},
+  pages = {235--248},
   doi = {10.1093/oso/9780199547760.003.0017},
   note = {In the reference library (PDF without a Zotero entry). Tool: Surrogacy (surrogacy). Metadata checked 2026-12-07}
 }
@@ -15169,6 +16378,18 @@ Exploratory Model},
   note = {In the reference library (Zotero key hanson2023optimizing). Tool: surveyvoi (surveyvoi). Metadata checked 2026-12-07}
 }
 
+@article{padrao2022a,
+  title = {A GIS Plugin for Susceptibility Modeling: Case Study of Wildfires in Vila Nova de Foz Côa},
+  author = {Padrão, André and Duarte, Lia and Teodoro, Ana Cláudia},
+  year = {2022},
+  journal = {Land},
+  volume = {11},
+  number = {7},
+  pages = {1093},
+  doi = {10.3390/land11071093},
+  note = {Not in the reference library. Tool: Susceptibility Modelator (gis-susceptibility-modelling-plugin-vila-nova-de-foz-coa). Metadata checked 2026-12-07}
+}
+
 @article{rammer2019a,
   title = {A scalable model of vegetation transitions using deep neural networks},
   author = {Rammer, Werner and Seidl, Rupert},
@@ -15193,6 +16414,18 @@ Exploratory Model},
   note = {Not in the reference library. Tool: swaRmverse (swarmverse). Metadata checked 2026-12-07}
 }
 
+@article{sandovalcastillo2017swinger,
+  title = {swinger: a user‐friendly computer program to establish captive breeding groups that minimize relatedness without pedigree information},
+  author = {Sandoval‐Castillo, Jonathan and Attard, Catherine R. M. and Marri, Shashikanth and Brauer, Chris J. and Möller, Luciana M. and Beheregaray, Luciano B.},
+  year = {2017},
+  journal = {Molecular Ecology Resources},
+  volume = {17},
+  number = {2},
+  pages = {278--287},
+  doi = {10.1111/1755-0998.12609},
+  note = {Not in the reference library. Tool: Swinger (swinger). Metadata checked 2026-12-07}
+}
+
 @misc{samir2026sylva,
   title = {SYLVA: Thermodynamic-Fuel Continuum Framework for Wildfire Spread Rate Estimation in Mediterranean Forest Systems},
   author = {Samir, Baladi},
@@ -15212,6 +16445,16 @@ Exploratory Model},
   pages = {2917},
   doi = {10.21105/joss.02917},
   note = {Not in the reference library. Tool: SymbiotaR2 (symbiotar2). Metadata checked 2026-12-07}
+}
+
+@incollection{ralphsthe,
+  title = {The Symphony Callable Library for Mixed Integer Programming},
+  author = {Ralphs, Ted K. and Güzelsoy, Menal},
+  year = {},
+  booktitle = {Operations Research/Computer Science Interfaces Series},
+  pages = {61--76},
+  doi = {10.1007/0-387-23529-9_5},
+  note = {Not in the reference library. Tool: SYMPHONY (coin-or-symphony). Metadata checked 2026-12-07}
 }
 
 @article{app2025syrfitsources,
@@ -15244,17 +16487,6 @@ Exploratory Model},
   pages = {304--324},
   doi = {10.1071/PC010304},
   note = {Not in the reference library. Tool: TARGET (target). Metadata checked 2026-12-07}
-}
-
-@article{ross2023estimating,
-  title = {Estimating North Atlantic right whale prey based on Calanus finmarchicus thresholds},
-  author = {Ross, CH and Runge, JA and Roberts, JJ and Brady, DC and Tupper, B and Record, NR},
-  year = {2023},
-  journal = {Marine Ecology Progress Series},
-  volume = {703},
-  pages = {1--16},
-  doi = {10.3354/meps14204},
-  note = {Not in the reference library. Tool: taupatch (taupatch). Metadata checked 2026-12-07}
 }
 
 @misc{colling2026taxify,
@@ -15370,6 +16602,18 @@ Exploratory Model},
   number = {4},
   doi = {10.5751/ES-09696-220411},
   note = {Not in the reference library. Tool: Telecoupling Toolbox (telecoupling-toolbox). Metadata checked 2026-12-07}
+}
+
+@article{ulrich2007temas,
+  title = {TEMAS: fleet-based bio-economic simulation software to evaluate management strategies accounting for fleet behaviour},
+  author = {Ulrich, Clara and Andersen, Bo Sølgaard and Sparre, Per J. and Nielsen, J. Rasmus},
+  year = {2007},
+  journal = {ICES Journal of Marine Science},
+  volume = {64},
+  number = {4},
+  pages = {647--651},
+  doi = {10.1093/icesjms/fsm044},
+  note = {Not in the reference library. Tool: TEMAS (temas). Metadata checked 2026-12-07}
 }
 
 @misc{hughes2026temporalmodelr,
@@ -15496,6 +16740,15 @@ Exploratory Model},
   note = {Not in the reference library. Tool: timescapes (timescapes). Metadata checked 2026-12-07}
 }
 
+@misc{colling2026timesift,
+  title = {timesift: Learn Predictive Representations of Time-Varying Data},
+  author = {Colling, Gilles},
+  year = {2026},
+  howpublished = {CRAN},
+  doi = {10.32614/CRAN.package.timesift},
+  note = {Not in the reference library. Tool: timesift (timesift). Metadata checked 2026-12-07}
+}
+
 @article{thorson2025tinyvast,
   title = {
                       tinyVAST
@@ -15556,6 +16809,15 @@ Exploratory Model},
   pages = {265--272},
   doi = {10.1111/2041-210x.13317},
   note = {Not in the reference library. Tool: topoDistance (topodistance). Metadata checked 2026-12-07}
+}
+
+@misc{anon2026xh,
+  title = {},
+  author = {},
+  year = {2026},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.20295565},
+  note = {Not in the reference library. Tool: TopoTrail (topotrail). Metadata checked 2026-12-07}
 }
 
 @article{martien2009tossm,
@@ -15680,11 +16942,13 @@ Exploratory Model},
   note = {Not in the reference library. Tool: TreeMig (treemig). Metadata checked 2026-12-07}
 }
 
-@article{anon2026xc,
-  title = {},
-  author = {},
+@article{ulloa-fierro2026treemun,
+  title = {Treemün: A Python framework for spatial growth-and-yield simulation and harvest scheduling optimization in plantation forests},
+  author = {Ulloa-Fierro, Felipe and Álvarez-Miranda, Eduardo and Garcia-Gonzalo, Jordi and González-Olabarria, José Ramón and Mola-Yudego, Blas and Miranda, Alejandro and Carrasco-Barra, Jaime and Weintraub, Andrés},
   year = {2026},
   journal = {Ecological Informatics},
+  volume = {99},
+  pages = {104044},
   doi = {10.1016/j.ecoinf.2026.104044},
   note = {Not in the reference library. Tool: Treemün (treemun-sim). Metadata checked 2026-12-07}
 }
@@ -15710,7 +16974,7 @@ Exploratory Model},
   note = {Not in the reference library. Tool: Trends.Earth (trends-earth). Metadata checked 2026-12-07}
 }
 
-@misc{anon2025x,
+@misc{anon2025xb,
   title = {},
   author = {},
   year = {2025},
@@ -15736,6 +17000,15 @@ Exploratory Model},
   school = {University of Tasmania (UTAS Research Repository)},
   doi = {10.25959/23209538},
   note = {Not in the reference library. Tool: trip (trip). Metadata checked 2026-12-07}
+}
+
+@article{anon2009x,
+  title = {},
+  author = {},
+  year = {2009},
+  journal = {PLoS ONE},
+  doi = {10.1371/journal.pone.0007324},
+  note = {Not in the reference library. Tool: tripEstimation (tripestimation). Metadata checked 2026-12-07}
 }
 
 @misc{marechaux2024troll,
@@ -15804,6 +17077,18 @@ Exploratory Model},
   pages = {407--420},
   doi = {10.1111/2041-210x.12181},
   note = {Not in the reference library. Tool: TVplots (tvplots). Metadata checked 2026-12-07}
+}
+
+@article{zhang2023u,
+  title = {U.Taxonstand: An R package for standardizing scientific names of plants and animals},
+  author = {Zhang, Jian and Qian, Hong},
+  year = {2023},
+  journal = {Plant Diversity},
+  volume = {45},
+  number = {1},
+  pages = {1--5},
+  doi = {10.1016/j.pld.2022.09.001},
+  note = {Not in the reference library. Tool: U.Taxonstand (u-taxonstand). Metadata checked 2026-12-07}
 }
 
 @article{kellner2021ubms,
@@ -16014,6 +17299,17 @@ Exploratory Model},
   note = {Not in the reference library. Tool: vegdata (vegdata). Metadata checked 2026-12-07}
 }
 
+@article{wu2023vfirelib,
+  title = {vFirelib: A GPU-based fire simulation and visualization tool},
+  author = {Wu, Rui and Scully-Allison, Connor and Carthen, Chase and Garcia, Andy and Hoang, Roger and Lewis, Christopher and Quijada, Ronn Siedrik and Smith, Jessica and Dascalu, Sergiu M. and Harris, Frederick C.},
+  year = {2023},
+  journal = {SoftwareX},
+  volume = {23},
+  pages = {101411},
+  doi = {10.1016/j.softx.2023.101411},
+  note = {Not in the reference library. Tool: vFirelib (vfirelib). Metadata checked 2026-12-07}
+}
+
 @article{safford2026a,
   title = {A collaborative, cloud-based decision support system for structured wildfire risk mitigation planning},
   author = {Safford, Hugh and Miller, Colton and Perrot, Danielle and Gilbert, Sophie and Hoecker, Tyler and Koontz, Michael and Kornhauser, Kailey and Thompson, Matt and Shannon, Joe and Rutenbeck, Nathan and Scott, Joe and Conway, Scott and Duffy, Katharyn},
@@ -16216,6 +17512,18 @@ of German Small-scale Fisheries},
   note = {Not in the reference library. Tool: Vortex (vortex). Metadata checked 2026-12-07}
 }
 
+@article{west2011wadermorph,
+  title = {WaderMORPH – a user‐friendly individual‐based model to advise shorebird policy and management},
+  author = {West, Andrew D. and Stillman, Richard A. and Drewitt, Allan and Frost, Natalie J. and Mander, Matt and Miles, Chris and Langston, Rowena and Sanderson, William G. and Willis, Jay},
+  year = {2011},
+  journal = {Methods in Ecology and Evolution},
+  volume = {2},
+  number = {1},
+  pages = {95--98},
+  doi = {10.1111/j.2041-210x.2010.00049.x},
+  note = {Not in the reference library. Tool: WaderMORPH (wadermorph). Metadata checked 2026-12-07}
+}
+
 @article{lavender2025animal,
   title = {Animal geolocation with convolution algorithms in Julia and R via Wahoo.jl},
   author = {Lavender, Edward and Albert, Carlo and Scheidegger, Andreas},
@@ -16294,6 +17602,15 @@ of German Small-scale Fisheries},
   pages = {1072--1085},
   doi = {10.1111/1365-2664.14118},
   note = {Not in the reference library. Tool: Water Vole Habitat Suitability Map (urban-water-vole-habitat-suitability-and-connectivity-web-ap). Metadata checked 2026-12-07}
+}
+
+@article{anonxw,
+  title = {},
+  author = {},
+  year = {},
+  journal = {},
+  doi = {10.3390/w14213447},
+  note = {Not in the reference library. Tool: WaterProof (waterproof). Metadata checked 2026-12-07}
 }
 
 @article{mulligan2012waterworld,
@@ -16422,6 +17739,15 @@ on whales},
   pages = {188--196},
   doi = {10.1016/j.ecolmodel.2005.05.029},
   note = {Not in the reference library. Tool: WhyWhere (whywhere). Metadata checked 2026-12-07}
+}
+
+@misc{anon2017x,
+  title = {},
+  author = {},
+  year = {2017},
+  howpublished = {arXiv},
+  doi = {10.48550/arXiv.1710.08880},
+  note = {Not in the reference library. Tool: Wildbook (wildbook). Metadata checked 2026-12-07}
 }
 
 @article{noonan-wright2011developing,
@@ -16631,6 +17957,26 @@ on whales},
   pages = {2312--2325},
   doi = {10.1111/geb.13383},
   note = {Not in the reference library. Tool: wsl.ebc (wsl-ebc). Metadata checked 2026-12-07}
+}
+
+@techreport{anon2026xi,
+  title = {},
+  author = {},
+  year = {2026},
+  institution = {Zenodo},
+  doi = {10.5281/zenodo.22275257},
+  note = {Not in the reference library. Tool: WWF Risk Filter Suite (wwf-risk-filter-suite). Metadata checked 2026-12-07}
+}
+
+@article{jimenez2022estimating,
+  title = {Estimating the fundamental niche: Accounting for the uneven availability of existing climates in the calibration area},
+  author = {Jiménez, L. and Soberón, J.},
+  year = {2022},
+  journal = {Ecological Modelling},
+  volume = {464},
+  pages = {109823},
+  doi = {10.1016/j.ecolmodel.2021.109823},
+  note = {Not in the reference library. Tool: xnicher (xnicher). Metadata checked 2026-12-07}
 }
 
 @misc{alrobles2023alrobles,

@@ -1159,7 +1159,7 @@ geospatial networks},
   year = {2023},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.8370019},
-  note = {Not in the reference library. Tool: BEE-STEWARD v2.0 (bee-steward-v2-0). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: BEE-STEWARD (bee-steward). Metadata checked 2026-12-07}
 }
 
 @misc{dorey2023a,
@@ -1408,7 +1408,7 @@ geospatial networks},
   volume = {274},
   pages = {80--91},
   doi = {10.1016/j.ecolmodel.2013.11.028},
-  note = {In the reference library (Zotero key drielsma2014biodiversity). Tool: Biodiversity Forecasting Toolkit (biodiversity-forecasting-toolkit). Metadata checked 2026-12-07}
+  note = {In the reference library (Zotero key drielsma2014biodiversity). Tool: Biodiversity Tools (biodiversity-tools). Metadata checked 2026-12-07}
 }
 
 @article{han2014a,
@@ -1947,7 +1947,7 @@ geospatial networks},
   year = {2026},
   howpublished = {Zenodo},
   doi = {10.5281/zenodo.20328903},
-  note = {Not in the reference library. Tool: BON in a Box Protected Connected Index (ProtConn) pipeline (bon-in-a-box-protected-connected-index-protconn-pipeline). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: BON in a Box (bon-in-a-box). Metadata checked 2026-12-07}
 }
 
 @article{hui2016boral,
@@ -3298,7 +3298,7 @@ programming},
   year = {2025},
   booktitle = {Copernicus GmbH},
   doi = {10.5194/egusphere-egu25-20452},
-  note = {Not in the reference library. Tool: CRAFTY-UI (crafty-ui). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: CRAFTY (crafty). Metadata checked 2026-12-07}
 }
 
 @article{johnson2008continuous,
@@ -7117,7 +7117,7 @@ quality assessment data},
   volume = {4},
   pages = {e2204},
   doi = {10.7717/peerj.2204},
-  note = {Not in the reference library. Tool: GRIP 2.0 (grip-2-0). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: GRIP (grip). Metadata checked 2026-12-07}
 }
 
 @article{fischer2026groundtruther,
@@ -8127,7 +8127,7 @@ quality assessment data},
   volume = {13},
   number = {2},
   doi = {10.1111/conl.12688},
-  note = {Not in the reference library. Tool: JARA2 (jara2). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: JARA (jara). Metadata checked 2026-12-07}
 }
 
 @misc{vboussange2026vboussange,
@@ -8357,7 +8357,7 @@ quality assessment data},
   booktitle = {Lecture Notes in Geoinformation and Cartography},
   pages = {499--505},
   doi = {10.1007/978-3-319-60801-3_36},
-  note = {Not in the reference library. Tool: Land Change Modeler (land-change-modeler). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: TerrSet liberaGIS (terrset). Metadata checked 2026-12-07}
 }
 
 @article{thompson2016a,
@@ -9376,7 +9376,7 @@ quality assessment data},
   number = {4},
   pages = {1299--1308},
   doi = {10.1111/cobi.13681},
-  note = {In the reference library (Zotero key watts2021software). Tool: Marxan with Probability (marxan-with-probability). Metadata checked 2026-12-07}
+  note = {In the reference library (Zotero key watts2021software). Tool: Marxan (marxan). Metadata checked 2026-12-07}
 }
 
 @article{watts2009marxan,
@@ -13752,7 +13752,7 @@ quality assessment data},
   volume = {16},
   number = {1},
   doi = {10.1038/s41467-025-65015-4},
-  note = {Not in the reference library. Tool: ReefMod-GBR 7 (reefmod-gbr-2). Metadata checked 2026-12-07}
+  note = {Not in the reference library. Tool: ReefMod (reefmod). Metadata checked 2026-12-07}
 }
 
 @article{maloney2015an,
@@ -17691,7 +17691,7 @@ Areas},
   year = {2020},
   howpublished = {bioRxiv},
   doi = {10.1101/2020.01.17.910299},
-  note = {In the reference library (Zotero key farooq2020wege). Tool: WEGE index (wege_ind) (wege-2). Metadata checked 2026-12-07}
+  note = {In the reference library (Zotero key farooq2020wege). Tool: WEGE (wege). Metadata checked 2026-12-07}
 }
 
 @article{shank2025a,
@@ -18052,7 +18052,7 @@ on whales},
   number = {1575},
   pages = {1885--1891},
   doi = {10.1098/rspb.2005.3164},
-  note = {In the reference library (Zotero key moilanen2005prioritizing). Tool: Zonation core (zonation-core). Metadata checked 2026-12-07}
+  note = {In the reference library (Zotero key moilanen2005prioritizing). Tool: Zonation (zonation). Metadata checked 2026-12-07}
 }
 
 @article{cavalcante2026zonationr,
